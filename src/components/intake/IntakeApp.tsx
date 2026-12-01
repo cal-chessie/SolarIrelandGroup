@@ -40,6 +40,8 @@ import { trackEvent } from '@/lib/analytics';
 import { funnel } from '@/lib/intake/funnel';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { MAX_UPLOAD_BYTES, TOO_BIG_LINE } from '@/lib/intake/upload';
+import { BILL_PHOTO_COPY, isBillFile, isPdf, MAX_BILL_PHOTOS, MAX_BILL_TOTAL, photoId, shrinkBillPhoto, totalBytes, type BillPhoto } from '@/lib/intake/billPhotos';
+import { BillPhotoTray } from './BillPhotoTray';
 import { askHeadline, CallAsk, CallDone, callDoneCopy, type CallDetails } from './CallAsk';
 import { takeCarry } from './carry';
 import { cachedQuote, getConfig, getQuotes, readBillPhoto } from './api';
@@ -165,7 +167,7 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sharpKwh, setSharpKwh] = useState('');
   const [sharpKwhError, setSharpKwhError] = useState<string | null>(null);
-  const [photo, setPhoto] = useState<{ status: 'idle' | 'reading' | 'unreadable' | 'error' | 'too_large'; preview: string | null; where: 'bill' | 'time' }>({
+  const [photo, setPhoto] = useState<{ status: 'idle' | 'gather' | 'reading' | 'unreadable' | 'error' | 'too_large'; preview: string | null; where: 'bill' | 'time' }>({
     status: 'idle',
     preview: null,
     where: 'bill',
@@ -190,6 +192,11 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
   const fileRef = useRef<HTMLInputElement>(null);
   const billInputRef = useRef<HTMLInputElement>(null);
   const photoRowRef = useRef<HTMLDivElement>(null);
+  /** The photos gathered for one read (1 Dec 2026): the front, the back, more bills. */
+  const [shots, setShots] = useState<BillPhoto[]>([]);
+  const [shotsNote, setShotsNote] = useState<string | null>(null);
+  const shotsRef = useRef<BillPhoto[]>([]);
+  shotsRef.current = shots;
   const sheetRef = useRef<HTMLDivElement>(null);
   const sheetOpenerRef = useRef<HTMLElement | null>(null);
   const openerRef = useRef<Element | null>(null);
@@ -801,23 +808,80 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
     fileRef.current?.click();
   };
 
-  const onPhotoPicked = async (file: File | undefined, where: 'bill' | 'time') => {
-    if (!file) return;
-    // Over the upload cap: say so before a byte is sent (M9).
-    if (file.size > MAX_UPLOAD_BYTES) {
-      setPhoto({ status: 'too_large', preview: null, where });
+  const clearShots = () => {
+    for (const p of shotsRef.current) if (p.url) URL.revokeObjectURL(p.url);
+    setShots([]);
+    setShotsNote(null);
+  };
+
+  /**
+   * Photos in (Cal, 1 Dec 2026: "more pictures"). They gather in place of the
+   * photo row, with the quiet ask for the back of the bill and another bill;
+   * "Read my bill" sends them all in one read, so one photo still works.
+   */
+  const onPhotosPicked = async (list: File[], where: 'bill' | 'time') => {
+    if (!list.length) return;
+    const before = shotsRef.current.length;
+    if (!before) {
+      track('intake_photo', { result: 'picked' });
+    } else {
+      track('intake_photo', { result: 'more', count: before + list.length });
+    }
+    const room = MAX_BILL_PHOTOS - before;
+    let note: string | null = list.length > room ? BILL_PHOTO_COPY.full : null;
+    let total = totalBytes(shotsRef.current);
+    const added: BillPhoto[] = [];
+    for (const f of list.slice(0, Math.max(0, room)).filter(isBillFile)) {
+      const file = await shrinkBillPhoto(f);
+      // Over the upload cap: say so before a byte is sent (M9).
+      if (file.size > MAX_UPLOAD_BYTES) {
+        note = TOO_BIG_LINE;
+        continue;
+      }
+      if (total + file.size > MAX_BILL_TOTAL) {
+        note = BILL_PHOTO_COPY.tooBigTogether;
+        continue;
+      }
+      total += file.size;
+      const pdf = isPdf(file);
+      added.push({ id: photoId(), file, pdf, url: pdf ? null : URL.createObjectURL(file) });
+    }
+    if (!added.length && !before) {
+      setPhoto({ status: note === TOO_BIG_LINE || note === BILL_PHOTO_COPY.tooBigTogether ? 'too_large' : 'unreadable', preview: null, where });
       track('intake_photo', { result: 'too_large' });
       funnel('read_fail', { door: 'intake', reason: 'too_large' });
       return;
     }
-    const preview = file.type.startsWith('image/') ? URL.createObjectURL(file) : null;
+    setShots((s) => [...s, ...added]);
+    setShotsNote(note);
+    setPhoto({ status: 'gather', preview: null, where });
+    setAnnounce(added.length ? (before + added.length === 1 ? 'Photo added' : `${before + added.length} photos added`) : note ?? '');
+  };
+
+  const removeShot = (id: string) => {
+    const gone = shotsRef.current.find((p) => p.id === id);
+    if (gone?.url) URL.revokeObjectURL(gone.url);
+    const left = shotsRef.current.filter((p) => p.id !== id);
+    setShotsNote(null);
+    setShots(left);
+    if (!left.length) setPhoto((p) => ({ ...p, status: 'idle' }));
+    setAnnounce(left.length ? `Removed. ${left.length === 1 ? '1 photo' : `${left.length} photos`} left.` : 'Removed.');
+  };
+
+  const onPhotoPicked = async (where: 'bill' | 'time') => {
+    const files = shotsRef.current.map((p) => p.file);
+    if (!files.length) return;
+    const first = shotsRef.current[0];
+    // The first photo shows while reading; the URL is the tray's, freed when the tray clears.
+    const preview = first?.url ?? null;
     setPhoto({ status: 'reading', preview, where });
-    track('intake_photo', { result: 'started' });
+    track('intake_photo', { result: 'started', photos: files.length });
     funnel('upload_started', { door: 'intake', method: 'photo' });
     const started = Date.now();
-    const r = await readBillPhoto(file);
-    if (preview) URL.revokeObjectURL(preview);
+    const r = await readBillPhoto(files);
     if (!r.ok) {
+      // The row says what went wrong and offers "Try again", which starts a fresh set.
+      clearShots();
       setPhoto({ status: r.reason === 'unreadable' ? 'unreadable' : r.reason === 'too_large' ? 'too_large' : 'error', preview: null, where });
       track('intake_photo', { result: 'failed', ms: Date.now() - started });
       funnel('read_fail', { door: 'intake', reason: r.reason });
@@ -841,6 +905,7 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
       supplier: supplierKnown ?? d.supplier,
       skipped: false,
     }));
+    clearShots();
     setPhoto({ status: 'idle', preview: null, where });
     if (where === 'bill' || stepRef.current !== 'time') go('time');
   };
@@ -1012,10 +1077,11 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
       className="si-sr"
       tabIndex={-1}
       aria-hidden="true"
+      multiple
       onChange={(e) => {
-        const f = e.target.files?.[0];
+        const f = Array.from(e.target.files ?? []);
         e.target.value = '';
-        void onPhotoPicked(f, stepRef.current === 'time' ? 'time' : 'bill');
+        void onPhotosPicked(f, stepRef.current === 'time' ? 'time' : 'bill');
       }}
     />
   ) : null;
@@ -1023,6 +1089,27 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
   const photoRow = (where: 'bill' | 'time', placeholder = false) => {
     if (!readerOn && !placeholder) return null;
     const here = photo.where === where;
+    if (photo.status === 'gather' && here && shots.length) {
+      return (
+        <div ref={photoRowRef} data-photo-gather="">
+          <p className="si-small">Want a more accurate read? One photo is enough. The back of the bill and other bills add more figures.</p>
+          <div className="si-mt-12">
+            <BillPhotoTray
+              photos={shots}
+              note={shotsNote}
+              onRemove={removeShot}
+              onAdd={(why) => {
+                track('intake_photo', { result: 'add_click', why });
+                fileRef.current?.click();
+              }}
+            />
+          </div>
+          <button type="button" className="si-btn si-btn--secondary si-mt-12" onClick={() => void onPhotoPicked(where)} data-photo-read="">
+            {shots.length > 1 ? `Read all ${shots.length}` : 'Read my bill'}
+          </button>
+        </div>
+      );
+    }
     if (photo.status === 'reading' && here) {
       return (
         <div className="si-photo si-photo--reading" role="status" ref={photoRowRef}>

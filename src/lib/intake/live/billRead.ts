@@ -19,8 +19,9 @@
  */
 import type { BillReadResult } from '@/lib/intake/contract';
 import { modelFields } from '@/lib/aiModels';
+import { billParts, combinedAnnual, combineNote, type BillFile } from '@/lib/intake/billFiles';
 
-const PROMPT = `You are reading a photo or scan of an Irish electricity bill.
+export const PROMPT = `You are reading a photo or scan of an Irish electricity bill.
 Return ONLY a JSON object with these fields, copied exactly as printed. Use null for anything you cannot see clearly. Never guess, never estimate.
 {
   "supplier": "the electricity supplier's name as printed",
@@ -77,11 +78,14 @@ export function toBillRead(raw: unknown, knownSuppliers: string[]): BillReadResu
 
   const dayKwh = num(r.dayKwh, 1, 10_000_000);
   const nightKwh = num(r.nightKwh, 0, 10_000_000);
+  // Several bills read together (1 Dec 2026): when no yearly figure is printed and
+  // the bills run back to back for about a year, their own units make the year.
+  const annualKwh = num(r.annualKwh, 100, 5_000_000) ?? combinedAnnual(r, 299);
   return {
     amountEur: period ? amount : null,
     period: amount !== null ? period : null,
     supplier,
-    annualKwh: num(r.annualKwh, 100, 5_000_000),
+    annualKwh: annualKwh !== null && annualKwh <= 5_000_000 ? annualKwh : null,
     unitRateEur: num(r.unitRateEur, 0.05, 1),
     standingChargeAnnualEur: standingAnnual,
     dayKwh,
@@ -91,12 +95,18 @@ export function toBillRead(raw: unknown, knownSuppliers: string[]): BillReadResu
 
 export type VisionResult = { ok: true; raw: unknown } | { ok: false; reason: 'unavailable' | 'unreadable' };
 
-export async function readBillWithVision(file: File, fetcher: typeof fetch = fetch): Promise<VisionResult> {
+/**
+ * One call to the reader with every part: the front and back of a bill
+ * and/or more bills (1 Dec 2026). The parts arrive checked by readBillFiles
+ * (type, size, total). A bare File still works, for older callers.
+ */
+export async function readBillWithVision(input: BillFile[] | File, fetcher: typeof fetch = fetch): Promise<VisionResult> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return { ok: false, reason: 'unavailable' };
-  const bytes = Buffer.from(await file.arrayBuffer());
-  if (bytes.length === 0 || bytes.length > 5 * 1024 * 1024) return { ok: false, reason: 'unreadable' };
-  const mime = file.type || 'image/jpeg';
+  const files: BillFile[] = Array.isArray(input)
+    ? input
+    : [{ mime: input.type || 'image/jpeg', bytes: Buffer.from(await input.arrayBuffer()) }];
+  if (!files.length || files.some((f) => f.bytes.length === 0) || files.reduce((n, f) => n + f.bytes.length, 0) > 5 * 1024 * 1024) return { ok: false, reason: 'unreadable' };
   try {
     const res = await fetcher('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
@@ -109,7 +119,7 @@ export async function readBillWithVision(file: File, fetcher: typeof fetch = fet
       body: JSON.stringify({
         ...modelFields('bill'),
         temperature: 0,
-        messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: `data:${mime};base64,${bytes.toString('base64')}` } }] }],
+        messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT + combineNote(files.length) }, ...billParts(files)] }],
       }),
       signal: AbortSignal.timeout(40_000),
     });

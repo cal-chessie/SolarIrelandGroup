@@ -22,6 +22,8 @@ All under `src/app/api/`. Rate limiting throughout is **in-process** (a `Map` in
 
 ### `/api/analyse-bill`
 
+> **1 Dec 2026, more bill photos.** This route and `/api/intake/bill` now take up to four `bill` parts (the front and back of a bill and/or more bills; one part still works exactly as before). `src/lib/intake/billFiles.ts` checks each part (type by declared MIME or magic bytes, size) and the total (4.4 MB, under Vercel's 4.5 MB body limit), then every part goes to OpenRouter in ONE call, with a note added to the prompt only when there is more than one. A yearly figure across several back-to-back bills is worked out on the server (`combinedAnnual`) and tagged `worked_out`, never shown as printed. The page shrinks each photo to a 1600 px long edge first (`src/lib/intake/billPhotos.ts`). Response shapes are unchanged. Parts of the description below predate the 4 Nov rebuild; the route file's own header is the current word.
+
 `POST`, `nodejs`, `maxDuration: 60`. 10 requests per IP per minute.
 
 Two modes. **Upload**: multipart, rejects over 5MB (checked twice, once on `file.size` and once on the actual buffer), MIME allow-list, then a vision call to **OpenRouter**, model `BILL_VISION_MODEL` or `google/gemini-2.5-flash`, 45s abort. It extracts `provider`, `monthlyBill`, `annualUsage`, `billingPeriod`, `unitRate`, `standingCharge`, `vat`, `dayNightMeter`, `dayUsage`, `nightUsage`. The response is regex-extracted then `JSON.parse`d with no schema validation beyond that, which is exactly why `sanitiseBillRead()` exists downstream. **Manual**: `monthlyBill` and `annualUsage` as floats, validated positive.

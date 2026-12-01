@@ -4,10 +4,12 @@ import { liveConfig } from '@/lib/intake/live/config';
 import { readBillWithVision, toBillRead } from '@/lib/intake/live/billRead';
 import { scenarioOf, sleep } from '@/lib/intake/stub/state';
 import type { BillReadResponse, IntakeConfig } from '@/lib/intake/contract';
-import { billFileType, MAX_UPLOAD_BYTES } from '@/lib/intake/upload';
+import { readBillFiles } from '@/lib/intake/billFiles';
 
 /**
- * POST /api/intake/bill  (multipart, field "bill")
+ * POST /api/intake/bill  (multipart, field "bill", up to four of them since
+ * 1 Dec 2026: the front and back of a bill and/or more bills, read together
+ * in one call. One part reads exactly as before.)
  *
  * The "make it exact" bill photo read. Stands in for analyse-bill v2
  * (backend-spec 1.8: read only, unread fields come back null, never a default).
@@ -17,7 +19,7 @@ import { billFileType, MAX_UPLOAD_BYTES } from '@/lib/intake/upload';
  * on this server: no file, no log, no copy. A read with no amount and no
  * yearly use answers "unreadable", so the homeowner types it instead.
  *
- * STUB: the image is checked for type and size and then discarded unread. It
+ * STUB: every image is checked for type and size and then discarded unread. It
  * is not stored, not logged and not sent anywhere: no vision model, no
  * AISolar bill observation. The answer is a fixed two-month bill.
  */
@@ -33,26 +35,26 @@ export async function POST(request: Request) {
   const blocked = gate(request, env ? 6 : 20);
   if (blocked) return blocked;
 
-  let file: File | null = null;
+  let form: FormData | null = null;
   try {
-    const form = await request.formData();
-    const f = form.get('bill');
-    file = f instanceof File ? f : null;
+    form = await request.formData();
   } catch {
-    file = null;
+    form = null;
   }
-  if (!file || file.size === 0) return json({ ok: false, reason: 'unreadable' } satisfies BillReadResponse, 400);
-  if (file.size > MAX_UPLOAD_BYTES) return json({ ok: false, reason: 'too_large' } satisfies BillReadResponse, 413);
-  // An empty type is taken only when the magic bytes say PDF, JPEG, PNG or HEIC (M9).
-  const type = await billFileType(file, TYPES);
-  if (!type) return json({ ok: false, reason: 'wrong_type' } satisfies BillReadResponse, 415);
-  if (file.type !== type) file = new File([await file.arrayBuffer()], file.name || 'bill', { type });
+  // Each part and all parts together under the cap (M9); an empty type is taken only when the magic bytes say PDF, JPEG, PNG or HEIC.
+  const got = await readBillFiles(form, TYPES);
+  if (!got.ok) {
+    if (got.reason === 'none') return json({ ok: false, reason: 'unreadable' } satisfies BillReadResponse, 400);
+    if (got.reason === 'wrong_type') return json({ ok: false, reason: 'wrong_type' } satisfies BillReadResponse, 415);
+    // Too many parts never comes from the page (it stops at four): the contract's nearest word is too_large.
+    return json({ ok: false, reason: 'too_large' } satisfies BillReadResponse, 413);
+  }
 
   if (env) {
     const cfg = await liveConfig(env, request);
     const config = cfg.status === 200 ? (cfg.body as IntakeConfig) : null;
     if (!config || !config.bill.readerEnabled) return json({ ok: false, reason: 'unavailable' } satisfies BillReadResponse);
-    const v = await readBillWithVision(file);
+    const v = await readBillWithVision(got.files);
     if (!v.ok) return json({ ok: false, reason: v.reason } satisfies BillReadResponse);
     const read = toBillRead(v.raw, config.estimate.suppliers.map((s) => s.name));
     if (read.amountEur == null && read.annualKwh == null) return json({ ok: false, reason: 'unreadable' } satisfies BillReadResponse);

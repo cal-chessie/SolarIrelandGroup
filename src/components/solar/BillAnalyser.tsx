@@ -32,12 +32,14 @@ import { funnel } from '@/lib/intake/funnel';
 import { ndmgDoubledLive, SOLAR_DATA } from '@/lib/solar-data';
 import { getConfig, getQuotes } from '@/components/intake/api';
 import { MAX_UPLOAD_BYTES, TOO_BIG_LINE } from '@/lib/intake/upload';
+import { BILL_PHOTO_COPY, isBillFile, isPdf, MAX_BILL_PHOTOS, MAX_BILL_TOTAL, photoId, shrinkBillPhoto, totalBytes, type BillPhoto } from '@/lib/intake/billPhotos';
+import { BillPhotoTray } from '@/components/intake/BillPhotoTray';
 import { askHeadline, CallAsk, CallDone, callDoneCopy, EMPTY_CALL, type CallDetails } from '@/components/intake/CallAsk';
 import { Spinner } from '@/components/intake/ui';
 import { CARRY_KEY, type AnalyserCarry } from '@/components/intake/carry';
 import type { BillRead } from '@/lib/analyser/read';
 
-type Phase = 'door' | 'tips' | 'reading' | 'reveal' | 'failed' | 'done';
+type Phase = 'door' | 'tips' | 'gather' | 'reading' | 'reveal' | 'failed' | 'done';
 type Failure = { reason: AnalyserFailure; partial: Partial<AnalyserRead> | null };
 
 // Under Vercel's 4.5 MB body limit (M9): checked here, before a byte is sent.
@@ -67,33 +69,8 @@ function periodLabel(a: string | null, b: string | null): string | null {
   return `${da} ${MONTHS[ma - 1]}${ya !== yb ? ` ${ya}` : ''} to ${db} ${MONTHS[mb - 1]} ${yb}`;
 }
 
-/** Shrink a phone photo before it leaves the phone: longest edge 2000 px, JPEG 0.85. */
-async function shrink(file: File): Promise<File> {
-  if (!file.type.startsWith('image/') || file.type === 'image/gif') return file;
-  try {
-    const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
-    if (scale === 1 && file.size < 1_500_000 && file.type !== 'image/heic' && file.type !== 'image/heif') {
-      bmp.close();
-      return file;
-    }
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(bmp.width * scale);
-    canvas.height = Math.round(bmp.height * scale);
-    canvas.getContext('2d')?.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    bmp.close();
-    const blob: Blob | null = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.85));
-    if (!blob || blob.size >= file.size) return file;
-    track('upload_shrunk', { before: file.size, after: blob.size });
-    return new File([blob], 'bill.jpg', { type: 'image/jpeg' });
-  } catch {
-    // HEIC on a browser that cannot decode it: send it as it is.
-    return file;
-  }
-}
-
 /** Upload with real progress (fetch cannot report it). */
-function upload(file: File, onProgress: (p: number) => void, onSent: () => void): Promise<{ status: number; data: AnalyserResponse | null }> {
+function upload(files: File[], onProgress: (p: number) => void, onSent: () => void): Promise<{ status: number; data: AnalyserResponse | null }> {
   return new Promise((resolve) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', '/api/analyse-bill');
@@ -107,7 +84,8 @@ function upload(file: File, onProgress: (p: number) => void, onSent: () => void)
     xhr.onerror = () => resolve({ status: 0, data: null });
     xhr.ontimeout = () => resolve({ status: 504, data: { ok: false, reason: 'timeout' } });
     const form = new FormData();
-    form.append('bill', file);
+    // Every photo under the one field name, first photo first (src/lib/intake/billFiles.ts).
+    for (const f of files) form.append('bill', f);
     xhr.send(form);
   });
 }
@@ -144,7 +122,8 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
   const [sentEstimate, setSentEstimate] = useState(true);
   const [segment, setSegment] = useState<Segment>('domestic');
   const [config, setConfig] = useState<IntakeConfig | null>(null);
-  const [preview, setPreview] = useState<{ url: string | null; pdf: boolean } | null>(null);
+  const [photos, setPhotos] = useState<BillPhoto[]>([]);
+  const [trayNote, setTrayNote] = useState<string | null>(null);
   const [stage, setStage] = useState<'sending' | 'reading' | 'still'>('sending');
   const [progress, setProgress] = useState(0);
   const [read, setRead] = useState<BillRead | null>(null);
@@ -168,7 +147,9 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
   const askRef = useRef<HTMLDivElement>(null);
   const savingRef = useRef<HTMLDivElement>(null);
   const runRef = useRef(0);
-  const lastFile = useRef<File | null>(null);
+  const lastFiles = useRef<File[]>([]);
+  const photosRef = useRef<BillPhoto[]>([]);
+  photosRef.current = photos;
   const viewed = useRef(false);
 
 
@@ -364,8 +345,9 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
 
   const reset = useCallback(() => {
     runRef.current += 1;
-    if (preview?.url) URL.revokeObjectURL(preview.url);
-    setPreview(null);
+    for (const p of photosRef.current) if (p.url) URL.revokeObjectURL(p.url);
+    setPhotos([]);
+    setTrayNote(null);
     setRead(null);
     setFailure(null);
     setPerPick(null);
@@ -374,7 +356,7 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
     setQuote(null);
     setQuoteStatus('idle');
     setPhase('door');
-  }, [preview]);
+  }, []);
 
   const fail = (reason: AnalyserFailure, partial: Partial<AnalyserRead> | null = null) => {
     setFailure({ reason, partial });
@@ -384,32 +366,85 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
     funnel('read_fail', { door, reason, flow_id: fid });
   };
 
-  const onFile = async (raw: File | undefined, method: 'camera' | 'file' | 'drop') => {
-    if (!raw) return;
-    const run = (runRef.current += 1);
-    track('upload_start', { method, segment, flow_id: fid });
-    funnel('upload_started', { door, method, segment, flow_id: fid });
-    // The exit quiz never interrupts someone who has started on their bill.
-    try {
-      sessionStorage.setItem('si_analyser_started', '1');
-    } catch {
-      /* private mode */
+  /**
+   * Photos in (1 Dec 2026, Cal: "more pictures"). The first lands on the
+   * gather screen, which asks quietly for the back of the bill and another
+   * bill; "Read my bill" sends whatever is there, so one photo still works.
+   */
+  const onFiles = async (list: FileList | File[] | null | undefined, method: 'camera' | 'file' | 'drop') => {
+    const raw = Array.from(list ?? []);
+    if (!raw.length) return;
+    const first = photosRef.current.length === 0;
+    const run = runRef.current;
+    if (first) {
+      track('upload_start', { method, segment, flow_id: fid });
+      funnel('upload_started', { door, method, segment, flow_id: fid });
+      // The exit quiz never interrupts someone who has started on their bill.
+      try {
+        sessionStorage.setItem('si_analyser_started', '1');
+      } catch {
+        /* private mode */
+      }
+    } else {
+      track('upload_more', { method, count: photosRef.current.length + raw.length, flow_id: fid });
     }
-    const okType = /^image\//.test(raw.type) || raw.type === 'application/pdf' || /\.(pdf|jpe?g|png|webp|heic|heif)$/i.test(raw.name);
-    if (!okType) return fail('wrong_type');
-    const file = await shrink(raw);
-    if (run !== runRef.current) return;
-    if (file.size > MAX_BYTES) return fail('too_big');
-    lastFile.current = file;
-    const pdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-    if (preview?.url) URL.revokeObjectURL(preview.url);
-    setPreview({ url: pdf ? null : URL.createObjectURL(file), pdf });
+    const room = MAX_BILL_PHOTOS - photosRef.current.length;
+    const picked = raw.slice(0, Math.max(0, room));
+    if (!picked.some(isBillFile)) {
+      if (first) return fail('wrong_type');
+      setTrayNote(FAIL_COPY.wrong_type.line);
+      return;
+    }
+    const added: BillPhoto[] = [];
+    let note: string | null = raw.length > room ? BILL_PHOTO_COPY.full : null;
+    let total = totalBytes(photosRef.current);
+    for (const f of picked.filter(isBillFile)) {
+      const file = await shrinkBillPhoto(f);
+      if (file.size > MAX_BYTES) {
+        note = TOO_BIG_LINE;
+        continue;
+      }
+      if (total + file.size > MAX_BILL_TOTAL) {
+        note = BILL_PHOTO_COPY.tooBigTogether;
+        continue;
+      }
+      total += file.size;
+      const pdf = isPdf(file);
+      added.push({ id: photoId(), file, pdf, url: pdf ? null : URL.createObjectURL(file) });
+    }
+    if (run !== runRef.current) {
+      for (const p of added) if (p.url) URL.revokeObjectURL(p.url);
+      return;
+    }
+    if (!added.length && first) return fail('too_big');
+    setPhotos((p) => [...p, ...added]);
+    setTrayNote(note);
+    setPhase('gather');
+    setAnnounce(added.length ? (photosRef.current.length + added.length === 1 ? 'Photo added' : `${photosRef.current.length + added.length} photos added`) : note ?? '');
+  };
+
+  const removePhoto = (id: string) => {
+    const gone = photosRef.current.find((p) => p.id === id);
+    if (gone?.url) URL.revokeObjectURL(gone.url);
+    const left = photosRef.current.filter((p) => p.id !== id);
+    setTrayNote(null);
+    if (!left.length) return reset();
+    setPhotos(left);
+    setAnnounce(`Removed. ${left.length === 1 ? '1 photo' : `${left.length} photos`} left.`);
+  };
+
+  /** Every photo gathered, in one read. */
+  const readAll = async (files: File[] = photosRef.current.map((p) => p.file)) => {
+    if (!files.length) return;
+    const run = (runRef.current += 1);
+    lastFiles.current = files;
     setProgress(0);
     setStage('sending');
     setPhase('reading');
     setAnnounce('Reading your bill');
+    track('read_start', { photos: files.length, flow_id: fid });
     const started = Date.now();
-    const r = await upload(file, (p) => run === runRef.current && setProgress(p), () => run === runRef.current && setStage('reading'));
+    const r = await upload(files, (p) => run === runRef.current && setProgress(p), () => run === runRef.current && setStage('reading'));
     if (run !== runRef.current) return;
     const d = r.data;
     // 413: the platform refused the size before our route ran (its body is not ours).
@@ -485,7 +520,7 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
     setDragging(false);
-    void onFile(e.dataTransfer.files?.[0], 'drop');
+    void onFiles(e.dataTransfer.files, 'drop');
   };
 
   /* ── Pieces ─────────────────────────────────────────────────── */
@@ -508,23 +543,24 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
         tabIndex={-1}
         aria-hidden="true"
         onChange={(e) => {
-          const f = e.target.files?.[0];
+          const f = Array.from(e.target.files ?? []);
           e.target.value = '';
-          void onFile(f, 'camera');
+          void onFiles(f, 'camera');
         }}
       />
       <input
         ref={fileRef}
         type="file"
         accept="image/*,application/pdf"
+        multiple
         className="si-sr"
         tabIndex={-1}
         aria-hidden="true"
         data-an-file=""
         onChange={(e) => {
-          const f = e.target.files?.[0];
+          const f = Array.from(e.target.files ?? []);
           e.target.value = '';
-          void onFile(f, 'file');
+          void onFiles(f, 'file');
         }}
       />
     </>
@@ -658,10 +694,39 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
     </div>
   );
 
+  /* After the first photo: the quiet ask for more, and the read in one tap (1 Dec 2026). */
+  const gatherCard = (
+    <div className="si-an-card si-an-gather" data-an-gather="" onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop}>
+      <div className="si-an-gather__pitch">
+        <h2 className="si-an-h" ref={headRef} tabIndex={-1}>
+          Want a more accurate read?
+        </h2>
+        <p className="si-an-line">One photo is enough. The back of the bill and other bills add more figures.</p>
+      </div>
+      <div className="si-an-gather__act">
+        <BillPhotoTray
+          photos={photos}
+          note={trayNote}
+          onRemove={removePhoto}
+          onAdd={(why) => {
+            track('upload_more_click', { why, count: photos.length, flow_id: fid });
+            fileRef.current?.click();
+          }}
+        />
+        <div className="si-an-stack">
+          <button type="button" className="si-btn si-btn--primary" onClick={() => void readAll()} data-an-read="">
+            {photos.length > 1 ? `Read all ${photos.length}` : 'Read my bill'}
+          </button>
+        </div>
+      </div>
+      {inputs}
+    </div>
+  );
+
   const readingCard = (
     <div className="si-an-card si-an-reading" role="status" aria-busy="true">
       <div className="si-an-thumb" aria-hidden="true">
-        {preview?.url ? <img src={preview.url} alt="" /> : <FileText size={40} />}
+        {photos[0]?.url ? <img src={photos[0].url} alt="" /> : <FileText size={40} />}
         <span className="si-an-scan" />
       </div>
       <div className="si-an-reading__text">
@@ -681,7 +746,7 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
           </span>
         ) : null}
         <button type="button" className="si-btn--quiet" onClick={reset}>
-          Wrong photo? Retake
+          {photos.length > 1 ? 'Wrong photos? Start again' : 'Wrong photo? Retake'}
         </button>
       </div>
     </div>
@@ -704,7 +769,7 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
               <RotateCcw size={18} aria-hidden="true" /> Retake the photo
             </button>
           ) : failure.reason === 'offline' ? (
-            <button type="button" className="si-btn--quiet" onClick={() => { const f = lastFile.current; if (f) void onFile(f, 'file'); else reset(); }} data-an-retry="">
+            <button type="button" className="si-btn--quiet" onClick={() => { const f = lastFiles.current; if (f.length) void readAll(f); else reset(); }} data-an-retry="">
               Try your bill again
             </button>
           ) : (
@@ -1231,6 +1296,7 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
   let body: ReactNode;
   if (phase === 'door') body = doorCard;
   else if (phase === 'tips') body = tipsCard;
+  else if (phase === 'gather') body = gatherCard;
   else if (phase === 'reading') body = readingCard;
   else if (phase === 'failed') body = failedCard;
   else if (phase === 'done') body = doneCard;

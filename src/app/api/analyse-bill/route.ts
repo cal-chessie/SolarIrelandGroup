@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { AnalyserFailure, AnalyserRead, AnalyserResponse } from '@/lib/intake/contract';
-import { billFileType, MAX_UPLOAD_BYTES } from '@/lib/intake/upload';
+import { billParts, combinedAnnual, combineNote, readBillFiles } from '@/lib/intake/billFiles';
 import { intakeMode } from '@/lib/intake/mode';
 import { scenarioOf, sleep } from '@/lib/intake/stub/state';
 import { ANALYSER_PROMPT, anonymousOf, canPrice, isNotABill, toAnalyserRead } from '@/lib/analyser/read';
@@ -8,7 +8,10 @@ import { STUB_FAILURES, STUB_READS } from '@/lib/analyser/stub';
 import { modelFields } from '@/lib/aiModels';
 
 /**
- * POST /api/analyse-bill  (multipart, field "bill": a photo, screenshot or PDF)
+ * POST /api/analyse-bill  (multipart, field "bill": a photo, screenshot or PDF,
+ * repeated up to four times since 1 Dec 2026: the front and back of a bill
+ * and/or more bills. All parts go to the reader in one call; see
+ * src/lib/intake/billFiles.ts. One part reads exactly as before.)
  *
  * Cal's Bill Analyser, rebuilt for the call funnel (4 Nov 2026). It READS the
  * bill and nothing else: every field comes back as printed or null, and the
@@ -40,7 +43,7 @@ import { modelFields } from '@/lib/aiModels';
  * page can make the battery case from the homeowner's own bill. They are not
  * added to the anonymous observation, whose shape AISolar's ingest owns.
  *
- * STUB mode (INTAKE_CONTRACT_MODE=stub, never production): the file is
+ * STUB mode (INTAKE_CONTRACT_MODE=stub, never production): every file is
  * checked for size and type and discarded unread. Nothing goes to OpenRouter
  * or AISolar. The answer is a fixture chosen by the si_stub_scenario cookie.
  */
@@ -48,8 +51,8 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-// Under Vercel's 4.5 MB body limit, so this route's own answer is what the homeowner sees (M9).
-const MAX_FILE_BYTES = MAX_UPLOAD_BYTES;
+// Under Vercel's 4.5 MB body limit, so this route's own answer is what the homeowner sees (M9):
+// each part and all parts together are capped in readBillFiles.
 const TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'application/pdf']);
 const READ_TIMEOUT_MS = 45_000;
 
@@ -87,19 +90,21 @@ function partialOf(read: AnalyserRead): Partial<AnalyserRead> | null {
 export async function POST(request: Request) {
   if (isRateLimited(clientIp(request))) return fail('rate_limited', 429);
 
-  let file: File | null = null;
+  let form: FormData | null = null;
   try {
-    const form = await request.formData();
-    const f = form.get('bill');
-    file = f instanceof File ? f : null;
+    form = await request.formData();
   } catch {
-    file = null;
+    form = null;
   }
-  if (!file) return fail('unreadable', 400);
-  if (file.size > MAX_FILE_BYTES) return fail('too_big', 413);
   // An empty type is taken only when the magic bytes say PDF, JPEG, PNG or HEIC (M9), never assumed JPEG.
-  const mime = await billFileType(file, TYPES);
-  if (!mime) return fail('wrong_type', 415);
+  const got = await readBillFiles(form, TYPES);
+  if (!got.ok) {
+    if (got.reason === 'none') return fail('unreadable', 400);
+    if (got.reason === 'wrong_type') return fail('wrong_type', 415);
+    // Too many parts never comes from the page (it stops at four): the contract has no word for it, so it is "too big".
+    return fail('too_big', 413);
+  }
+  const files = got.files;
 
   if (intakeMode() === 'stub') {
     // The bytes are not read, not kept and not sent anywhere.
@@ -113,15 +118,8 @@ export async function POST(request: Request) {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return fail('offline', 503);
 
-  const bytes = Buffer.from(await file.arrayBuffer());
-  if (bytes.length === 0) return fail('unreadable', 400);
-  if (bytes.length > MAX_FILE_BYTES) return fail('too_big', 413);
-
-  // A PDF goes as a file part, an image as an image part.
-  const part =
-    mime === 'application/pdf'
-      ? { type: 'file', file: { filename: 'bill.pdf', file_data: `data:application/pdf;base64,${bytes.toString('base64')}` } }
-      : { type: 'image_url', image_url: { url: `data:${mime};base64,${bytes.toString('base64')}` } };
+  // Every part in one call: a PDF as a file part, an image as an image part.
+  const parts = billParts(files);
 
   let content = '';
   try {
@@ -133,7 +131,7 @@ export async function POST(request: Request) {
         'HTTP-Referer': 'https://solarirelandgroup.ie',
         'X-Title': 'Solar Ireland Bill Analyser',
       },
-      body: JSON.stringify({ ...modelFields('bill'), temperature: 0, messages: [{ role: 'user', content: [{ type: 'text', text: ANALYSER_PROMPT }, part] }] }),
+      body: JSON.stringify({ ...modelFields('bill'), temperature: 0, messages: [{ role: 'user', content: [{ type: 'text', text: ANALYSER_PROMPT + combineNote(files.length) }, ...parts] }] }),
       signal: AbortSignal.timeout(READ_TIMEOUT_MS),
     });
     if (res.status === 429) return fail('rate_limited', 429);
@@ -159,6 +157,14 @@ export async function POST(request: Request) {
   if (!raw) return fail('unreadable', 200);
 
   const read = toAnalyserRead(raw);
+  // Several bills back to back: the year from all of them, worked out here (never labelled as printed).
+  if (files.length > 1 && read.annualKwhSource !== 'bill') {
+    const year = combinedAnnual(raw, read.days ?? 0);
+    if (year !== null) {
+      read.annualKwh = year;
+      read.annualKwhSource = 'worked_out';
+    }
+  }
   if (isNotABill(raw, read)) return fail('not_bill', 200);
   if (!canPrice(read)) return fail('unreadable', 200, partialOf(read));
 
