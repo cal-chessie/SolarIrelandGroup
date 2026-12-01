@@ -5,6 +5,7 @@ import { intakeMode } from '@/lib/intake/mode';
 import { scenarioOf, sleep } from '@/lib/intake/stub/state';
 import { ANALYSER_PROMPT, anonymousOf, canPrice, isNotABill, toAnalyserRead } from '@/lib/analyser/read';
 import { STUB_FAILURES, STUB_READS } from '@/lib/analyser/stub';
+import { modelFields } from '@/lib/aiModels';
 
 /**
  * POST /api/analyse-bill  (multipart, field "bill": a photo, screenshot or PDF)
@@ -21,7 +22,7 @@ import { STUB_FAILURES, STUB_READS } from '@/lib/analyser/stub';
  *   1. It is held in this server's memory for this one request. It is never
  *      written to disk, logged, or kept after the answer goes back.
  *   2. It is sent to OpenRouter (the AI reading service, model
- *      BILL_VISION_MODEL, default google/gemini-2.5-flash) to pick out the
+ *      BILL_VISION_MODEL, else the list in src/lib/aiModels.ts) to pick out the
  *      figures. What OpenRouter and the model provider retain is governed by
  *      that account's settings, which no code here can see, so the page makes
  *      no promise about them.
@@ -116,7 +117,6 @@ export async function POST(request: Request) {
   if (bytes.length === 0) return fail('unreadable', 400);
   if (bytes.length > MAX_FILE_BYTES) return fail('too_big', 413);
 
-  const model = process.env.BILL_VISION_MODEL || 'google/gemini-2.5-flash';
   // A PDF goes as a file part, an image as an image part.
   const part =
     mime === 'application/pdf'
@@ -133,7 +133,7 @@ export async function POST(request: Request) {
         'HTTP-Referer': 'https://solarirelandgroup.ie',
         'X-Title': 'Solar Ireland Bill Analyser',
       },
-      body: JSON.stringify({ model, temperature: 0, messages: [{ role: 'user', content: [{ type: 'text', text: ANALYSER_PROMPT }, part] }] }),
+      body: JSON.stringify({ ...modelFields('bill'), temperature: 0, messages: [{ role: 'user', content: [{ type: 'text', text: ANALYSER_PROMPT }, part] }] }),
       signal: AbortSignal.timeout(READ_TIMEOUT_MS),
     });
     if (res.status === 429) return fail('rate_limited', 429);

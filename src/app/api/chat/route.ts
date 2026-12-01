@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { SOLAR_DATA } from '@/lib/solar-data';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { providerDetail, reportChatFailure } from '@/lib/chatFailure';
+import { modelFields } from '@/lib/aiModels';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -216,7 +217,7 @@ export async function POST(request: Request) {
           'X-Title': 'Solar Ireland Chat',
         },
         body: JSON.stringify({
-          model: process.env.CHAT_MODEL || 'google/gemini-2.5-flash',
+          ...modelFields('chat'),
           messages: chatMessages,
           // 500 tokens is roughly 375 words, which on a 375px phone is most of
           // a screen and a lot of scrolling. A hard ceiling backs up the format

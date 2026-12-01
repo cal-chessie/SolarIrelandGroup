@@ -18,6 +18,7 @@
  * two-month bill read as one month would double an estimate).
  */
 import type { BillReadResult } from '@/lib/intake/contract';
+import { modelFields } from '@/lib/aiModels';
 
 const PROMPT = `You are reading a photo or scan of an Irish electricity bill.
 Return ONLY a JSON object with these fields, copied exactly as printed. Use null for anything you cannot see clearly. Never guess, never estimate.
@@ -93,7 +94,6 @@ export type VisionResult = { ok: true; raw: unknown } | { ok: false; reason: 'un
 export async function readBillWithVision(file: File, fetcher: typeof fetch = fetch): Promise<VisionResult> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return { ok: false, reason: 'unavailable' };
-  const model = process.env.BILL_VISION_MODEL || 'google/gemini-2.5-flash';
   const bytes = Buffer.from(await file.arrayBuffer());
   if (bytes.length === 0 || bytes.length > 5 * 1024 * 1024) return { ok: false, reason: 'unreadable' };
   const mime = file.type || 'image/jpeg';
@@ -107,7 +107,7 @@ export async function readBillWithVision(file: File, fetcher: typeof fetch = fet
         'X-Title': 'Solar Ireland intake bill read',
       },
       body: JSON.stringify({
-        model,
+        ...modelFields('bill'),
         temperature: 0,
         messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: `data:${mime};base64,${bytes.toString('base64')}` } }] }],
       }),
