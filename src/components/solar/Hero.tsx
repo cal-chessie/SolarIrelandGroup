@@ -56,7 +56,7 @@ export default function Hero() {
         <div className="hero-bg absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-[#0a0a0a]" />
       </div>
 
-      <div className="relative z-10 w-full max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-8 sm:pb-16 lg:pt-28 lg:pb-32">
+      <div className="relative z-10 w-full max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-6 sm:pb-16 lg:pt-28 lg:pb-32">
         <div className="mx-auto max-w-3xl text-center flex flex-col items-center lg:relative lg:mx-0 lg:max-w-none lg:text-left lg:items-start">
           <span
             className="hero-fade-up inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest rounded-full bg-black/40 text-amber-400 border border-white/[0.15]"
@@ -127,14 +127,14 @@ export default function Hero() {
               scroll made the page stutter), so this stack centres in the
               lane left of it (the 5.5rem the sticky CTA also leaves) and
               "Daylight over Ireland" never sits under it. */}
-          <div className="mt-4 sm:mt-8 max-sm:pr-[5.5rem] flex flex-col items-center gap-4 lg:absolute lg:right-0 lg:top-4 lg:mt-0 lg:flex-row lg:gap-6">
-            <div className="hero-fade-up" style={{ animationDelay: '0.4s' }}>
+          <div className="mt-5 sm:mt-8 flex flex-row items-center justify-center gap-3 sm:gap-4 lg:absolute lg:right-0 lg:top-4 lg:mt-0 lg:flex-row lg:gap-6">
+            <div className="hero-fade-up max-sm:hidden" style={{ animationDelay: '0.4s' }}>
               <Image
                 src="/bumblebee-hero.webp"
                 alt="Solar Ireland's bumblebee"
                 width={160}
                 height={160}
-                className="h-bee h-bee--bob w-20 h-20 sm:w-28 sm:h-28 lg:w-40 lg:h-40 xl:w-44 xl:h-44"
+                className="h-bee h-bee--bob w-12 h-12 sm:w-28 sm:h-28 lg:w-40 lg:h-40 xl:w-44 xl:h-44"
               />
             </div>
             <div>

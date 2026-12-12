@@ -151,11 +151,12 @@ export default function Navbar() {
                 The rest of the site's visible brand stays "Solar Ireland". It
                 is six letters longer: at lg the text stays text-lg and the
                 gaps stay tight so the CTA still fits at 1024. */}
+            {/* 12 Dec (Cal: "CAN WE CALL IT JUST SOLAR IRELAND"): the wordmark reads Solar Ireland, Ireland in amber. Page titles and schema keep their existing names (rankings untouched). */}
             {/* Stage 1 (Cal: "the header logo looks like an empty ring"):
                 the wordmark now shows on phones too, beside the ring. At lg
                 it drops to text-base so the seven links and the CTA fit. */}
             <span className="font-bold text-white text-[17px] sm:text-lg lg:text-base xl:text-2xl tracking-wide leading-none whitespace-nowrap">
-              Solar Ireland <span className="text-amber-400">Group</span>
+              Solar <span className="text-amber-400">Ireland</span>
             </span>
           </a>
 

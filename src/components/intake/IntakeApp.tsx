@@ -2175,7 +2175,7 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
           <div className="si-header__half si-header__half--left">
             <a className="si-mark" href="/">
               <img src="/logo-sm.webp" alt="" width={32} height={36} />
-              <span className="si-mark__name">Solar Ireland Group</span>
+              <span className="si-mark__name">Solar Ireland</span>
             </a>
             {depth > 1 && step !== 'done' ? (
               <button type="button" className="si-header-link si-header-back" onClick={back}>

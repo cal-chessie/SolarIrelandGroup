@@ -291,7 +291,7 @@
      Analyser, the grants block) moved by the full amount, because iOS has no
      scroll anchoring to hide it. Width never changes while scrolling, so the
      phone and tablet heights are derived from width alone. */
-  min-height: clamp(560px, 160vw, 720px);
+  min-height: clamp(520px, 140vw, 640px);
   overflow: hidden;
   contain: layout;
 }

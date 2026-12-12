@@ -192,7 +192,7 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
           <div className="flex items-center justify-between px-5 h-14 border-b border-white/[0.05]">
             <div className="flex items-center gap-2.5">
               <Image src="/logo-sm.webp" alt="Solar Ireland Group" className="h-7 w-auto" width={28} height={32} />
-              <span className="font-bold text-white text-sm xl:text-base tracking-wide">Solar Ireland Group</span>
+              <span className="font-bold text-white text-sm xl:text-base tracking-wide">Solar Ireland</span>
             </div>
             <button
               onClick={onClose}
