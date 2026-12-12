@@ -38,8 +38,10 @@
   --si-on-amber: #0a0a0a;
   --si-amber-wash: rgba(255, 185, 0, 0.1);
   --si-focus: #facc15;
-  --si-green: #05df72;
-  --si-green-wash: rgba(5, 223, 114, 0.1);
+  /* Stage 1 (12 Dec 2026): black, yellow and white only on the site. The
+     "done" colour is white now; the amber stays the one live accent. */
+  --si-green: #ffffff;
+  --si-green-wash: rgba(255, 255, 255, 0.08);
   --si-red: #ff6467;
 
   --si-shadow-sheet: 0 24px 64px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);

@@ -24,9 +24,16 @@ const ExitIntent = dynamic(() => import('./ExitIntent'), { ssr: false });
  *     legal document or checking their own installation. Selling there is rude
  *     and it is not what they came for.
  */
+/*
+ * Stage 1 (12 Dec 2026, Cal: "keep one Check my savings journey; remove or
+ * delay the pop-up quiz so it never interrupts the bill analyser"): every
+ * page now passes exit={false}, so the exit quiz is off sitewide and the
+ * Bill Analyser is the one savings journey. The quiz stays in the codebase,
+ * off, until Cal decides whether it returns anywhere.
+ */
 export default function PageIntake({
   sticky,
-  exit = true,
+  exit = false,
 }: {
   /** Pass null for pages that should not carry a sticky bar. */
   sticky?: { label: string; scrollTo?: string | null; href?: string } | null;

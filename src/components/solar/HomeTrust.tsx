@@ -1,4 +1,5 @@
 import TrustPhoto from './TrustPhoto';
+import { AfterInstallPoints } from './AfterInstall';
 
 /**
  * The one consolidated trust block (homepage). Every fact is on the brief's
@@ -25,8 +26,6 @@ const FACTS: { big: string; line: string }[] = [
   { big: 'SEAI', line: 'Registered installers' },
   { big: 'RECI', line: 'Registered electricians' },
   { big: '2019', line: 'Founded' },
-  { big: '5 years', line: 'Workmanship warranty' },
-  { big: '25 years', line: 'Panel warranty' },
   { big: 'BER', line: 'We book it for you' },
 ];
 
@@ -64,6 +63,14 @@ export default function HomeTrust() {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* Stage 1, the 20-year thread, folded in here rather than added as a
+            new section (Cal: take away as much as we add). The two warranty
+            facts above moved into "Looked after". */}
+        <div className="mt-12" data-reveal="">
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">After the install, we stay with your home.</h3>
+          <AfterInstallPoints className="mt-6" />
         </div>
       </div>
     </section>

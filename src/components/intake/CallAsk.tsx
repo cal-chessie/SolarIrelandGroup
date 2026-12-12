@@ -728,6 +728,10 @@ function CallForm({
  * and the owner has it by email (lib/intake/live/outbox.ts). Nothing has been
  * emailed to the homeowner, so the held state never says "check your inbox".
  */
+/** The confirmation's long-term line (Stage 1, Cal to approve word by word). */
+export const LONG_TERM_LINE =
+  'The install is the start. We stay with your home after it, looking after the system and helping it grow if you add a battery, an EV or electric heating later.';
+
 export function callDoneCopy(o: { held: boolean; first: string; estimate?: boolean; typed?: boolean; pdf?: boolean; business?: boolean }): { title: string; facts: string; announce: string } {
   // Cal, 17 Nov 2026: the estimate leads every confirmation, never "we'll ring".
   const thanks = `Thanks${o.first ? `, ${o.first}` : ''}.`;
@@ -790,6 +794,9 @@ export function CallDone({
         {copy.title}
       </H>
       {copy.facts ? <p className="si-facts">{copy.facts}</p> : null}
+      {/* Stage 1, the 20-year thread (Cal, 12 Dec 2026). Intent, not a
+          product: no names, no prices, nothing we cannot do today. */}
+      {!business ? <p className="si-facts" data-long-term="">{LONG_TERM_LINE}</p> : null}
       {footer}
     </div>
   );

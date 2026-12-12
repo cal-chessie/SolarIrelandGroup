@@ -96,13 +96,13 @@ type Extra = (typeof EXTRAS)[number]['v'];
 type Stage = 'segment' | 'interest' | 'bill' | 'extras' | 'result' | 'ask' | 'done';
 const ORDER: Stage[] = ['segment', 'interest', 'bill', 'extras', 'result', 'ask'];
 const TRUST: { icon: LucideIcon; label: string; color: string }[] = [
-  { icon: Shield, label: 'SEAI Registered', color: 'text-green-400/70' },
+  { icon: Shield, label: 'SEAI Registered', color: 'text-amber-400/70' },
   { icon: Award, label: '25-year panel warranty', color: 'text-yellow-400/70' },
-  { icon: Check, label: '5-year workmanship', color: 'text-sky-400/70' },
-  { icon: FileCheck, label: 'We book your BER', color: 'text-violet-400/70' },
+  { icon: Check, label: '5-year workmanship', color: 'text-amber-400/70' },
+  { icon: FileCheck, label: 'We book your BER', color: 'text-amber-400/70' },
 ];
 /* Homes only: business solar is not zero-rated (Cal, 11 Nov). */
-const HOME_VAT = { icon: Percent, label: '0% VAT on solar for homes', color: 'text-sky-400/70' };
+const HOME_VAT = { icon: Percent, label: '0% VAT on solar for homes', color: 'text-amber-400/70' };
 
 function flowId(): string {
   const b = new Uint8Array(8);
@@ -150,7 +150,7 @@ function OptionCard({
 }) {
   const tile =
     tone === 'green'
-      ? 'from-green-400/10 to-green-500/[0.05] border-green-400/10'
+      ? 'from-amber-400/10 to-amber-500/[0.05] border-amber-400/10'
       : 'from-yellow-400/10 to-yellow-500/[0.05] border-yellow-400/10';
   return (
     <button
@@ -166,7 +166,7 @@ function OptionCard({
       <span
         className={`w-10 h-10 rounded-xl bg-gradient-to-br ${tile} border flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300`}
       >
-        <Icon className={`w-[18px] h-[18px] ${tone === 'green' ? 'text-green-400' : 'text-yellow-400'}`} aria-hidden="true" />
+        <Icon className={`w-[18px] h-[18px] ${tone === 'green' ? 'text-amber-400' : 'text-yellow-400'}`} aria-hidden="true" />
       </span>
       <span className="flex-1 min-w-0">
         <span className="block text-[15px] font-bold text-white mb-0.5">{title}</span>
@@ -356,16 +356,16 @@ export default function ExitIntent() {
   if (stage === 'segment') {
     body = (
       <>
-        <div className="exit-intent-el exit-intent-el-1 flex items-center gap-2 mb-5 px-3 py-2 rounded-full bg-green-500/[0.06] border border-green-500/[0.1] w-fit">
+        <div className="exit-intent-el exit-intent-el-1 flex items-center gap-2 mb-5 px-3 py-2 rounded-full bg-amber-500/[0.06] border border-amber-500/[0.1] w-fit">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-400" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
           </span>
-          <span className="text-[11px] text-green-400/90 font-medium">SEAI-registered installer covering all 32 counties</span>
+          <span className="text-[11px] text-amber-400/90 font-medium">SEAI-registered installer covering all 32 counties</span>
         </div>
         <div className="exit-intent-el exit-intent-el-2 mb-4">
           {head("Is this for your", "home or a business?")}
-          <p className="text-sm text-gray-400 leading-relaxed">Four quick taps and we&apos;ll show you what it could save. No email needed to see it.</p>
+          <p className="text-sm text-gray-400 leading-relaxed">Four quick taps and we&apos;ll show you what it could save. We only ask for your details if you want a call.</p>
         </div>
         <div className="exit-intent-el exit-intent-el-3 space-y-2 mb-4">
           {(
@@ -755,7 +755,7 @@ export default function ExitIntent() {
                 }}
                 className="flex-1 flex items-center justify-center gap-2 px-4 py-3 min-h-11 rounded-xl bg-white/[0.03] border border-white/[0.06] text-sm text-gray-400 hover:text-white hover:bg-white/[0.06] hover:border-white/[0.1] transition-all duration-200"
               >
-                <MessageCircle className="w-4 h-4 text-green-400" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-amber-400" aria-hidden="true" />
                 <span className="text-[13px]">WhatsApp us instead</span>
               </a>
               <button

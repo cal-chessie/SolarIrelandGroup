@@ -402,6 +402,25 @@ export function recommendedSize(annualUsageKwh: number, homeId?: string): number
   return sizeSystemKwp(annualUsageKwh, homeId);
 }
 
+/**
+ * A first-year saving carried over the life of the panels AT TODAY'S PRICES
+ * (Stage 1, 12 Dec 2026: Cal wants the customer to feel the 20-year future,
+ * and the line must be true). Electricity and the export rate are held where
+ * they are now; only the panels age, at the engine's own degradation rate.
+ * total25yrSavingsEur above assumes prices rise 3% a year, so it is NOT a
+ * today's-prices figure and is never labelled as one. This is the
+ * conservative figure: if prices rise, the real saving is higher.
+ */
+export function lifetimeSavingsAtTodaysPricesEur(annualSavingEur: number, years = 25): number {
+  let total = 0;
+  let share = 1;
+  for (let year = 1; year <= years; year += 1) {
+    total += annualSavingEur * share;
+    share *= 1 - ENERGY.panelDegradationPerYear;
+  }
+  return Math.round(total / 100) * 100;
+}
+
 export function fmtEur(n: number): string {
   return '€' + Math.round(n).toLocaleString();
 }

@@ -30,6 +30,7 @@ import { intakeHref, openIntake } from '@/lib/intake/open';
 import { trackEvent } from '@/lib/analytics';
 import { funnel } from '@/lib/intake/funnel';
 import { ndmgDoubledLive, SOLAR_DATA } from '@/lib/solar-data';
+import { lifetimeSavingsAtTodaysPricesEur } from '@/lib/estimate';
 import { getConfig, getQuotes } from '@/components/intake/api';
 import { MAX_UPLOAD_BYTES, TOO_BIG_LINE } from '@/lib/intake/upload';
 import { BILL_PHOTO_COPY, isBillFile, isPdf, MAX_BILL_PHOTOS, MAX_BILL_TOTAL, photoId, shrinkBillPhoto, totalBytes, type BillPhoto } from '@/lib/intake/billPhotos';
@@ -601,7 +602,7 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
         <p className="si-an-kicker">Bill Analyser</p>
         <h2 className="si-an-door__title">See what solar saves you, from your bill.</h2>
         <p className="si-an-door__sub" data-an-sub="">
-          Your yearly saving, the right system, {grantWords} and your payback. Under a minute, nothing to sign up for.
+          Your yearly saving, the right system, {grantWords} and your payback, on screen in under a minute. We only ask for your details if you want the full estimate sent to you.
         </p>
       </div>
       <div className="si-an-door__mid">
@@ -1208,7 +1209,8 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
             </p>
           ) : (
             <p className="si-an-line">
-              With <span {...prov('estimate')}>{kwp(figures.kwp)}</span> of panels sized to your use.
+              With <span {...prov('estimate')}>{kwp(figures.kwp)}</span> of panels sized to your use
+              {figures.sizedAtMinimum ? ', our smallest system' : ''}.
               {figures.netCostEur != null ? (
                 <>
                   {' '}
@@ -1224,6 +1226,12 @@ export default function BillAnalyser({ variant = 'section', door = 'analyser', i
               A close estimate, not a quote.
             </p>
           )}
+          {/* Stage 1, the 20-year thread: the quote's own horizon figure. */}
+          {!isBiz && figures.annualSavingEur > 0 ? (
+            <p className="si-an-line" data-horizon="">
+              Over <span {...prov('settings')}>{figures.horizonYears} years</span>, about <b {...prov('estimate')}>{eur(lifetimeSavingsAtTodaysPricesEur(figures.annualSavingEur, figures.horizonYears))}</b> at today&apos;s electricity prices. The panels carry a {SOLAR_DATA.system.panelWarranty}-year warranty, and we stay with your home through those years.
+            </p>
+          ) : null}
         </>
       ) : quoteStatus === 'error' ? (
         <p className="si-an-line si-an-saving__down">We can&apos;t work out your saving this second. We can go through it with you on the call.</p>
