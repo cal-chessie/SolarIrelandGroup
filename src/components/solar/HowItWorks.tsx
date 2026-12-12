@@ -60,9 +60,6 @@ const steps: { title: string; body: React.ReactNode; who: string }[] = [
 export default function HowItWorks() {
   return (
     <section id="how-it-works" className="h-sec" aria-labelledby="how-title">
-      <div className="h-glow-clip" aria-hidden="true">
-        <div className="h-glow" style={{ width: 760, height: 460, left: '-10%', top: '24%' }} />
-      </div>
       <div className="h-wrap relative">
         <div className="h-head">
           <div data-reveal="">
@@ -80,7 +77,7 @@ export default function HowItWorks() {
         </div>
 
         <ol className="h-steps">
-          {/* The line fills yellow to green as the steps arrive. */}
+          {/* The line fills yellow as the steps arrive. */}
           <span className="h-steps__fill" data-reveal="" aria-hidden="true" />
           {steps.map((s, i) => (
             <li key={s.title} className="h-step" data-reveal="" style={{ ['--d' as string]: i }}>

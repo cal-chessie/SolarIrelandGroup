@@ -82,7 +82,7 @@ export default function Hero() {
             className="hero-fade-up mt-4 sm:mt-6 text-base sm:text-lg xl:text-xl text-gray-200/90 max-w-xl lg:max-w-lg xl:max-w-xl leading-relaxed"
             style={{ animationDelay: '0.35s' }}
           >
-            Upload your electricity bill and our AI will show you exactly what solar will save you.
+            Upload your electricity bill and our AI shows what solar saves you this year and over the life of your panels. We stay with your home long after the install.
           </p>
 
           <div
@@ -108,7 +108,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="hidden lg:inline-flex items-center justify-center whitespace-nowrap gap-2 px-8 min-h-[56px] rounded-full border border-white/[0.12] bg-black/30 text-white text-base font-medium hover:bg-white/[0.08] hover:border-white/25 transition-colors duration-200 active:scale-[0.98]"
             >
-              <MessageCircle className="w-4 h-4 text-green-400" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4 text-amber-400" aria-hidden="true" />
               WhatsApp Us
             </a>
           </div>
@@ -147,7 +147,7 @@ export default function Hero() {
           <p className="hero-fade-up hidden lg:flex mt-12 flex-wrap items-center gap-5 text-xs text-gray-400" style={{ animationDelay: '0.8s' }}>
             {SOLAR_DATA.serviceAreas.map((area) => (
               <span key={area} className="flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-green-400/60" aria-hidden="true" />
+                <span className="w-1 h-1 rounded-full bg-amber-400/60" aria-hidden="true" />
                 {area}
               </span>
             ))}
@@ -156,7 +156,7 @@ export default function Hero() {
       </div>
 
       <div className="hero-fade-up hidden lg:block absolute bottom-6 left-1/2 -translate-x-1/2 z-20" style={{ animationDelay: '1s' }} aria-hidden="true">
-        <ChevronDown className="w-5 h-5 text-white/25 scroll-bounce" />
+        <ChevronDown className="w-5 h-5 text-white/60 scroll-bounce" />
       </div>
     </section>
   );

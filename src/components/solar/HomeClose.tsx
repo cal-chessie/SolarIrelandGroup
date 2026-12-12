@@ -69,9 +69,6 @@ function Honeycomb() {
 export default function HomeClose() {
   return (
     <section id="get-started" className="h-sec" aria-labelledby="close-title">
-      <div className="h-glow-clip" aria-hidden="true">
-        <div className="h-glow" aria-hidden="true" style={{ width: 640, height: 420, left: '-8%', top: '10%' }} />
-      </div>
       <div className="h-wrap relative">
         <div className="h-close">
           <div className="h-close__copy" data-reveal="">

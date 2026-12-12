@@ -197,9 +197,6 @@ export default function GrantInfo() {
   const showNdmg = ndmgDoubledLive();
   return (
     <section id="grant-info" className="h-sec" aria-labelledby="grant-title">
-      <div className="h-glow-clip" aria-hidden="true">
-        <div className="h-glow" aria-hidden="true" style={{ width: 720, height: 520, right: '-12%', top: '18%' }} />
-      </div>
       <div className="h-wrap relative">
         <div className="h-split">
           <div>

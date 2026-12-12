@@ -213,11 +213,13 @@
   /* HERO ANIMATIONS */
 
   /* Staggered fade-up entrance */
+  /* Stage 1 (12 Dec 2026, Cal: "no delayed animation leaving an empty black
+     hero"): the subhead, the button and the trust row paint at full opacity
+     in the server HTML on the first frame. Only a short transform settles;
+     nothing waits on an opacity fade or on JavaScript. */
   .hero-fade-up {
-    opacity: 0;
-    transform: translateY(16px);
-    animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    will-change: transform, opacity;
+    opacity: 1;
+    animation: hero-rise-instant 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   /* LCP-critical headline: paint at first frame (opacity 1), animate transform only.
@@ -235,7 +237,7 @@
 
   /* Scroll indicator bounce */
   .scroll-bounce {
-    animation: scroll-bob 2s ease-in-out infinite;
+    animation: scroll-bob 2s ease-in-out 3;
   }
 
 /* WHATSAPP WIDGET ANIMATIONS */
@@ -256,7 +258,7 @@
      rule here. It beat Tailwind's `absolute` on the avatar dot and dropped it
      out of place as stray marks under the logo; the dot positions itself.) */
   .wa-pulse {
-    animation: wa-pulse-anim 2s ease-in-out infinite;
+    animation: wa-pulse-anim 2s ease-in-out 3;
   }
 
   /* Message entrance */
@@ -290,7 +292,7 @@
   75% { transform: translateY(-8px) rotate(-3deg); }
 }
 .bumblebee-float {
-  animation: bumblebee-float 3s ease-in-out infinite;
+  animation: bumblebee-float 3s ease-in-out 3;
 }
 
   /* WhatsApp FAB */
@@ -428,7 +430,7 @@
 
   /* Top accent bar shimmer */
 .exit-intent-shimmer-bar {
-  animation: exit-accent-shimmer 2.5s ease-in-out 0.5s infinite;
+  animation: exit-accent-shimmer 2.5s ease-in-out 0.5s 2;
 }
 @keyframes exit-accent-shimmer {
   0% { transform: translateX(-100%); }
@@ -542,8 +544,8 @@
   100% { transform: scale(1.08) translate(-1.2%, 0.8%); }
 }
 .hero-kenburns {
-  animation: hero-kenburns 32s ease-in-out infinite alternate;
-  will-change: transform;
+  /* One slow pass, then it rests (finite motion, Stage 1). */
+  animation: hero-kenburns 32s ease-in-out 1 both;
 }
 
 /* Headline gradient sheen: a slow light pass across "Your Asset." —
@@ -744,5 +746,26 @@
   [aria-label="Cookie consent"],
   [aria-label="Open chat"] {
     display: none !important;
+  }
+}
+
+/* The phone dock (Stage 1): see holdDock in src/lib/bottomLayer.ts. A solid
+   bar under the chat bee and the sticky CTA, and the same height of padding
+   at the foot of the page, so nothing floats over the copy on a phone. */
+@media (max-width: 1023.98px) {
+  body[data-dock] {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  body[data-dock]::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(84px + env(safe-area-inset-bottom));
+    background: #0a0a0a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 39;
+    pointer-events: none;
   }
 }
