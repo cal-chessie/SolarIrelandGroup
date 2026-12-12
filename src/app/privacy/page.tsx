@@ -159,7 +159,7 @@ function PrivacyContent() {
             <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.title}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -201,7 +201,7 @@ function PrivacyContent() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-200">{item.basis}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -243,23 +243,23 @@ function PrivacyContent() {
             key={item.name}
             className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]"
           >
-            <Server className="w-4 h-4 text-gray-600 mt-0.5 shrink-0" />
+            <Server className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.name}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.purpose}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.purpose}</p>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="p-5 rounded-xl bg-green-400/5 border border-green-400/15 mb-6">
+      <div className="p-5 rounded-xl bg-amber-400/5 border border-amber-400/15 mb-6">
         <div className="flex items-center gap-2 mb-2">
-          <Shield className="w-4 h-4 text-green-400" />
-          <p className="text-sm text-green-400 font-semibold">
+          <Shield className="w-4 h-4 text-amber-400" />
+          <p className="text-sm text-amber-400 font-semibold">
             We never sell your personal data - period.
           </p>
         </div>
-        <p className="text-sm text-gray-500 leading-relaxed">
+        <p className="text-sm text-gray-400 leading-relaxed">
           Solar Ireland Group does not sell, rent, trade, or otherwise monetise your personal information.
           All third-party data sharing is strictly limited to what is necessary to deliver our solar
           installation services, comply with legal obligations, and protect your warranty. Every
@@ -285,7 +285,7 @@ function PrivacyContent() {
             <div className="w-1.5 h-1.5 rounded-full bg-amber-400/50 mt-2 shrink-0" />
             <div>
               <span className="text-gray-300 font-mono text-xs">{item.name}</span>
-              <span className="text-gray-600 mx-2"> - </span>
+              <span className="text-gray-400 mx-2"> - </span>
               <span>{item.desc}</span>
             </div>
           </div>
@@ -373,7 +373,7 @@ function PrivacyContent() {
             <UserCheck className="w-4 h-4 text-amber-400/60 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.right}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -386,7 +386,7 @@ function PrivacyContent() {
             How to Exercise Your Rights
           </p>
         </div>
-        <p className="text-sm text-gray-500 leading-relaxed">
+        <p className="text-sm text-gray-400 leading-relaxed">
           To exercise any of your rights, contact our Data Protection Officer at{' '}
           <a
             href="mailto:sales@solarirelandgroup.ie"
@@ -454,7 +454,7 @@ function PrivacyContent() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-200">{item.category}</p>
-              <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{item.reason}</p>
+              <p className="text-sm text-gray-400 mt-0.5 leading-relaxed">{item.reason}</p>
             </div>
           </div>
         ))}
@@ -483,10 +483,10 @@ function PrivacyContent() {
           { title: 'Third-Party Security', desc: 'All subcontractors and service providers who process personal data on our behalf are contractually required to maintain equivalent security standards. We conduct due diligence assessments before engaging any new data processor.' },
         ].map((item) => (
           <div key={item.title} className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-            <Lock className="w-4 h-4 text-green-400/60 mt-0.5 shrink-0" />
+            <Lock className="w-4 h-4 text-amber-400/60 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.title}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -541,12 +541,12 @@ function PrivacyContent() {
             key={item.name}
             className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]"
           >
-            <ExternalLink className="w-4 h-4 text-gray-600 mt-0.5 shrink-0" />
+            <ExternalLink className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.name}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.purpose}</p>
-              <p className="text-xs text-gray-600 mt-1.5">
-                Privacy policy: <span className="text-gray-500">{item.link}</span>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.purpose}</p>
+              <p className="text-xs text-gray-400 mt-1.5">
+                Privacy policy: <span className="text-gray-400">{item.link}</span>
               </p>
             </div>
           </div>
@@ -624,7 +624,7 @@ function PrivacyContent() {
                 <Icon className="w-4 h-4 text-amber-400" />
               </div>
               <div>
-                <p className="text-xs text-gray-600">{item.label}</p>
+                <p className="text-xs text-gray-400">{item.label}</p>
                 <p className="text-sm font-medium text-gray-300 group-hover:text-amber-400 transition-colors">
                   {item.value}
                 </p>
@@ -684,16 +684,16 @@ function CollapsibleSection({
           <Icon className="w-4 h-4 text-amber-400" />
         </div>
         <div className="flex-1 min-w-0">
-          <span className="text-xs font-mono text-gray-600 mr-2">{number}</span>
+          <span className="text-xs font-mono text-gray-400 mr-2">{number}</span>
           <span className="text-lg sm:text-xl font-bold text-white group-hover:text-amber-400/90 transition-colors">
             {title}
           </span>
         </div>
         <div className="shrink-0 w-8 h-8 rounded-full bg-white/[0.03] flex items-center justify-center">
           {isOpen ? (
-            <ChevronUp className="w-4 h-4 text-gray-500" />
+            <ChevronUp className="w-4 h-4 text-gray-400" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-gray-500" />
+            <ChevronDown className="w-4 h-4 text-gray-400" />
           )}
         </div>
       </button>
@@ -799,9 +799,9 @@ function TableOfContents() {
           <span className="text-sm font-medium text-gray-300">Table of Contents</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-600">{progress}% read</span>
+          <span className="text-xs text-gray-400">{progress}% read</span>
           <ChevronRight
-            className={`w-4 h-4 text-gray-500 transition-transform duration-300 ${mobileOpen ? 'rotate-90' : ''}`}
+            className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${mobileOpen ? 'rotate-90' : ''}`}
           />
         </div>
       </button>
@@ -817,7 +817,7 @@ function TableOfContents() {
         <div className="rounded-2xl bg-white/[0.02] border border-white/[0.06] p-5 lg:p-6">
           <div className="mb-5">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-500">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-400">
                 Reading Progress
               </h3>
               <span className="text-xs font-mono text-amber-400">{progress}%</span>
@@ -841,14 +841,14 @@ function TableOfContents() {
                     className={`w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-all duration-200 group relative ${
                       isActive
                         ? 'bg-amber-400/10 text-amber-400 font-medium'
-                        : 'text-gray-500 hover:text-gray-300 hover:bg-white/[0.03]'
+                        : 'text-gray-400 hover:text-gray-300 hover:bg-white/[0.03]'
                     }`}
                   >
                     {isActive && (
                       <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-4 rounded-r-full bg-amber-400" />
                     )}
                     {isRead && !isActive ? (
-                      <CheckCircle2 className="w-3 h-3 shrink-0 text-green-400/60" />
+                      <CheckCircle2 className="w-3 h-3 shrink-0 text-amber-400/60" />
                     ) : (
                       <div className={`w-3 h-3 rounded-full shrink-0 ${isActive ? 'bg-amber-400' : 'bg-white/[0.08]'}`} />
                     )}
@@ -870,8 +870,8 @@ function KeyTakeaways() {
     {
       icon: Shield,
       text: 'Your data is protected by GDPR-compliant processes and AES-256 encryption',
-      color: 'text-green-400',
-      bg: 'bg-green-400/10',
+      color: 'text-amber-400',
+      bg: 'bg-amber-400/10',
     },
     {
       icon: Heart,
@@ -882,14 +882,14 @@ function KeyTakeaways() {
     {
       icon: UserCheck,
       text: 'You have 9 enforceable rights including access, erasure, and portability',
-      color: 'text-sky-400',
-      bg: 'bg-sky-400/10',
+      color: 'text-amber-400',
+      bg: 'bg-amber-400/10',
     },
     {
       icon: Lock,
       text: 'All data is stored within the EU/EEA and accessed only by authorised personnel',
-      color: 'text-purple-400',
-      bg: 'bg-purple-400/10',
+      color: 'text-amber-400',
+      bg: 'bg-amber-400/10',
     },
   ];
 
@@ -959,7 +959,7 @@ function PrivacyFAQ() {
             >
               <span className="text-sm font-medium text-gray-300">{faq.q}</span>
               <ChevronDown
-                className={`w-4 h-4 text-gray-600 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
               />
             </button>
             <div
@@ -967,7 +967,7 @@ function PrivacyFAQ() {
                 isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
               }`}
             >
-              <p className="px-4 pb-4 text-sm text-gray-500 leading-relaxed">
+              <p className="px-4 pb-4 text-sm text-gray-400 leading-relaxed">
                 {faq.a}
               </p>
             </div>
@@ -991,7 +991,7 @@ export default function PrivacyPolicyPage() {
       <main className="pt-16 print:pt-0">
         <header className="relative overflow-hidden">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-amber-400/[0.03] rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute top-20 right-1/4 w-[300px] h-[200px] bg-blue-400/[0.02] rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-20 right-1/4 w-[300px] h-[200px] bg-amber-400/[0.02] rounded-full blur-[100px] pointer-events-none" />
 
           <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-10 sm:pb-14 relative">
             <div className="flex items-center gap-2 mb-5">
@@ -1007,7 +1007,7 @@ export default function PrivacyPolicyPage() {
               How Solar Ireland Group collects, uses, and protects your personal data
               in compliance with GDPR and Irish data protection law.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-gray-600">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-gray-400">
               <div className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
                 <span>Last updated: November 2026</span>
@@ -1028,7 +1028,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="border-b border-white/[0.04]">
           <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-5 sm:px-8 py-3">
-            <nav className="flex items-center gap-2 text-xs text-gray-600">
+            <nav className="flex items-center gap-2 text-xs text-gray-400">
               <a href="/" className="hover:text-gray-400 transition-colors">Home</a>
               <ChevronRight className="w-3 h-3" />
               <span className="text-gray-400">Privacy Policy</span>
@@ -1038,7 +1038,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-5 sm:px-8 pt-10 sm:pt-14">
           <div className="mb-2">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-500 mb-1">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400 mb-1">
               Key Takeaways
             </h2>
           </div>
@@ -1183,7 +1183,7 @@ export default function PrivacyPolicyPage() {
                         Frequently Asked Questions
                       </h2>
                     </div>
-                    <p className="text-gray-500 text-sm mb-6">
+                    <p className="text-gray-400 text-sm mb-6">
                       Quick answers to the most common questions about your privacy.
                     </p>
                     <PrivacyFAQ />
@@ -1311,7 +1311,7 @@ function PrivacyContentSection3() {
             <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.title}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -1340,7 +1340,7 @@ function PrivacyContentSection4() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-200">{item.basis}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -1367,20 +1367,20 @@ function PrivacyContentSection5() {
           { name: 'Legal & Regulatory Bodies', purpose: 'Responding to lawful requests from the Data Protection Commission, Revenue Commissioners, SEAI compliance teams, or other regulatory authorities with proper jurisdiction.' },
         ].map((item) => (
           <div key={item.name} className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-            <Server className="w-4 h-4 text-gray-600 mt-0.5 shrink-0" />
+            <Server className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.name}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.purpose}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.purpose}</p>
             </div>
           </div>
         ))}
       </div>
-      <div className="p-5 rounded-xl bg-green-400/5 border border-green-400/15 mb-6">
+      <div className="p-5 rounded-xl bg-amber-400/5 border border-amber-400/15 mb-6">
         <div className="flex items-center gap-2 mb-2">
-          <Shield className="w-4 h-4 text-green-400" />
-          <p className="text-sm text-green-400 font-semibold">We never sell your personal data - period.</p>
+          <Shield className="w-4 h-4 text-amber-400" />
+          <p className="text-sm text-amber-400 font-semibold">We never sell your personal data - period.</p>
         </div>
-        <p className="text-sm text-gray-500 leading-relaxed">
+        <p className="text-sm text-gray-400 leading-relaxed">
           Solar Ireland Group does not sell, rent, trade, or otherwise monetise your personal information.
           All third-party data sharing is strictly limited to what is necessary to deliver our solar
           installation services, comply with legal obligations, and protect your warranty. Every
@@ -1411,7 +1411,7 @@ function PrivacyContentSection6() {
             <div className="w-1.5 h-1.5 rounded-full bg-amber-400/50 mt-2 shrink-0" />
             <div>
               <span className="text-gray-300 font-mono text-xs">{item.name}</span>
-              <span className="text-gray-600 mx-2"> - </span>
+              <span className="text-gray-400 mx-2"> - </span>
               <span>{item.desc}</span>
             </div>
           </div>
@@ -1460,7 +1460,7 @@ function PrivacyContentSection7() {
             <UserCheck className="w-4 h-4 text-amber-400/60 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.right}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -1470,7 +1470,7 @@ function PrivacyContentSection7() {
           <Mail className="w-4 h-4 text-amber-400" />
           <p className="text-sm font-medium text-amber-400">How to Exercise Your Rights</p>
         </div>
-        <p className="text-sm text-gray-500 leading-relaxed">
+        <p className="text-sm text-gray-400 leading-relaxed">
           Contact our Data Protection Officer at{' '}
           <a href="mailto:sales@solarirelandgroup.ie" className="text-amber-400 hover:text-amber-300 underline underline-offset-2 transition-colors">
             sales@solarirelandgroup.ie
@@ -1505,7 +1505,7 @@ function PrivacyContentSection8() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-200">{item.category}</p>
-              <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{item.reason}</p>
+              <p className="text-sm text-gray-400 mt-0.5 leading-relaxed">{item.reason}</p>
             </div>
           </div>
         ))}
@@ -1537,10 +1537,10 @@ function PrivacyContentSection9() {
           { title: 'Third-Party Security', desc: 'All processors contractually required to maintain equivalent standards. Due diligence assessments before engagement.' },
         ].map((item) => (
           <div key={item.title} className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-            <Lock className="w-4 h-4 text-green-400/60 mt-0.5 shrink-0" />
+            <Lock className="w-4 h-4 text-amber-400/60 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.title}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -1571,11 +1571,11 @@ function PrivacyContentSection10() {
           { name: 'Vercel (Hosting)', purpose: 'Website hosting on EU-region servers. SOC 2 Type II compliant.', link: 'vercel.com/legal/privacy-policy' },
         ].map((item) => (
           <div key={item.name} className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-            <ExternalLink className="w-4 h-4 text-gray-600 mt-0.5 shrink-0" />
+            <ExternalLink className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.name}</p>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.purpose}</p>
-              <p className="text-xs text-gray-600 mt-1.5">Privacy: <span className="text-gray-500">{item.link}</span></p>
+              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.purpose}</p>
+              <p className="text-xs text-gray-400 mt-1.5">Privacy: <span className="text-gray-400">{item.link}</span></p>
             </div>
           </div>
         ))}
@@ -1647,7 +1647,7 @@ function PrivacyContentSection13() {
                 <Icon className="w-4 h-4 text-amber-400" />
               </div>
               <div>
-                <p className="text-xs text-gray-600">{item.label}</p>
+                <p className="text-xs text-gray-400">{item.label}</p>
                 <p className="text-sm font-medium text-gray-300 group-hover:text-amber-400 transition-colors">{item.value}</p>
               </div>
             </a>

@@ -47,28 +47,28 @@ export default function NotFound() {
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4 text-sm">
             <a
               href="/blog"
-              className="text-gray-500 hover:text-amber-400 transition-colors"
+              className="text-gray-400 hover:text-amber-400 transition-colors"
             >
               Blog
             </a>
             <span className="text-gray-800">·</span>
             <a
               href="/services"
-              className="text-gray-500 hover:text-amber-400 transition-colors"
+              className="text-gray-400 hover:text-amber-400 transition-colors"
             >
               Services
             </a>
             <span className="text-gray-800">·</span>
             <a
               href="/contact"
-              className="text-gray-500 hover:text-amber-400 transition-colors"
+              className="text-gray-400 hover:text-amber-400 transition-colors"
             >
               Contact
             </a>
             <span className="text-gray-800">·</span>
             <a
               href="/counties"
-              className="text-gray-500 hover:text-amber-400 transition-colors"
+              className="text-gray-400 hover:text-amber-400 transition-colors"
             >
               Counties
             </a>

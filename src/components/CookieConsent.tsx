@@ -214,7 +214,7 @@ function CategoryRow({
               ? 'bg-amber-500/10 text-amber-400'
               : enabled
                 ? 'bg-amber-500/10 text-amber-400'
-                : 'bg-white/5 text-white/30'
+                : 'bg-white/5 text-white/60'
             }
           `}
         >
@@ -458,7 +458,7 @@ export default function CookieConsent() {
                   <button
                     type="button"
                     onClick={handleRejectAll}
-                    className="cookie-btn-reject min-h-11 rounded-xl border border-white/15 bg-white/[0.03] px-3 text-sm font-semibold text-white hover:bg-white/[0.06] hover:border-white/25 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+                    className="cookie-btn-reject min-h-11 rounded-xl bg-white px-3 text-sm font-semibold text-black hover:bg-gray-200 active:scale-[0.98] transition-all duration-200 cursor-pointer"
                   >
                     Reject
                   </button>
@@ -526,10 +526,10 @@ export default function CookieConsent() {
                         onClick={handleRejectAll}
                         className="
                           cookie-btn-reject-sm
-                          flex items-center justify-center gap-2
-                          rounded-xl border border-white/[0.06] bg-transparent
-                          px-5 py-3 text-sm font-medium text-white/70
-                          hover:text-white active:scale-[0.98]
+                          flex-1 flex items-center justify-center gap-2
+                          rounded-xl border border-amber-500/20 bg-amber-500/5
+                          px-5 py-3 text-sm font-medium text-amber-400
+                          hover:bg-amber-500/10 active:scale-[0.98]
                           transition-all duration-200 ease-out cursor-pointer
                         "
                       >
