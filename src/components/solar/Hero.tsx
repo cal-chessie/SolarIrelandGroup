@@ -82,7 +82,7 @@ export default function Hero() {
             className="hero-fade-up mt-4 sm:mt-6 text-base sm:text-lg xl:text-xl text-gray-200/90 max-w-xl lg:max-w-lg xl:max-w-xl leading-relaxed"
             style={{ animationDelay: '0.35s' }}
           >
-            Upload your electricity bill and our AI shows what solar saves you this year and over the life of your panels. We stay with your home long after the install.
+            Upload your electricity bill and our AI shows what solar saves you this year and over the life of your panels.
           </p>
 
           <div

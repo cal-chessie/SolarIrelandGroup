@@ -746,6 +746,14 @@
     transform: translateY(-2px);
   }
 }
+/* Stage 1 (Cal: the homepage ends shorter): under 1024 the sticky "Check
+   my savings" bar is on screen, so the inline text links that repeat it
+   mid-page step aside. */
+@media (max-width: 1023.98px) {
+  .si-home .h-phone-hide {
+    display: none;
+  }
+}
 .h-steps__foot {
   margin-top: 48px;
   display: flex;

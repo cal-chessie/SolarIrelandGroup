@@ -45,9 +45,8 @@ export default function HomeTrust() {
           </div>
           <div>
             <p className="h-lead">
-              SEAI only pays the grant when a registered company does the work. We are SEAI and RECI registered,
-              founded in 2019. We book your BER, send SEAI the paperwork, and you track every step of your project on
-              your phone.
+              SEAI only pays the grant when a registered company does the work. We send SEAI the paperwork, and you
+              track every step of your project on your phone.
             </p>
           </div>
         </div>
@@ -68,7 +67,7 @@ export default function HomeTrust() {
         {/* Stage 1, the 20-year thread, folded in here rather than added as a
             new section (Cal: take away as much as we add). The two warranty
             facts above moved into "Looked after". */}
-        <div className="mt-12" data-reveal="">
+        <div className="mt-10 sm:mt-12" data-reveal="">
           <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">After the install, we stay with your home.</h3>
           <AfterInstallPoints className="mt-6" />
         </div>

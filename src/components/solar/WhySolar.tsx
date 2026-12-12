@@ -118,7 +118,7 @@ export default function WhySolar() {
           </article>
         </div>
 
-        <div className="mt-12" data-reveal="">
+        <div className="mt-12 h-phone-hide" data-reveal="">
           <a href="#calculator" className="h-text-cta">
             Check my savings
             <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />

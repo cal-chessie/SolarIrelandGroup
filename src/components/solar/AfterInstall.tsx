@@ -23,31 +23,35 @@ export const AFTER_INSTALL_POINTS = [
   {
     icon: Activity,
     title: 'Watched',
-    body: 'Every system comes with monitoring, so you can see what your roof makes each day, and so can we.',
+    body: 'Every system comes with monitoring, so you see what your roof makes each day on your phone.',
   },
   {
     icon: ShieldCheck,
     title: 'Looked after',
-    body: `A ${SOLAR_DATA.system.panelWarranty}-year warranty on the panels and a 5-year workmanship warranty from us. If something is not right, you ring the team that fitted it.`,
+    body: `A ${SOLAR_DATA.system.panelWarranty}-year panel warranty and our 5-year workmanship warranty. If something is not right, you ring the team that fitted it.`,
   },
   {
     icon: Plus,
     title: 'Grows with your home',
-    body: 'Add a battery or an EV charger later and it works with the system you already have. Thinking about electric heating? Tell us on the call and we plan around it.',
+    body: 'Add a battery or an EV charger later and it works with the system you have. Thinking about electric heating? We plan around it on the call.',
   },
 ] as const;
 
 /** The three points alone, for folding into an existing section. */
 export function AfterInstallPoints({ className = '' }: { className?: string }) {
   return (
-    <ul className={`grid gap-4 sm:grid-cols-3 ${className}`}>
+    // Phones: icon beside the words, no card, so the fold-in adds as little
+    // height as it can (Cal: the homepage ends shorter). Cards from 640.
+    <ul className={`grid gap-5 sm:gap-4 sm:grid-cols-3 ${className}`}>
       {AFTER_INSTALL_POINTS.map(({ icon: Icon, title, body }) => (
-        <li key={title} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
-          <span className="inline-flex w-10 h-10 items-center justify-center rounded-xl bg-amber-400 text-black" aria-hidden="true">
-            <Icon size={20} strokeWidth={1.75} />
+        <li key={title} className="flex gap-3.5 sm:block sm:rounded-2xl sm:border sm:border-white/[0.08] sm:bg-white/[0.02] sm:p-5">
+          <span className="shrink-0 inline-flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center rounded-xl bg-amber-400 text-black" aria-hidden="true">
+            <Icon size={18} strokeWidth={1.75} />
           </span>
-          <h4 className="mt-3 text-base font-semibold text-white">{title}</h4>
-          <p className="mt-1.5 text-[15px] leading-relaxed text-gray-300">{body}</p>
+          <div className="min-w-0">
+            <h4 className="text-base font-semibold text-white sm:mt-3">{title}</h4>
+            <p className="mt-1 sm:mt-1.5 text-[15px] leading-relaxed text-gray-300">{body}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -72,8 +76,8 @@ export default function AfterInstall({ variant = 'home' }: { variant?: 'home' | 
             We stay with your home.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-300 leading-relaxed">
-            Panels work for decades, so the job does not end when the scaffolding comes down. You get one team for the
-            years after, not just the day of the install.
+            Panels work for decades, so the job does not end when the scaffolding comes down. The team that fits your
+            system is the team you ring in the years after.
           </p>
         </div>
         <ul className="mt-10 grid gap-6 sm:grid-cols-3">
