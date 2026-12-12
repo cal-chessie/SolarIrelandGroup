@@ -1672,7 +1672,7 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
       </p>
       {rough ? (
         <p className="si-hint" data-rough-estimate="">
-          A rough estimate from your bill amount. Your full estimate checks it against your roof and when you use power.
+          Your full estimate checks this against your roof and when you use power.
         </p>
       ) : null}
       {merged ? null : howLink}

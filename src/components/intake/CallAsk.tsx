@@ -220,8 +220,8 @@ export function askHeadline(o: { estimate: boolean; rough?: boolean; battery?: b
     heading: 'Where should we send your estimate?',
     // Cal's words, 17 Nov 2026.
     sub: o.business
-      ? "Your full estimate, sent to your inbox. We then discuss what a bill can't tell us, like your roof and when you use power. You'll receive a fixed-rate proposal with your final savings, your SEAI business grant and final numbers."
-      : `${o.pdf ? 'Your full estimate and PDF breakdown' : 'Your full estimate'}, sent to your inbox. We then discuss what a bill can't tell us, like your roof size and when you use power. You'll receive a fixed-rate proposal with your final savings, your €1,800 SEAI grant (up to €2,400 with a battery) and final numbers.`,
+      ? "Your full estimate, sent to your inbox. On a short call we check what a bill can't show, like your roof and when you use power. Then you get a fixed-price proposal with your final savings and your SEAI business grant."
+      : `${o.pdf ? 'Your full estimate and PDF breakdown' : 'Your full estimate'}, sent to your inbox. On a short call we check what a bill can't show, like your roof and when you use power. Then you get a fixed-price proposal with your final savings and your €1,800 SEAI grant (up to €2,400 with a battery).`,
   };
 }
 
