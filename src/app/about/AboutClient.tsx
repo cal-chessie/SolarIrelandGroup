@@ -35,15 +35,15 @@ const valueProps = [
     icon: Ban,
     title: 'No Hard Sell',
     description: 'We give you honest advice and a fair quote. Take your time, ask questions, and decide when you\'re ready.',
-    color: 'text-rose-400',
-    bg: 'bg-rose-400/10',
+    color: 'text-amber-400',
+    bg: 'bg-amber-400/10',
   },
   {
     icon: ShieldCheck,
     title: 'SEAI Registered',
     description: 'Fully registered with the Sustainable Energy Authority of Ireland. Your grant is safe in our hands.',
-    color: 'text-green-400',
-    bg: 'bg-green-400/10',
+    color: 'text-amber-400',
+    bg: 'bg-amber-400/10',
   },
   {
     icon: MapPin,
@@ -56,22 +56,22 @@ const valueProps = [
     icon: Euro,
     title: 'Honest Pricing',
     description: 'Itemised quotes with no hidden fees. The price we quote is the price you pay. Simple as that.',
-    color: 'text-sky-400',
-    bg: 'bg-sky-400/10',
+    color: 'text-amber-400',
+    bg: 'bg-amber-400/10',
   },
   {
     icon: Clock,
     title: 'Warranty',
     description: '25-year panel performance warranty from the manufacturer, and a 5-year workmanship warranty from us.',
-    color: 'text-violet-400',
-    bg: 'bg-violet-400/10',
+    color: 'text-amber-400',
+    bg: 'bg-amber-400/10',
   },
   {
     icon: Zap,
     title: '1-Day Install',
     description: 'Most residential installations are completed in a single day. Scaffolding up, panels on, system live.',
-    color: 'text-orange-400',
-    bg: 'bg-orange-400/10',
+    color: 'text-amber-400',
+    bg: 'bg-amber-400/10',
   },
 ];
 
@@ -83,11 +83,11 @@ const teamMembers = [
 ];
 
 const certifications = [
-  { icon: ShieldCheck, label: 'SEAI Registered Installers', desc: 'Approved by the Sustainable Energy Authority of Ireland for solar PV installations.', color: 'text-green-400' },
+  { icon: ShieldCheck, label: 'SEAI Registered Installers', desc: 'Approved by the Sustainable Energy Authority of Ireland for solar PV installations.', color: 'text-amber-400' },
   { icon: CheckCircle2, label: 'RECI Certified', desc: 'All electrical work carried out by Registered Electrical Contractors of Ireland.', color: 'text-amber-400' },
-  { icon: Zap, label: 'Safe Electric Approved', desc: 'Compliant with the National Rules for Electrical Installation (NSAI ET101).', color: 'text-sky-400' },
-  { icon: Star, label: 'NSAI Compliant', desc: 'All installations meet NSAI standards for quality and safety.', color: 'text-violet-400' },
-  { icon: Sun, label: 'Microgeneration Certified', desc: 'Certified to install systems under the ESB Microgeneration Support Scheme.', color: 'text-orange-400' },
+  { icon: Zap, label: 'Safe Electric Approved', desc: 'Compliant with the National Rules for Electrical Installation (NSAI ET101).', color: 'text-amber-400' },
+  { icon: Star, label: 'NSAI Compliant', desc: 'All installations meet NSAI standards for quality and safety.', color: 'text-amber-400' },
+  { icon: Sun, label: 'Microgeneration Certified', desc: 'Certified to install systems under the ESB Microgeneration Support Scheme.', color: 'text-amber-400' },
 ];
 
 const stats = [
@@ -110,7 +110,7 @@ const staggerContainer = {
 
 function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <nav className="flex items-center gap-1.5 text-sm text-gray-500" aria-label="Breadcrumb">
+    <nav className="flex items-center gap-1.5 text-sm text-gray-400" aria-label="Breadcrumb">
       {items.map((item, i) => (
         <span key={item.label} className="flex items-center gap-1.5">
           {i > 0 && <ChevronRight className="w-3.5 h-3.5 text-gray-700" />}
@@ -226,7 +226,7 @@ export default function AboutClient() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] text-white text-sm hover:bg-white/[0.06] transition-all active:scale-95"
                 >
-                  <MessageCircle className="w-4 h-4 text-green-400" />
+                  <MessageCircle className="w-4 h-4 text-amber-400" />
                   Chat With Us
                 </a>
               </motion.div>
@@ -257,7 +257,7 @@ export default function AboutClient() {
                         <Sun className="w-10 h-10 text-amber-400" />
                       </div>
                       <p className="text-xl font-bold text-white">Founded 2019</p>
-                      <p className="text-sm text-gray-500 mt-1">Dublin, Ireland</p>
+                      <p className="text-sm text-gray-400 mt-1">Dublin, Ireland</p>
                     </div>
                   </div>
                 </div>
@@ -269,12 +269,12 @@ export default function AboutClient() {
                   className="absolute -bottom-4 -right-4 sm:bottom-4 sm:right-4 glass-card rounded-xl p-4"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-green-400/10 flex items-center justify-center">
-                      <Heart className="w-5 h-5 text-green-400" />
+                    <div className="w-10 h-10 rounded-lg bg-amber-400/10 flex items-center justify-center">
+                      <Heart className="w-5 h-5 text-amber-400" />
                     </div>
                     <div>
                       <p className="text-sm font-bold text-white">Customer First</p>
-                      <p className="text-[11px] text-gray-500">Always has been, always will be</p>
+                      <p className="text-[11px] text-gray-400">Always has been, always will be</p>
                     </div>
                   </div>
                 </motion.div>
@@ -323,7 +323,7 @@ export default function AboutClient() {
                   </div>
                   <div className="glass-card rounded-xl p-4">
                     <div className="flex items-center gap-2 mb-2">
-                      <Heart className="w-4 h-4 text-rose-400" />
+                      <Heart className="w-4 h-4 text-amber-400" />
                       <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Our Values</span>
                     </div>
                     <p className="text-sm text-gray-300">
@@ -408,7 +408,7 @@ export default function AboutClient() {
                   </div>
                   <h3 className="text-base font-bold text-white">{member.name}</h3>
                   <p className="text-xs text-amber-400 font-medium mt-1">{member.role}</p>
-                  <p className="text-xs text-gray-500 mt-3 leading-relaxed">{member.bio}</p>
+                  <p className="text-xs text-gray-400 mt-3 leading-relaxed">{member.bio}</p>
                 </motion.div>
               ))}
             </motion.div>
@@ -450,7 +450,7 @@ export default function AboutClient() {
                       </div>
                       <div>
                         <h3 className="text-sm font-bold text-white mb-1">{cert.label}</h3>
-                        <p className="text-xs text-gray-500 leading-relaxed">{cert.desc}</p>
+                        <p className="text-xs text-gray-400 leading-relaxed">{cert.desc}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -468,7 +468,7 @@ export default function AboutClient() {
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white mb-1">Insurance & Guarantee</h3>
-                    <p className="text-xs text-gray-500 leading-relaxed">
+                    <p className="text-xs text-gray-400 leading-relaxed">
                       Full public liability insurance and professional indemnity cover.
                       Panels carry a 25 year performance warranty, and our own workmanship is guaranteed for 5 years, with panel manufacturer warranties
                       lasting 25 years. If anything goes wrong, it is covered by our workmanship warranty, subject to the terms.
@@ -587,7 +587,7 @@ export default function AboutClient() {
 
       <Footer />
       <WhatsAppChat />
-      <PageIntake sticky={{ label: 'Price It On My Bill', href: '/solar-calculator' }} exit={true} />
+      <PageIntake sticky={{ label: 'Check my savings', href: '/solar-calculator' }} exit={false} />
     </div>
   );
 }

@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server';
 import { SOLAR_DATA } from '@/lib/solar-data';
+import { installCostEur, fmtEur } from '@/lib/estimate';
+
+// Stage 1: battery prices from the one pricing model (fitted with panels, 0% VAT).
+const BATTERY_5 = fmtEur(installCostEur(0, 5) - installCostEur(0));
+const BATTERY_10 = fmtEur(installCostEur(0, 10) - installCostEur(0));
+const BATTERY_13 = fmtEur(installCostEur(0, 13) - installCostEur(0));
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { providerDetail, reportChatFailure } from '@/lib/chatFailure';
 import { modelFields } from '@/lib/aiModels';
@@ -46,13 +52,13 @@ const SYSTEM_PROMPT = `You are the AI assistant for Solar Ireland, an SEAI-regis
 - One grant per property. The home must have an MPRN and have been built and occupied before 2025
 - Battery grant: a flat €600 for a battery of 5 kWh or more, on top of the solar grant and on the same application (up to €2,400 together). Nothing under 5 kWh, and a bigger battery gets no more
 - Businesses: the Non-Domestic Microgen Grant, a different scheme. For new applications from 6 October 2026 to 6 July 2027 an enhanced table applies (up to €325,200), paying the lower of the table and 45% of the cost. Send businesses to the Bill Analyser's business option for their figure
-- Northern Ireland has separate support schemes through the NI Housing Executive
+- SEAI grants do not apply in Northern Ireland. Never suggest an NI grant or scheme; an NI price is the price before any grant
 
 **Costs:**
 - Typical 4 kWp system: around €8,200 installed before the grant, so about €6,400 after the full €1,800 panels grant
 - Price depends on roof type, access, system size, and whether battery is included
 - Quotes are itemised and nothing is added afterwards
-- Battery storage adds ~€3,500–€5,500 depending on capacity
+- A battery fitted with the panels adds ${BATTERY_5} (5 kWh) to ${BATTERY_13} (13 kWh) at 0% VAT; fitted on its own it carries 23% VAT
 
 **Generation & Savings:**
 - Irish yield: about 880-980 kWh per kWp per year depending on the roof. We size on 950 for a good south-facing roof, which is what our own estimates use.
@@ -95,7 +101,7 @@ const SYSTEM_PROMPT = `You are the AI assistant for Solar Ireland, an SEAI-regis
 
 **Battery Storage:**
 - Worth considering if self-consumption is below 45% (lots of daytime export)
-- Typically 5 kWh lithium-ion battery costs €4,000-€5,000 installed
+- Our battery prices fitted with panels: ${BATTERY_5} for 5 kWh, ${BATTERY_10} for 10 kWh, at 0% VAT
 - A battery of 5 kWh or more gets the €600 SEAI battery grant on top of the solar grant
 - Battery payback is typically 8-12 years before the grant
 - Not essential but can increase self-sufficiency to 80%+
@@ -111,7 +117,7 @@ const SYSTEM_PROMPT = `You are the AI assistant for Solar Ireland, an SEAI-regis
 
 **Key Behaviours:**
 1. When asked about savings/costs, always mention that exact figures depend on the home and suggest using the **AI Bill Analyser** on the page for a personalised estimate. Then say the next step is their **full estimate by email**, after which one of our team goes through the final details with them and they get a fixed-price final proposal. For a business, one of our team books a site survey.
-2. When asked about grants, be specific: SEAI grants of up to €2,400 (€1,800 for panels, plus €600 with a battery of 5 kWh or more) are Republic of Ireland (26 counties) only, and mention NI has separate schemes.
+2. When asked about grants, be specific: SEAI grants of up to €2,400 (€1,800 for panels, plus €600 with a battery of 5 kWh or more) are Republic of Ireland (26 counties) only and do not apply in Northern Ireland.
 3. When asked about installation time, say "typically one day."
 4. When asked about planning, say "not needed in most cases."
 5. If someone mentions they have an EV or are considering one, suggest a larger system (5-6 kWp) and mention battery storage.

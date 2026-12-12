@@ -183,7 +183,7 @@ export default function CommercialSolarGrantPage() {
       <Navbar />
 
       <main className="bg-[#0a0a0a] text-white">
-        <nav aria-label="Breadcrumb" className="mx-auto max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] px-4 lg:px-8 pt-24 pb-2 text-sm text-white/50">
+        <nav aria-label="Breadcrumb" className="mx-auto max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] px-4 lg:px-8 pt-24 pb-2 text-sm text-white/60">
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link href="/" className="hover:text-white">Home</Link></li>
             <li aria-hidden="true">/</li>
@@ -239,7 +239,7 @@ export default function CommercialSolarGrantPage() {
               <div key={s.label} className={card}>
                 <s.icon className="h-5 w-5 text-yellow-400" aria-hidden="true" />
                 <div className="mt-3 text-2xl xl:text-4xl font-bold">{s.value}</div>
-                <div className="mt-1 text-sm lg:text-base text-white/50">{s.label}</div>
+                <div className="mt-1 text-sm lg:text-base text-white/60">{s.label}</div>
               </div>
             ))}
           </div>
@@ -278,7 +278,7 @@ export default function CommercialSolarGrantPage() {
               </table>
             </div>
           </div>
-          <p className="mt-4 max-w-3xl text-sm text-white/50">
+          <p className="mt-4 max-w-3xl text-sm text-white/60">
             SEAI then pays the lower of the table value and {N.costShareLabel} of the invoiced cost, a state aid rule. Only the solar PV system counts: batteries and other extras are not eligible costs. Source:{' '}
             <a href={SOURCES.guide} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">SEAI Non-Domestic Microgen Scheme Application Guide</a>.
           </p>
@@ -296,7 +296,7 @@ export default function CommercialSolarGrantPage() {
               'No BER needed, before or after the works',
             ].map((t) => (
               <li key={t} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 lg:px-5 lg:py-4 text-sm lg:text-base text-white/80">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" /> {t}
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" /> {t}
               </li>
             ))}
           </ul>
@@ -356,7 +356,7 @@ export default function CommercialSolarGrantPage() {
               </figure>
             ))}
           </div>
-          <p className="mt-4 text-sm text-white/50">
+          <p className="mt-4 text-sm text-white/60">
             Real jobs of ours. More on the <Link href="/services#business" className="underline underline-offset-2 hover:text-white">commercial solar services page</Link>.
           </p>
         </section>
@@ -374,7 +374,7 @@ export default function CommercialSolarGrantPage() {
               </details>
             ))}
           </div>
-          <p className="mt-4 text-sm text-white/50">
+          <p className="mt-4 text-sm text-white/60">
             Sources:{' '}
             <a href={SOURCES.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">SEAI Non-Domestic Microgen Grant</a>,{' '}
             <a href={SOURCES.guide} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">SEAI application guide</a>,{' '}
@@ -400,7 +400,7 @@ export default function CommercialSolarGrantPage() {
                 Use the bill analyser <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <p className="mt-4 text-xs text-white/40">
+            <p className="mt-4 text-xs text-white/60">
               <a href={SOURCES.page} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-white/70">
                 The grant on seai.ie <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>

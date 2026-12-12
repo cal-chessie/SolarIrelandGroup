@@ -57,7 +57,6 @@ const eurWhole = (n: number) => `€${n.toLocaleString('en-IE')}`;
  */
 const SYSTEM_PRESETS = [4, 5, 6, 8, 9.7].map((kwp, i) => ({
   label: ['Apartment / Terrace', 'Semi-Detached (3 bed)', 'Detached (4 bed)', 'Large Detached (5+ bed)', 'Maximum System'][i],
-  icon: ['🏢', '🏠', '🏡', '🏰', '⚡'][i],
   kwp,
   panels: Math.round((kwp * 1000) / PRICING.panelWatts),
   costBeforeGrant: installCostEur(kwp),
@@ -177,14 +176,14 @@ function fmtDec(n: number) {
 function FinancingHero() {
   return (
     <section className="relative pt-32 pb-16 px-4 bg-[#0a0a0a] overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-green-400/[0.03] to-transparent pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-green-400/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-amber-400/[0.03] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
 
       {/* Desktop (lg+): copy left, the four facts as a 2x2 block right, in the
           site's wide container (Cal: "financing seems cramped to mobile"). */}
       <div className="max-w-4xl lg:max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto text-center lg:text-left relative z-10 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:items-center">
         <div>
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest rounded-full bg-green-400/10 text-green-400 border border-green-400/20 mb-6">
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 mb-6">
           <CreditCard className="w-3.5 h-3.5" />
           Solar Financing
         </span>
@@ -212,7 +211,7 @@ function FinancingHero() {
           </a>
           <a
             href="/solar-calculator?src=financing"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-green-400/25 bg-green-400/10 text-green-400 font-medium text-sm whitespace-nowrap hover:bg-green-400/20 transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-amber-400/25 bg-amber-400/10 text-amber-400 font-medium text-sm whitespace-nowrap hover:bg-amber-400/20 transition-all active:scale-[0.98]"
           >
             Check my savings
           </a>
@@ -230,11 +229,11 @@ function FinancingHero() {
             return (
               <div
                 key={item.label}
-                className="flex flex-col items-center text-center lg:items-start lg:text-left p-4 lg:p-6 rounded-xl lg:rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-green-400/20 transition-colors"
+                className="flex flex-col items-center text-center lg:items-start lg:text-left p-4 lg:p-6 rounded-xl lg:rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-amber-400/20 transition-colors"
               >
-                <Icon className="w-5 h-5 lg:w-6 lg:h-6 text-green-400 mb-2 lg:mb-3" />
+                <Icon className="w-5 h-5 lg:w-6 lg:h-6 text-amber-400 mb-2 lg:mb-3" />
                 <p className="text-sm lg:text-lg font-semibold text-white">{item.label}</p>
-                <p className="text-[11px] lg:text-sm text-gray-500 mt-0.5 lg:mt-1">{item.sub}</p>
+                <p className="text-[11px] lg:text-sm text-gray-400 mt-0.5 lg:mt-1">{item.sub}</p>
               </div>
             );
           })}
@@ -257,13 +256,13 @@ function FinancingShortAnswer() {
         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 lg:mb-6 lg:leading-tight">
           Can you get a loan for <span className="text-gradient">solar panels in Ireland?</span>
         </h2>
-        <p className="text-base sm:text-lg xl:text-xl text-gray-200 leading-relaxed border-l-2 border-green-400/60 pl-4 mb-6 lg:mb-0 lg:max-w-[70ch]">
+        <p className="text-base sm:text-lg xl:text-xl text-gray-200 leading-relaxed border-l-2 border-amber-400/60 pl-4 mb-6 lg:mb-0 lg:max-w-[70ch]">
           {FINANCING_ANSWER}
         </p>
         </div>
         <ul className="space-y-3 lg:space-y-5 lg:self-end">
           <li className="flex items-start gap-2.5 text-sm lg:text-[17px] text-gray-400 leading-relaxed lg:p-5 lg:rounded-2xl lg:bg-white/[0.02] lg:border lg:border-white/[0.05]">
-            <CheckCircle2 className="w-4 h-4 text-green-400/60 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-amber-400/60 shrink-0 mt-0.5" />
             <span>
               <span className="text-white font-semibold">What a system costs:</span> a 4 kWp system is{' '}
               {eurWhole(installCostEur(4))} installed, or {eurWhole(NET_LOW)} after the SEAI grant. See the{' '}
@@ -271,7 +270,7 @@ function FinancingShortAnswer() {
             </span>
           </li>
           <li className="flex items-start gap-2.5 text-sm lg:text-[17px] text-gray-400 leading-relaxed lg:p-5 lg:rounded-2xl lg:bg-white/[0.02] lg:border lg:border-white/[0.05]">
-            <CheckCircle2 className="w-4 h-4 text-green-400/60 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-amber-400/60 shrink-0 mt-0.5" />
             <span>
               <span className="text-white font-semibold">When the grant arrives:</span> after the work and the post-works BER, so plan to fund the full price first. The{' '}
               <a href="/blog/complete-guide-seai-solar-grant-2026" className="text-amber-400 hover:text-amber-300 underline underline-offset-2">SEAI solar grant guide</a>{' '}
@@ -279,7 +278,7 @@ function FinancingShortAnswer() {
             </span>
           </li>
           <li className="flex items-start gap-2.5 text-sm lg:text-[17px] text-gray-400 leading-relaxed lg:p-5 lg:rounded-2xl lg:bg-white/[0.02] lg:border lg:border-white/[0.05]">
-            <CheckCircle2 className="w-4 h-4 text-green-400/60 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-amber-400/60 shrink-0 mt-0.5" />
             <span>
               <span className="text-white font-semibold">Whether it pays:</span> compare your repayment with the monthly saving. Start with{' '}
               <a href="/blog/are-solar-panels-worth-it-ireland-2026" className="text-amber-400 hover:text-amber-300 underline underline-offset-2">are solar panels worth it in Ireland</a>, then get your own figure from the{' '}
@@ -308,12 +307,12 @@ function TrustBadges() {
             const Icon = badge.icon;
             return (
               <div key={badge.label} className="flex items-center gap-2.5">
-                <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-lg bg-green-400/10 flex items-center justify-center">
-                  <Icon className="w-4 h-4 lg:w-5 lg:h-5 text-green-400" />
+                <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-lg bg-amber-400/10 flex items-center justify-center">
+                  <Icon className="w-4 h-4 lg:w-5 lg:h-5 text-amber-400" />
                 </div>
                 <div>
                   <p className="text-sm lg:text-base font-semibold text-white">{badge.label}</p>
-                  <p className="text-[11px] lg:text-sm text-gray-500">{badge.desc}</p>
+                  <p className="text-[11px] lg:text-sm text-gray-400">{badge.desc}</p>
                 </div>
               </div>
             );
@@ -388,7 +387,7 @@ function FinancingCalculator() {
               <Zap className="w-4 h-4 text-amber-400" />
               1. Choose Your System
             </h3>
-            <p className="text-xs lg:text-sm text-gray-500 mb-5 lg:leading-relaxed">
+            <p className="text-xs lg:text-sm text-gray-400 mb-5 lg:leading-relaxed">
               The size of system that fits your home determines the total cost.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3">
@@ -400,17 +399,16 @@ function FinancingCalculator() {
                     relative text-left p-4 rounded-xl border transition-all active:scale-[0.98]
                     ${
                       systemIndex === i
-                        ? 'bg-green-400/[0.06] border-green-400/30 ring-1 ring-green-400/10'
+                        ? 'bg-amber-400/[0.06] border-amber-400/30 ring-1 ring-amber-400/10'
                         : 'bg-white/[0.01] border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]'
                     }
                   `}
                 >
-                  <span className="text-lg mb-1 block">{s.icon}</span>
                   <p className="text-xs lg:text-sm font-semibold text-white leading-tight">{s.label}</p>
-                  <p className="text-[11px] text-gray-500 mt-0.5">{s.panels} panels · {s.kwp} kWp</p>
+                  <p className="text-[11px] text-gray-400 mt-0.5">{s.panels} panels · {s.kwp} kWp</p>
                   <p className="text-sm lg:text-base font-bold text-amber-400 mt-1.5">{fmt(s.costBeforeGrant)}</p>
                   {systemIndex === i && (
-                    <CheckCircle2 className="absolute top-3 right-3 w-4 h-4 text-green-400" />
+                    <CheckCircle2 className="absolute top-3 right-3 w-4 h-4 text-amber-400" />
                   )}
                 </button>
               ))}
@@ -426,15 +424,15 @@ function FinancingCalculator() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white">SEAI Grant Worked Into These Figures</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-400">
                     {fmt(system.costBeforeGrant)} − {SOLAR_DATA.grant.label} panels grant ={' '}
-                    <span className="text-green-400 font-bold">{fmt(result.netCost)} after grant</span>
+                    <span className="text-amber-400 font-bold">{fmt(result.netCost)} after grant</span>
                   </p>
                 </div>
               </div>
               <div className="text-right">
                 <p className="text-lg font-bold text-amber-400">-{SOLAR_DATA.grant.label}</p>
-                <p className="text-[10px] text-gray-600 uppercase tracking-wider">Grant savings</p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider">Grant savings</p>
               </div>
             </div>
           </div>
@@ -442,10 +440,10 @@ function FinancingCalculator() {
           {/* Deposit */}
           <div className="p-6 sm:p-8 border-b border-white/[0.04]">
             <h3 className="text-sm lg:text-base font-semibold text-white mb-1 flex items-center gap-2">
-              <PiggyBank className="w-4 h-4 text-green-400" />
+              <PiggyBank className="w-4 h-4 text-amber-400" />
               2. Deposit Amount
             </h3>
-            <p className="text-xs lg:text-sm text-gray-500 mb-5 lg:leading-relaxed">
+            <p className="text-xs lg:text-sm text-gray-400 mb-5 lg:leading-relaxed">
               Choose how much to pay upfront. Whether a deposit is needed is up to your lender.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -457,7 +455,7 @@ function FinancingCalculator() {
                     px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all active:scale-95
                     ${
                       depositPercent === d
-                        ? 'bg-green-400/10 border-green-400/30 text-green-400'
+                        ? 'bg-amber-400/10 border-amber-400/30 text-amber-400'
                         : 'bg-white/[0.02] border-white/[0.06] text-gray-400 hover:border-white/[0.12] hover:text-white'
                     }
                   `}
@@ -467,7 +465,7 @@ function FinancingCalculator() {
               ))}
             </div>
             {depositPercent > 0 && (
-              <p className="text-xs text-gray-500 mt-3">
+              <p className="text-xs text-gray-400 mt-3">
                 Your deposit: <span className="text-white font-semibold">{fmt(result.depositAmount)}</span>
                 {' '}· Remaining loan: <span className="text-white font-semibold">{fmt(result.loanAmount)}</span>
               </p>
@@ -477,10 +475,10 @@ function FinancingCalculator() {
           {/* Loan Term */}
           <div className="p-6 sm:p-8 border-b border-white/[0.04]">
             <h3 className="text-sm lg:text-base font-semibold text-white mb-1 flex items-center gap-2">
-              <CalendarDays className="w-4 h-4 text-sky-400" />
+              <CalendarDays className="w-4 h-4 text-amber-400" />
               3. Loan Term &amp; Rate
             </h3>
-            <p className="text-xs lg:text-sm text-gray-500 mb-5 lg:leading-relaxed">
+            <p className="text-xs lg:text-sm text-gray-400 mb-5 lg:leading-relaxed">
               Longer terms mean lower monthly payments but more interest overall. The calculator uses an
               example rate of {EXAMPLE_RATE}% so the sums can run: it is not an offer or any lender&apos;s APR.
               Use the rate your bank or credit union actually quotes you.
@@ -494,14 +492,14 @@ function FinancingCalculator() {
                     p-4 rounded-xl border text-center transition-all active:scale-[0.98]
                     ${
                       termMonths === t.months
-                        ? 'bg-sky-400/[0.06] border-sky-400/30 ring-1 ring-sky-400/10'
+                        ? 'bg-amber-400/[0.06] border-amber-400/30 ring-1 ring-amber-400/10'
                         : 'bg-white/[0.01] border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]'
                     }
                   `}
                 >
                   <p className="text-sm font-bold text-white">{t.label}</p>
-                  <p className="text-lg font-bold text-sky-400 mt-1">{t.rate}%</p>
-                  <p className="text-[10px] text-gray-600 mt-0.5">Example rate, not an offer</p>
+                  <p className="text-lg font-bold text-amber-400 mt-1">{t.rate}%</p>
+                  <p className="text-[10px] text-gray-400 mt-0.5">Example rate, not an offer</p>
                 </button>
               ))}
             </div>
@@ -511,7 +509,7 @@ function FinancingCalculator() {
           <div className="p-6 sm:p-8 lg:hidden">
             <button
               onClick={() => setShowResults(true)}
-              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-600 text-white font-bold text-sm shadow-lg shadow-green-500/20 hover:shadow-green-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all"
+              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-sm shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all"
             >
               <Calculator className="w-5 h-5" />
               Calculate Monthly Repayments
@@ -525,8 +523,8 @@ function FinancingCalculator() {
           {resultsShown && (
             <div className="border-t border-white/[0.04] lg:border-t-0">
               {/* Primary Result */}
-              <div className="p-6 sm:p-8 bg-gradient-to-b from-green-400/[0.04] to-transparent text-center">
-                <p className="text-xs text-gray-500 uppercase tracking-widest mb-2">Your Estimated Monthly Repayment</p>
+              <div className="p-6 sm:p-8 bg-gradient-to-b from-amber-400/[0.04] to-transparent text-center">
+                <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">Your Estimated Monthly Repayment</p>
                 <p className="text-5xl sm:text-6xl xl:text-7xl font-bold text-white mb-2">
                   {fmtDec(result.monthlyPayment)}
                 </p>
@@ -535,9 +533,9 @@ function FinancingCalculator() {
                 </p>
 
                 {isCashFlowPositive && (
-                  <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-400/10 border border-green-400/20">
-                    <TrendingUp className="w-4 h-4 text-green-400" />
-                    <span className="text-sm font-semibold text-green-400">
+                  <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/10 border border-amber-400/20">
+                    <TrendingUp className="w-4 h-4 text-amber-400" />
+                    <span className="text-sm font-semibold text-amber-400">
                       Cash-flow positive! You save {fmt(Math.abs(result.netMonthlyCost))}/month
                     </span>
                   </div>
@@ -578,18 +576,18 @@ function FinancingCalculator() {
                 <div className="grid grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
                   {[
                     { label: 'System Cost', value: fmt(result.systemCost), sub: 'Before grant', color: 'text-gray-400' },
-                    { label: 'After SEAI Grant', value: fmt(result.netCost), sub: `-${SOLAR_DATA.grant.label} applied`, color: 'text-green-400' },
+                    { label: 'After SEAI Grant', value: fmt(result.netCost), sub: `-${SOLAR_DATA.grant.label} applied`, color: 'text-amber-400' },
                     { label: `Deposit (${depositPercent}%)`, value: fmt(result.depositPercent > 0 ? result.depositAmount : 0), sub: depositPercent === 0 ? 'No upfront cost' : 'Paid today', color: 'text-white' },
-                    { label: 'Loan Amount', value: fmt(result.loanAmount), sub: `Over ${term.label} at ${term.rate}%`, color: 'text-sky-400' },
+                    { label: 'Loan Amount', value: fmt(result.loanAmount), sub: `Over ${term.label} at ${term.rate}%`, color: 'text-amber-400' },
                     { label: 'Monthly Payment', value: fmtDec(result.monthlyPayment), sub: 'Estimated repayment', color: 'text-amber-400' },
-                    { label: 'Total Interest', value: fmt(result.totalInterest), sub: 'Cost of borrowing', color: 'text-rose-400' },
+                    { label: 'Total Interest', value: fmt(result.totalInterest), sub: 'Cost of borrowing', color: 'text-amber-400' },
                     { label: 'Total Repayable', value: fmt(result.totalRepayable), sub: 'Loan + interest', color: 'text-white' },
                     { label: 'Total Out of Pocket', value: fmt(result.totalOutOfPocket), sub: 'Deposit + all repayments', color: 'text-white' },
                   ].map((item) => (
                     <div key={item.label} className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-                      <p className="text-[11px] text-gray-600 uppercase tracking-wider">{item.label}</p>
+                      <p className="text-[11px] text-gray-400 uppercase tracking-wider">{item.label}</p>
                       <p className={`text-lg font-bold ${item.color} mt-1`}>{item.value}</p>
-                      <p className="text-[10px] text-gray-600 mt-0.5">{item.sub}</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5">{item.sub}</p>
                     </div>
                   ))}
                 </div>
@@ -623,7 +621,7 @@ function FinancingCalculator() {
                     <Lightbulb className="w-4 h-4 text-amber-400" />
                     Compare: Upfront vs Financed
                   </span>
-                  <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${showComparison ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${showComparison ? 'rotate-180' : ''}`} />
                 </button>
               </div>
 
@@ -631,63 +629,63 @@ function FinancingCalculator() {
                 <div className="px-6 sm:px-8 pb-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Upfront */}
-                    <div className="p-5 rounded-xl bg-white/[0.02] border border-green-400/20">
+                    <div className="p-5 rounded-xl bg-white/[0.02] border border-amber-400/20">
                       <div className="flex items-center gap-2 mb-4">
-                        <Banknote className="w-5 h-5 text-green-400" />
+                        <Banknote className="w-5 h-5 text-amber-400" />
                         <h5 className="text-sm font-bold text-white">Pay Upfront</h5>
-                        <span className="ml-auto px-2 py-0.5 rounded-md bg-green-400/10 text-[10px] font-bold text-green-400 uppercase">
+                        <span className="ml-auto px-2 py-0.5 rounded-md bg-amber-400/10 text-[10px] font-bold text-amber-400 uppercase">
                           Best ROI
                         </span>
                       </div>
                       <div className="space-y-3">
                         <div className="flex justify-between">
-                          <span className="text-xs text-gray-500">Total Cost</span>
+                          <span className="text-xs text-gray-400">Total Cost</span>
                           <span className="text-sm font-bold text-white">{fmt(result.netCost)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-xs text-gray-500">Annual Savings</span>
-                          <span className="text-sm font-bold text-green-400">{fmt(result.annualSaving)}/yr</span>
+                          <span className="text-xs text-gray-400">Annual Savings</span>
+                          <span className="text-sm font-bold text-amber-400">{fmt(result.annualSaving)}/yr</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-xs text-gray-500">Payback Period</span>
+                          <span className="text-xs text-gray-400">Payback Period</span>
                           <span className="text-sm font-bold text-amber-400">{result.paybackUpfront.toFixed(1)} years</span>
                         </div>
                         <div className="flex justify-between border-t border-white/[0.06] pt-3">
-                          <span className="text-xs text-gray-500">25-Year Net Savings</span>
-                          <span className="text-sm font-bold text-green-400">{fmt(result.saving25yrUpfront)}</span>
+                          <span className="text-xs text-gray-400">25-Year Net Savings</span>
+                          <span className="text-sm font-bold text-amber-400">{fmt(result.saving25yrUpfront)}</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Financed */}
-                    <div className="p-5 rounded-xl bg-white/[0.02] border border-sky-400/20">
+                    <div className="p-5 rounded-xl bg-white/[0.02] border border-amber-400/20">
                       <div className="flex items-center gap-2 mb-4">
-                        <CreditCard className="w-5 h-5 text-sky-400" />
+                        <CreditCard className="w-5 h-5 text-amber-400" />
                         <h5 className="text-sm font-bold text-white">Finance over {term.label}</h5>
                         {isCashFlowPositive && (
-                          <span className="ml-auto px-2 py-0.5 rounded-md bg-green-400/10 text-[10px] font-bold text-green-400 uppercase">
+                          <span className="ml-auto px-2 py-0.5 rounded-md bg-amber-400/10 text-[10px] font-bold text-amber-400 uppercase">
                             Cash-flow +
                           </span>
                         )}
                       </div>
                       <div className="space-y-3">
                         <div className="flex justify-between">
-                          <span className="text-xs text-gray-500">Total Out of Pocket</span>
+                          <span className="text-xs text-gray-400">Total Out of Pocket</span>
                           <span className="text-sm font-bold text-white">{fmt(result.totalOutOfPocket)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-xs text-gray-500">Monthly Payment</span>
-                          <span className="text-sm font-bold text-sky-400">{fmtDec(result.monthlyPayment)}</span>
+                          <span className="text-xs text-gray-400">Monthly Payment</span>
+                          <span className="text-sm font-bold text-amber-400">{fmtDec(result.monthlyPayment)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-xs text-gray-500">Net Monthly Cost</span>
-                          <span className={`text-sm font-bold ${isCashFlowPositive ? 'text-green-400' : 'text-amber-400'}`}>
+                          <span className="text-xs text-gray-400">Net Monthly Cost</span>
+                          <span className={`text-sm font-bold ${isCashFlowPositive ? 'text-amber-400' : 'text-amber-400'}`}>
                             {result.netMonthlyCost > 0 ? '+' : ''}{fmt(result.netMonthlyCost)}/mo
                           </span>
                         </div>
                         <div className="flex justify-between border-t border-white/[0.06] pt-3">
-                          <span className="text-xs text-gray-500">25-Year Net Savings</span>
-                          <span className="text-sm font-bold text-green-400">{fmt(result.saving25yrFinanced)}</span>
+                          <span className="text-xs text-gray-400">25-Year Net Savings</span>
+                          <span className="text-sm font-bold text-amber-400">{fmt(result.saving25yrFinanced)}</span>
                         </div>
                       </div>
                     </div>
@@ -710,9 +708,9 @@ function FinancingOptions() {
       icon: Banknote,
       color: 'green',
       tag: 'Flexible',
-      tagColor: 'bg-green-400/10 text-green-400',
-      iconBg: 'bg-green-400/10',
-      iconColor: 'text-green-400',
+      tagColor: 'bg-amber-400/10 text-amber-400',
+      iconBg: 'bg-amber-400/10',
+      iconColor: 'text-amber-400',
       items: [
         'Offered by Irish banks and credit unions',
         'Each lender sets its own rate, term and deposit rules',
@@ -744,9 +742,9 @@ function FinancingOptions() {
       icon: CreditCard,
       color: 'sky',
       tag: 'Ask Your Lender',
-      tagColor: 'bg-sky-400/10 text-sky-400',
-      iconBg: 'bg-sky-400/10',
-      iconColor: 'text-sky-400',
+      tagColor: 'bg-amber-400/10 text-amber-400',
+      iconBg: 'bg-amber-400/10',
+      iconColor: 'text-amber-400',
       items: [
         'Add solar cost to your existing mortgage, where your lender allows it',
         'Mortgage rates are usually lower than personal loan rates',
@@ -796,7 +794,7 @@ function FinancingOptions() {
                 <ul className="space-y-3">
                   {opt.items.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-green-400/60 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-amber-400/60 shrink-0 mt-0.5" />
                       <span className="text-sm lg:text-base text-gray-400 leading-relaxed">{item}</span>
                     </li>
                   ))}
@@ -856,7 +854,7 @@ function HowFinancingWorks() {
           {steps.map((step) => (
             <div
               key={step.num}
-              className="relative p-6 lg:p-8 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-green-400/20 transition-colors"
+              className="relative p-6 lg:p-8 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-amber-400/20 transition-colors"
             >
               <span className="text-4xl font-bold text-white/[0.04] absolute top-4 right-6">
                 {step.num}
@@ -882,8 +880,8 @@ function FinancingFAQ() {
     <section id="faq" className="py-20 lg:py-28 px-4 bg-[#0a0a0a] border-t border-white/[0.04]">
       <div className="max-w-3xl lg:max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
         <div className="text-center lg:text-left mb-14 lg:mb-0 lg:sticky lg:top-24 lg:self-start">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest rounded-full bg-violet-400/[0.06] border border-violet-400/[0.1] mb-5">
-            <HelpCircle className="w-3 h-3 text-violet-400" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest rounded-full bg-amber-400/[0.06] border border-amber-400/[0.1] mb-5">
+            <HelpCircle className="w-3 h-3 text-amber-400" />
             Financing FAQ
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] font-bold mb-4 lg:mb-5 lg:leading-tight">
@@ -916,7 +914,7 @@ function FinancingFAQ() {
                 </span>
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-all duration-200 ${
-                    openIndex === i ? 'rotate-180 text-amber-400' : 'text-gray-600'
+                    openIndex === i ? 'rotate-180 text-amber-400' : 'text-gray-400'
                   }`}
                 />
               </button>
@@ -930,13 +928,13 @@ function FinancingFAQ() {
         </div>
 
         <div className="mt-8 text-center lg:text-left">
-          <p className="text-sm lg:text-base text-gray-500">
+          <p className="text-sm lg:text-base text-gray-400">
             Still have questions?{' '}
             <a
               href={buildWhatsAppUrl({ source: 'financing-faq' })}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-400 hover:text-green-300 transition-colors font-medium"
+              className="text-amber-400 hover:text-amber-300 transition-colors font-medium"
             >
               Ask us on WhatsApp →
             </a>
@@ -952,7 +950,7 @@ function FinalCTA() {
   return (
     <section className="py-20 px-4 bg-[#0a0a0a]">
       <div className="max-w-3xl lg:max-w-5xl mx-auto text-center">
-        <div className="rounded-2xl border border-green-400/20 bg-gradient-to-b from-green-400/[0.06] to-transparent p-10 sm:p-14 lg:p-20">
+        <div className="rounded-2xl border border-amber-400/20 bg-gradient-to-b from-amber-400/[0.06] to-transparent p-10 sm:p-14 lg:p-20">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] font-bold mb-4 lg:mb-5 lg:leading-tight">
             Ready to See Your{' '}
             <span className="text-gradient">Payment Options?</span>
@@ -969,7 +967,7 @@ function FinalCTA() {
               })}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-600 text-white font-bold text-sm shadow-lg shadow-green-500/20 hover:shadow-green-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all"
+              className="flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-sm shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all"
             >
               <MessageCircle className="w-5 h-5" />
               Get Free Quote
@@ -1009,7 +1007,7 @@ export default function FinancingClient() {
 
       <Footer />
       <WhatsAppChat />
-      <PageIntake sticky={{ label: 'Check my savings', href: '/solar-calculator' }} exit={true} />
+      <PageIntake sticky={{ label: 'Check my savings', href: '/solar-calculator' }} exit={false} />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useMemo, useRef, useEffect } from 'react';
-import { SOLAR_DATA } from '@/lib/solar-data';
+import { PROVINCE_COUNTIES, SOLAR_DATA } from '@/lib/solar-data';
+import { fmtEur, installCostEur } from '@/lib/estimate';
 import {
   Search,
   MapPin,
@@ -50,7 +51,7 @@ interface CountyData {
 // is Cal's deliberate city rate, confirmed 11 Nov 2026. It is meant to differ
 // from the 4 kWp floor price elsewhere on the site. Do not "fix" it to match.
 const counties: CountyData[] = [
-  { name: 'Dublin', provinces: ['Leinster'], domain: 'solardublin.ie', status: 'active', costMin: 8400, costMax: 12800, generationKwh: 3560, population: '1.45M', tagline: 'From Sandymount to Swords - terraces to estates, we know every roof' },
+  { name: 'Dublin', provinces: ['Leinster'], domain: 'solardublin.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3560, population: '1.45M', tagline: 'From Sandymount to Swords - terraces to estates, we know every roof' },
   { name: 'Wicklow', provinces: ['Leinster'], domain: 'solarwicklow.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3520, population: '155K', tagline: 'The Garden County - stunning scenery and serious solar potential' },
   { name: 'Wexford', provinces: ['Leinster'], domain: 'solarwexford.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3600, population: '156K', tagline: 'Sunny southeast at its finest - Hook Head leads the way' },
   { name: 'Carlow', provinces: ['Leinster'], domain: 'solarcarlow.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3540, population: '61K', tagline: 'The Dolmen County - solid ground for solar investment' },
@@ -63,14 +64,14 @@ const counties: CountyData[] = [
   { name: 'Laois', provinces: ['Leinster'], domain: 'solarlaois.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3430, population: '85K', tagline: 'Quiet county, bright future - solar energy for every home' },
   { name: 'Kilkenny', provinces: ['Leinster'], domain: 'solarkilkenny.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3500, population: '104K', tagline: 'The Marble City and beyond - medieval charm, modern energy' },
 
-  { name: 'Cork', provinces: ['Munster'], domain: 'solarcork.ie', status: 'active', costMin: 8400, costMax: 12800, generationKwh: 3580, population: '555K', tagline: 'The Rebel County runs on sunshine' },
+  { name: 'Cork', provinces: ['Munster'], domain: 'solarcork.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3580, population: '555K', tagline: 'The Rebel County runs on sunshine' },
   { name: 'Kerry', provinces: ['Munster'], domain: 'solarkerry.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3540, population: '156K', tagline: 'From the Kingdom - wild Atlantic coast, serious solar savings' },
-  { name: 'Limerick', provinces: ['Munster'], domain: 'solarlimerick.ie', status: 'active', costMin: 8400, costMax: 12800, generationKwh: 3500, population: '205K', tagline: 'Treaty City homes switching on to solar' },
+  { name: 'Limerick', provinces: ['Munster'], domain: 'solarlimerick.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3500, population: '205K', tagline: 'Treaty City homes switching on to solar' },
   { name: 'Clare', provinces: ['Munster'], domain: 'solarclare.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3470, population: '131K', tagline: 'The Banner County - from the Burren to your rooftop' },
   { name: 'Tipperary', provinces: ['Munster'], domain: 'solartipperary.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3480, population: '165K', tagline: 'Premier County homes leading the solar charge' },
-  { name: 'Waterford', provinces: ['Munster'], domain: 'solarwaterford.ie', status: 'active', costMin: 8400, costMax: 12800, generationKwh: 3550, population: '127K', tagline: 'The Déise - crystal city with a green energy vision' },
+  { name: 'Waterford', provinces: ['Munster'], domain: 'solarwaterford.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3550, population: '127K', tagline: 'The Déise - crystal city with a green energy vision' },
 
-  { name: 'Galway', provinces: ['Connacht'], domain: 'solargalway.ie', status: 'active', costMin: 8400, costMax: 12800, generationKwh: 3450, population: '279K', tagline: 'City of the Tribes - urban and county, we cover it all' },
+  { name: 'Galway', provinces: ['Connacht'], domain: 'solargalway.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3450, population: '279K', tagline: 'City of the Tribes - urban and county, we cover it all' },
   { name: 'Mayo', provinces: ['Connacht'], domain: 'solarmayo.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3400, population: '137K', tagline: 'Wild Mayo - big skies, open roofs, endless potential' },
   { name: 'Roscommon', provinces: ['Connacht'], domain: 'solarroscommon.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3380, population: '72K', tagline: 'Heart of the west - where every watt counts' },
   { name: 'Sligo', provinces: ['Connacht'], domain: 'solarsligo.ie', status: 'active', costMin: 8200, costMax: 12400, generationKwh: 3390, population: '70K', tagline: 'Yeats Country catching rays on every rooftop' },
@@ -88,34 +89,21 @@ const counties: CountyData[] = [
 ];
 
 
-const provinceGroups: { province: Province; counties: string[] }[] = [
-  {
-    province: 'Leinster',
-    counties: ['Dublin', 'Wicklow', 'Wexford', 'Carlow', 'Kildare', 'Meath', 'Louth', 'Longford', 'Westmeath', 'Offaly', 'Laois', 'Kilkenny'],
-  },
-  {
-    province: 'Munster',
-    counties: ['Cork', 'Kerry', 'Limerick', 'Clare', 'Tipperary', 'Waterford'],
-  },
-  {
-    province: 'Connacht',
-    counties: ['Galway', 'Mayo', 'Roscommon', 'Sligo', 'Leitrim'],
-  },
-  {
-    province: 'Ulster',
-    counties: ['Antrim', 'Armagh', 'Down', 'Fermanagh', 'Derry', 'Tyrone', 'Cavan', 'Monaghan', 'Donegal'],
-  },
-];
+/** Northern Ireland: no SEAI grant (Stage 1). */
+const NI_COUNTIES = new Set(['Antrim', 'Armagh', 'Down', 'Fermanagh', 'Derry', 'Tyrone']);
+
+const provinceGroups: { province: Province; counties: readonly string[] }[] = PROVINCE_COUNTIES.map((p) => ({ province: p.province, counties: p.counties }));
 
 const provinceColors: Record<Province, { bg: string; text: string; border: string; dot: string }> = {
-  Leinster: { bg: 'bg-sky-400/10', text: 'text-sky-400', border: 'border-sky-400/20', dot: 'bg-sky-400' },
-  Munster: { bg: 'bg-emerald-400/10', text: 'text-emerald-400', border: 'border-emerald-400/20', dot: 'bg-emerald-400' },
-  Connacht: { bg: 'bg-violet-400/10', text: 'text-violet-400', border: 'border-violet-400/20', dot: 'bg-violet-400' },
-  Ulster: { bg: 'bg-rose-400/10', text: 'text-rose-400', border: 'border-rose-400/20', dot: 'bg-rose-400' },
+  Leinster: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', dot: 'bg-amber-400' },
+  Munster: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', dot: 'bg-amber-400' },
+  Connacht: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', dot: 'bg-amber-400' },
+  Ulster: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', dot: 'bg-amber-400' },
 };
 
 const provinceSeoSubtitles: Record<Province, string> = {
-  Leinster: 'Solar panel installers serving Dublin, Wicklow, Kildare, Meath and 10 more counties',
+  // Stage 1: the count was "and 10 more" against 12 Leinster counties (4 + 10 = 14). Now worked out from the list.
+  Leinster: `Solar panel installers serving Dublin, Wicklow, Kildare, Meath and ${provinceGroups[0].counties.length - 4} more counties`,
   Munster: 'Solar PV installations across Cork, Kerry, Limerick, Waterford and more',
   Connacht: 'Solar energy solutions for Galway, Mayo, Roscommon, Sligo and Leitrim',
   Ulster: 'Solar panels in Donegal and across Northern Ireland',
@@ -125,7 +113,7 @@ const provinceSeoSubtitles: Record<Province, string> = {
 const faqs = [
   {
     question: 'Do you install solar panels in every county in Ireland?',
-    answer: 'Yes - Solar Ireland covers all 32 counties across the Republic of Ireland and Northern Ireland. We have active installation teams in many counties right now, with more areas being added every month. Even if your county shows "Coming Soon", you can still get in touch for a free consultation and we\'ll connect you with the nearest available team. From Dublin to Donegal, Cork to Cavan, we\'re making solar accessible for every Irish homeowner.',
+    answer: 'Yes. Solar Ireland installs in all 32 counties, in the Republic of Ireland and Northern Ireland. Wherever you are, upload a bill for a free estimate and we ring you to go through it.',
   },
   {
     question: 'How much do solar panels cost in my county?',
@@ -133,7 +121,7 @@ const faqs = [
   },
   {
     question: 'Is the SEAI grant available in all 32 counties?',
-    answer: 'SEAI (the Sustainable Energy Authority of Ireland) pays up to €2,400 to homeowners in the Republic of Ireland, and all 26 counties qualify: up to €1,800 for solar panels, plus a flat €600 for a battery of 5 kWh or more on the same application. The grant applies to homes built and occupied before 2025, with a BER assessment carried out after the work is done. For Northern Ireland (the 6 counties), the equivalent support comes through the Northern Ireland Housing Executive\'s Renewable Heat and Energy schemes. Our team knows the grant process for both jurisdictions and guides you through every step.',
+    answer: 'SEAI (the Sustainable Energy Authority of Ireland) pays up to €2,400 to homeowners in the Republic of Ireland, and all 26 counties qualify: up to €1,800 for solar panels, plus a flat €600 for a battery of 5 kWh or more on the same application. The grant applies to homes built and occupied before 2025, with a BER assessment carried out after the work is done. SEAI grants do not apply in Northern Ireland (the 6 counties), so an NI price is the price before any grant.',
   },
   {
     question: 'How long does a solar panel installation take?',
@@ -145,7 +133,7 @@ const faqs = [
   },
   {
     question: 'Do you cover my county?',
-    answer: 'Yes. We install in all 32 counties. Pick your county above for its local generation figure, typical system cost and what the SEAI grant covers there. The free estimate works everywhere we operate, and SEAI grants of up to €2,400 apply in the 26 Republic of Ireland counties.',
+    answer: 'Yes. We install in all 32 counties. Pick your county above for its typical system cost and whether the SEAI grant applies there. The free estimate works everywhere we operate, and SEAI grants of up to €2,400 apply in the 26 Republic of Ireland counties.',
   },
   {
     question: 'Can I get a free solar estimate in my area?',
@@ -153,7 +141,7 @@ const faqs = [
   },
   {
     question: 'Do you serve Northern Ireland?',
-    answer: 'Yes, we do. Solar Ireland covers all six counties of Northern Ireland: Antrim, Armagh, Down, Fermanagh, Derry, and Tyrone. While the SEAI grant doesn\'t apply north of the border, there are alternative support schemes through the Northern Ireland Housing Executive and energy suppliers. Our installation teams are familiar with the different regulations, grid connection processes, and certification requirements in Northern Ireland, so you\'ll get the same professional, hassle-free service as our customers in the Republic.',
+    answer: 'Yes, we do. Solar Ireland covers all six counties of Northern Ireland: Antrim, Armagh, Down, Fermanagh, Derry, and Tyrone. SEAI grants do not apply in Northern Ireland, so an NI price is the price before any grant. We go through the NI grid connection with you on the call.',
   },
 ];
 
@@ -169,27 +157,27 @@ const whyLocalCards = [
   },
   {
     icon: Clock,
-    title: 'Faster Response Times',
-    description: 'Our local survey teams are already in your area. That means quicker site visits, faster installations, and someone nearby if you ever need us.',
-    color: 'text-emerald-400',
-    bg: 'bg-emerald-400/10',
-    border: 'border-emerald-400/15',
+    title: 'One Team, Start to Finish',
+    description: 'The team that reads your bill books your survey, fits your system and does the ESB Networks paperwork. You deal with one company the whole way.',
+    color: 'text-amber-400',
+    bg: 'bg-amber-400/10',
+    border: 'border-amber-400/15',
   },
   {
     icon: FileCheck,
     title: 'SEAI Grant Expertise',
     description: 'You apply online at mgen.seai.ie before any work starts, naming us as your installer, and we guide you through it. After the install we send SEAI the completion paperwork and book your BER assessment.',
-    color: 'text-sky-400',
-    bg: 'bg-sky-400/10',
-    border: 'border-sky-400/15',
+    color: 'text-amber-400',
+    bg: 'bg-amber-400/10',
+    border: 'border-amber-400/15',
   },
   {
     icon: HeartHandshake,
     title: 'Aftercare You Can Count On',
-    description: 'Local support means a real person you can call - not a faceless call centre. If something needs attention, our team is just down the road.',
-    color: 'text-violet-400',
-    bg: 'bg-violet-400/10',
-    border: 'border-violet-400/15',
+    description: 'Every system comes with monitoring and a 5-year workmanship warranty. If something is not right, you ring the team that fitted it.',
+    color: 'text-amber-400',
+    bg: 'bg-amber-400/10',
+    border: 'border-amber-400/15',
   },
 ];
 
@@ -242,7 +230,7 @@ function CountyCard({ county, index }: { county: CountyData; index: number }) {
         <span
           className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
             isActive
-              ? 'bg-green-400/10 text-green-400 border border-green-400/15'
+              ? 'bg-amber-400/10 text-amber-400 border border-amber-400/15'
               : 'bg-amber-400/10 text-amber-400 border border-amber-400/15'
           }`}
         >
@@ -255,39 +243,46 @@ function CountyCard({ county, index }: { county: CountyData; index: number }) {
         </span>
       </div>
 
-      <p className="text-xs text-gray-500 mb-4 leading-relaxed italic">
+      <p className="text-xs text-gray-400 mb-4 leading-relaxed italic">
         {county.tagline}
       </p>
 
-      <div className="grid grid-cols-3 gap-3 mb-4">
+      {/* Stage 1: the price and the grant only. The per-county generation
+          and the "Est. savings" (generation x 0.31, a rate outside the
+          engine) were the same templated figures on 32 cards; the saving
+          comes from the visitor's own bill instead. The SEAI line keeps
+          Northern Ireland clearly apart from the grant. */}
+      <div className="grid grid-cols-2 gap-3 mb-4">
         <div className="text-center p-2.5 rounded-lg bg-white/[0.03]">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <Euro className="w-3 h-3 text-amber-400/60" />
+            <Euro className="w-3 h-3 text-amber-400/60" aria-hidden="true" />
           </div>
           <p className="text-xs font-semibold text-gray-300">
-            €{county.costMin.toLocaleString()} to €{county.costMax.toLocaleString()}
+            {fmtEur(installCostEur(4))} to {fmtEur(installCostEur(10))}
           </p>
-          <p className="text-[10px] text-gray-600 mt-0.5">4-10 kWp system</p>
+          <p className="text-[10px] text-gray-400 mt-0.5">4 to 10 kWp panels, before any grant</p>
         </div>
         <div className="text-center p-2.5 rounded-lg bg-white/[0.03]">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <Zap className="w-3 h-3 text-amber-400/60" />
+            <Sun className="w-3 h-3 text-amber-400/60" aria-hidden="true" />
           </div>
-          <p className="text-xs font-semibold text-gray-300">{county.generationKwh.toLocaleString()}</p>
-          <p className="text-[10px] text-gray-600 mt-0.5">kWh/yr (4kWp)</p>
-        </div>
-        <div className="text-center p-2.5 rounded-lg bg-white/[0.03]">
-          <div className="flex items-center justify-center gap-1 mb-1">
-            <Sun className="w-3 h-3 text-amber-400/60" />
-          </div>
-          <p className="text-xs font-semibold text-gray-300">€{Math.round(county.generationKwh * 0.31).toLocaleString()}</p>
-          <p className="text-[10px] text-gray-600 mt-0.5">Est. savings</p>
+          {NI_COUNTIES.has(county.name) ? (
+            <>
+              <p className="text-xs font-semibold text-gray-300">No SEAI grant</p>
+              <p className="text-[10px] text-gray-400 mt-0.5">Northern Ireland</p>
+            </>
+          ) : (
+            <>
+              <p className="text-xs font-semibold text-gray-300">Up to {SOLAR_DATA.batteryGrant.withSolarMaxLabel}</p>
+              <p className="text-[10px] text-gray-400 mt-0.5">SEAI grant, homes</p>
+            </>
+          )}
         </div>
       </div>
 
       <div className="flex items-center gap-1.5 mb-4">
-        <AtSign className="w-3 h-3 text-gray-600" />
-        <span className="text-xs text-gray-500">@{county.domain.replace(/\.[a-z.]+$/, '')}</span>
+        <AtSign className="w-3 h-3 text-gray-400" />
+        <span className="text-xs text-gray-400">@{county.domain.replace(/\.[a-z.]+$/, '')}</span>
       </div>
 
       {localPage && (
@@ -348,7 +343,7 @@ function ProvinceHeader({
               {count} counties
             </span>
           </div>
-          <p className="text-sm text-gray-500 mt-1 leading-relaxed">
+          <p className="text-sm text-gray-400 mt-1 leading-relaxed">
             {seoSubtitle}
           </p>
         </div>
@@ -404,19 +399,19 @@ function BottomStats() {
     },
     {
       icon: Euro,
-      label: 'SEAI Grant Available Nationwide',
+      label: 'SEAI Grant, Republic of Ireland',
       value: '€2,400',
-      desc: 'Up to, for qualifying homes: €1,800 panels + €600 battery',
-      color: 'text-green-400',
-      bg: 'bg-green-400/10',
+      desc: 'Up to, for qualifying homes in the 26 counties: €1,800 panels + €600 battery. Not available in Northern Ireland.',
+      color: 'text-amber-400',
+      bg: 'bg-amber-400/10',
     },
     {
       icon: Building2,
       label: 'Free Estimate in All Areas',
       value: 'Free',
       desc: 'From your electricity bill',
-      color: 'text-sky-400',
-      bg: 'bg-sky-400/10',
+      color: 'text-amber-400',
+      bg: 'bg-amber-400/10',
     },
   ];
 
@@ -436,7 +431,7 @@ function BottomStats() {
               <div>
                 <p className="text-xl sm:text-2xl font-bold text-white">{stat.value}</p>
                 <p className="text-sm text-gray-400 font-medium">{stat.label}</p>
-                <p className="text-xs text-gray-600 mt-0.5">{stat.desc}</p>
+                <p className="text-xs text-gray-400 mt-0.5">{stat.desc}</p>
               </div>
             </div>
           );
@@ -535,7 +530,7 @@ export default function CountiesClient() {
       <main className="pt-16">
         <header className="relative overflow-hidden">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-amber-400/[0.03] rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute top-20 right-0 w-[400px] h-[300px] bg-emerald-400/[0.02] rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-20 right-0 w-[400px] h-[300px] bg-amber-400/[0.02] rounded-full blur-[100px] pointer-events-none" />
 
           <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-10 sm:pb-14 relative">
             <div className="flex items-center gap-2 mb-4">
@@ -550,13 +545,12 @@ export default function CountiesClient() {
             </h1>
             <p className="text-gray-400 text-base sm:text-lg max-w-3xl leading-relaxed mb-4">
               We cover all 32 counties. Dublin terrace, Cork semi-d, Donegal cottage: pick your
-              county below for local generation figures, what a system costs there, and how the
-              SEAI grant applies to your house.
+              county below for what a system costs there and whether the SEAI grant applies to
+              your house.
             </p>
-            <p className="text-gray-500 text-sm sm:text-base max-w-3xl leading-relaxed mb-6">
-              Our local installers know your area: the roof pitches, the shading patterns, the
-              orientation that works best. We&apos;re not passing through - we live here. And with the
-              SEAI grants of up to €2,400, the sums work on most roofs.
+            <p className="text-gray-400 text-sm sm:text-base max-w-3xl leading-relaxed mb-6">
+              Your free estimate comes from your own bill, wherever you live. In the 26 counties
+              of the Republic, SEAI grants of up to {SOLAR_DATA.batteryGrant.withSolarMaxLabel} come off the price.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm">
@@ -566,7 +560,7 @@ export default function CountiesClient() {
               </div>
               <div className="w-px h-4 bg-white/10 hidden sm:block" />
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-400/60" />
+                <CheckCircle2 className="w-4 h-4 text-amber-400/60" />
                 <span className="text-gray-400"><span className="text-white font-semibold">{activeCount}</span> Active</span>
               </div>
               <div className="w-px h-4 bg-white/10 hidden sm:block" />
@@ -584,7 +578,7 @@ export default function CountiesClient() {
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
                 Why Going <span className="text-amber-400">Local</span> Matters
               </h2>
-              <p className="text-sm sm:text-base text-gray-500 max-w-xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
                 Solar isn&apos;t one-size-fits-all. Here&apos;s why having an installer who knows your county makes all the difference.
               </p>
             </div>
@@ -600,7 +594,7 @@ export default function CountiesClient() {
                       <Icon className={`w-5 h-5 ${card.color}`} />
                     </div>
                     <h3 className="text-sm font-bold text-white mb-2">{card.title}</h3>
-                    <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">{card.description}</p>
+                    <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">{card.description}</p>
                   </div>
                 );
               })}
@@ -610,7 +604,7 @@ export default function CountiesClient() {
 
         <div className="border-b border-white/[0.04]">
           <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-5 sm:px-8 py-3">
-            <nav className="flex items-center gap-2 text-xs text-gray-600">
+            <nav className="flex items-center gap-2 text-xs text-gray-400">
               <a href="/" className="hover:text-gray-400 transition-colors">Home</a>
               <ChevronRight className="w-3 h-3 rotate-90" />
               <span className="text-gray-400">County Directory</span>
@@ -623,7 +617,7 @@ export default function CountiesClient() {
             {/* Search bar */}
             <div className="flex items-center gap-3">
               <div className="flex-1 relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -634,14 +628,14 @@ export default function CountiesClient() {
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/[0.06] flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/[0.1] transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/[0.06] flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/[0.1] transition-colors"
                   >
                     <X className="w-3 h-3" />
                   </button>
                 )}
               </div>
 
-              <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-500 whitespace-nowrap">
+              <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400 whitespace-nowrap">
                 <span className="text-gray-400 font-semibold">{filteredCounties.length}</span>
                 <span>result{filteredCounties.length !== 1 ? 's' : ''}</span>
               </div>
@@ -669,7 +663,7 @@ export default function CountiesClient() {
                     <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${
                       isActive
                         ? 'bg-amber-400/20 text-amber-300'
-                        : 'bg-white/[0.06] text-gray-500'
+                        : 'bg-white/[0.06] text-gray-400'
                     }`}>
                       {tab.count}
                     </span>
@@ -680,7 +674,7 @@ export default function CountiesClient() {
               {hasActiveFilters && (
                 <button
                   onClick={clearFilters}
-                  className="shrink-0 flex items-center gap-1 px-3 py-2 text-xs text-gray-500 hover:text-amber-400 transition-colors"
+                  className="shrink-0 flex items-center gap-1 px-3 py-2 text-xs text-gray-400 hover:text-amber-400 transition-colors"
                 >
                   <X className="w-3 h-3" />
                   Clear
@@ -694,10 +688,10 @@ export default function CountiesClient() {
           {filteredCounties.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center">
               <div className="w-16 h-16 rounded-2xl bg-white/[0.04] flex items-center justify-center mb-4">
-                <Search className="w-7 h-7 text-gray-600" />
+                <Search className="w-7 h-7 text-gray-400" />
               </div>
               <h3 className="text-lg font-semibold text-gray-300 mb-2">No counties found</h3>
-              <p className="text-sm text-gray-500 max-w-md mb-4">
+              <p className="text-sm text-gray-400 max-w-md mb-4">
                 Try adjusting your search or filter criteria to find what you&apos;re looking for.
               </p>
               <button
@@ -739,7 +733,7 @@ export default function CountiesClient() {
                   <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
                     Frequently Asked Questions
                   </h2>
-                  <p className="text-sm sm:text-base text-gray-500 max-w-xl mx-auto leading-relaxed">
+                  <p className="text-sm sm:text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
                     Everything you need to know about getting solar panels installed in your county.
                   </p>
                 </div>
@@ -800,7 +794,7 @@ export default function CountiesClient() {
 
       <Footer />
       <WhatsAppChat />
-      <PageIntake sticky={{ label: 'Price It On My Bill', href: '/solar-calculator' }} exit={true} />
+      <PageIntake sticky={{ label: 'Check my savings', href: '/solar-calculator' }} exit={false} />
 
       <script
         type="application/ld+json"

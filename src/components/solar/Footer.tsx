@@ -63,7 +63,7 @@ function ThreadsIcon({ className }: { className?: string }) {
   );
 }
 
-import { SOLAR_DATA } from '@/lib/solar-data';
+import { PROVINCE_COUNTIES, SOLAR_DATA } from '@/lib/solar-data';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { BackToTop, CookieSettingsButton, FooterGrid, Reveal, SavingsLink } from './FooterClient';
 
@@ -95,26 +95,22 @@ const services = [
   { label: 'ESB Networks NC6', desc: 'We notify ESB Networks for you' },
 ];
 
-const serviceAreas = [
-  { province: 'Leinster', counties: 'Dublin, Kildare, Wicklow, Meath, Louth, Wexford' },
-  { province: 'Munster', counties: 'Cork, Limerick, Clare, Tipperary, Kerry' },
-  { province: 'Connacht', counties: 'Galway, Mayo, Roscommon, Sligo' },
-  { province: 'Ulster', counties: 'Donegal, Cavan, Monaghan, Antrim, Down, Tyrone' },
-];
+// All 32, from the one list (Stage 1: it named 21 under "All 32 counties").
+const serviceAreas = PROVINCE_COUNTIES.map((p) => ({ province: p.province, counties: p.counties.join(', ') }));
 
 const certifications = [
-  { icon: ShieldCheck, label: 'SEAI Registered Installers', color: 'text-green-400' },
+  { icon: ShieldCheck, label: 'SEAI Registered Installers', color: 'text-amber-400' },
   { icon: CheckCircle2, label: 'RECI Certified Electrician', color: 'text-amber-400' },
-  { icon: Zap, label: 'Safe Electric Approved', color: 'text-sky-400' },
-  { icon: Star, label: 'NSAI Compliant (ET101)', color: 'text-violet-400' },
-  { icon: Sun, label: 'Microgeneration Certified', color: 'text-orange-400' },
+  { icon: Zap, label: 'Safe Electric Approved', color: 'text-amber-400' },
+  { icon: Star, label: 'NSAI Compliant (ET101)', color: 'text-amber-400' },
+  { icon: Sun, label: 'Microgeneration Certified', color: 'text-amber-400' },
 ];
 
 const trustBadges = [
-  { icon: ShieldCheck, label: 'SEAI Registered', color: 'text-green-400', bg: 'bg-green-400/10' },
+  { icon: ShieldCheck, label: 'SEAI Registered', color: 'text-amber-400', bg: 'bg-amber-400/10' },
   { icon: CheckCircle2, label: 'RECI Certified', color: 'text-amber-400', bg: 'bg-amber-400/10' },
-  { icon: Clock, label: '1-Day Install', color: 'text-sky-400', bg: 'bg-sky-400/10' },
-  { icon: Shield, label: '25-Year Warranty', color: 'text-violet-400', bg: 'bg-violet-400/10' },
+  { icon: Clock, label: '1-Day Install', color: 'text-amber-400', bg: 'bg-amber-400/10' },
+  { icon: Shield, label: '25-Year Warranty', color: 'text-amber-400', bg: 'bg-amber-400/10' },
 ];
 
 
@@ -158,7 +154,7 @@ function PreFooterCTA() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4 text-green-400" />
+            <MessageCircle className="w-4 h-4 text-amber-400" />
             or WhatsApp us
           </a>
         </div>
@@ -212,7 +208,7 @@ function ContactCard({
           {value}
         </p>
       </div>
-      <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-gray-400 transition-colors shrink-0" />
+      <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-gray-400 transition-colors shrink-0" />
     </a>
   );
 }
@@ -302,7 +298,7 @@ export default function Footer({ variant = 'default' }: { variant?: 'default' | 
                   data-motion-hover-scale="1.1"
                   data-motion-hover-y="-3"
                   data-motion-tap-scale="0.92"
-                  className={`w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-gray-500 ${social.hoverColor} transition-all duration-200`}
+                  className={`w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-gray-400 ${social.hoverColor} transition-all duration-200`}
                   aria-label={social.label}
                 >
                   <social.icon className="w-[18px] h-[18px]" />
@@ -368,7 +364,7 @@ export default function Footer({ variant = 'default' }: { variant?: 'default' | 
                 label="WhatsApp"
                 value={SOLAR_DATA.provider.phoneDisplay}
                 href={buildWhatsAppUrl({ source: 'footer' })}
-                color="bg-green-400/10 text-green-400"
+                color="bg-amber-400/10 text-amber-400"
               />
               <ContactCard
                 icon={Mail}
@@ -382,7 +378,7 @@ export default function Footer({ variant = 'default' }: { variant?: 'default' | 
                 label="Phone"
                 value={SOLAR_DATA.provider.phoneDisplay}
                 href={`tel:${SOLAR_DATA.provider.phone}`}
-                color="bg-sky-400/10 text-sky-400"
+                color="bg-amber-400/10 text-amber-400"
               />
             </div>
 

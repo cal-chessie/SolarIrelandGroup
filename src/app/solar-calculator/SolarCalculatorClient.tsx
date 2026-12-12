@@ -73,7 +73,7 @@ function CalculatorHero() {
               >
                 <Icon className="w-5 h-5 lg:w-7 lg:h-7 text-amber-400 mb-2 lg:mb-3" />
                 <p className="text-sm lg:text-xl font-semibold text-white">{item.label}</p>
-                <p className="text-[11px] lg:text-sm text-gray-500 mt-0.5 lg:mt-1">{item.sub}</p>
+                <p className="text-[11px] lg:text-sm text-gray-400 mt-0.5 lg:mt-1">{item.sub}</p>
               </div>
             );
           })}
@@ -105,7 +105,7 @@ function TrustBadges() {
                 </div>
                 <div>
                   <p className="text-sm lg:text-base font-semibold text-white">{badge.label}</p>
-                  <p className="text-[11px] lg:text-sm text-gray-500">{badge.desc}</p>
+                  <p className="text-[11px] lg:text-sm text-gray-400">{badge.desc}</p>
                 </div>
               </div>
             );
@@ -209,9 +209,9 @@ function DataTransparency() {
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-white/[0.06]">
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Factor</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Value</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider hidden sm:table-cell">Source</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Factor</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Value</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden sm:table-cell">Source</th>
                 </tr>
               </thead>
               <tbody>
@@ -219,7 +219,7 @@ function DataTransparency() {
                   <tr key={f.label} className={i < factors.length - 1 ? 'border-b border-white/[0.04]' : ''}>
                     <td className="px-6 py-4 lg:py-5 text-sm lg:text-base text-gray-300 font-medium">{f.label}</td>
                     <td className="px-6 py-4 lg:py-5 text-sm lg:text-base text-amber-400 font-bold">{f.value}</td>
-                    <td className="px-6 py-4 lg:py-5 text-xs lg:text-sm text-gray-500 hidden sm:table-cell">{f.source}</td>
+                    <td className="px-6 py-4 lg:py-5 text-xs lg:text-sm text-gray-400 hidden sm:table-cell">{f.source}</td>
                   </tr>
                 ))}
               </tbody>
@@ -227,7 +227,7 @@ function DataTransparency() {
           </div>
         </div>
 
-        <p className="text-center text-xs lg:text-sm text-gray-600 mt-6 leading-relaxed max-w-xl lg:max-w-3xl mx-auto">
+        <p className="text-center text-xs lg:text-sm text-gray-400 mt-6 leading-relaxed max-w-xl lg:max-w-3xl mx-auto">
           Actual savings depend on roof orientation, pitch, shading, and your consumption patterns.
           These figures represent a well-optimized installation. Your full estimate is priced on your own bill, and Cal goes through it with you on the call.
         </p>
@@ -278,10 +278,10 @@ function CostCalculatorExplainer() {
               <caption className="sr-only">Solar panel cost in Ireland by system size, before and after the SEAI grant</caption>
               <thead>
                 <tr className="border-b border-white/[0.06]">
-                  <th scope="col" className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">System</th>
-                  <th scope="col" className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Installed</th>
-                  <th scope="col" className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">SEAI grant</th>
-                  <th scope="col" className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">After grant</th>
+                  <th scope="col" className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">System</th>
+                  <th scope="col" className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Installed</th>
+                  <th scope="col" className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">SEAI grant</th>
+                  <th scope="col" className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">After grant</th>
                 </tr>
               </thead>
               <tbody>
@@ -329,7 +329,7 @@ function FinalCTA() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#calculator"
-              className="flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-600 text-white font-bold text-sm shadow-lg shadow-green-500/20 hover:shadow-green-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all"
+              className="flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-sm shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all"
             >
               <MessageCircle className="w-5 h-5" />
               Check my savings
@@ -364,7 +364,7 @@ export default function SolarCalculatorClient() {
 
       <Footer />
       <WhatsAppChat />
-      <PageIntake sticky={{ label: 'Analyse My Bill - Free', scrollTo: 'calculator' }} exit={true} />
+      <PageIntake sticky={{ label: 'Check my savings', scrollTo: 'calculator' }} exit={false} />
     </div>
   );
 }
