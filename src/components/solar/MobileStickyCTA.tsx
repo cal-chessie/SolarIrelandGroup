@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Zap } from 'lucide-react';
-import { useCookieBannerVisible } from '@/lib/bottomLayer';
+import { useCookieBannerVisible, useDock } from '@/lib/bottomLayer';
 
 /**
  * MobileStickyCTA - thumb-reach lead capture on small screens.
@@ -64,6 +64,9 @@ export default function MobileStickyCTA({
   // Stand down while the cookie sheet owns the bottom of the screen.
   const cookieBanner = useCookieBannerVisible();
   const visible = pastHero && !targetVisible && !nearFooter && !cookieBanner;
+  // Stage 1: the bar sits in the phone dock (solid, with matching page
+  // padding), so it never floats over the copy.
+  useDock(visible);
   if (!visible) return null;
 
   const onScreenTarget = scrollTo ? document.getElementById(scrollTo) : null;
@@ -76,12 +79,12 @@ export default function MobileStickyCTA({
   );
 
   const className =
-    'w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-amber-400 text-black font-bold text-[15px] shadow-2xl shadow-black/50 border border-amber-300/40 active:scale-[0.98] transition-transform';
+    'w-full min-h-[52px] flex items-center justify-center gap-2 py-3 rounded-2xl bg-amber-400 text-black font-bold text-[15px] active:scale-[0.98] transition-transform';
 
   return (
     // Right clearance keeps the chat FAB's corner free (it sits at right-6, z-50).
     <div
-      className="sticky-cta-enter lg:hidden fixed bottom-0 left-0 right-[6rem] z-40 pl-3 pb-3"
+      className="sticky-cta-enter lg:hidden fixed bottom-0 left-0 right-[5.75rem] z-40 pl-3 pb-4"
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
       {onScreenTarget ? (

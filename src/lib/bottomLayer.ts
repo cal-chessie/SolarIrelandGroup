@@ -75,3 +75,34 @@ export function useIntakeOpen(): boolean {
 
   return open;
 }
+
+/**
+ * The phone dock (Stage 1, 12 Dec 2026, Cal: "the sticky bottom CTA and the
+ * chat element never cover page content while scrolling"). Under 1024px the
+ * chat bee and the sticky "Check my savings" bar sit in one solid bar at the
+ * bottom of the screen, and the page gets the same padding at its foot, so
+ * content scrolls up past them and is never trapped under a floating layer.
+ * Each floating widget holds the dock while it is on screen; the last one
+ * to let go removes it. Styles: globals.css, body[data-dock].
+ */
+let dockHolds = 0;
+export function holdDock(): () => void {
+  if (typeof document === 'undefined') return () => {};
+  dockHolds += 1;
+  document.body.dataset.dock = '1';
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    dockHolds = Math.max(0, dockHolds - 1);
+    if (dockHolds === 0) delete document.body.dataset.dock;
+  };
+}
+
+/** Hold the dock while `on` is true. */
+export function useDock(on: boolean) {
+  useEffect(() => {
+    if (!on) return;
+    return holdDock();
+  }, [on]);
+}

@@ -29,7 +29,7 @@ import BumblebeeMascot from './BumblebeeMascot';
 import { SOLAR_DATA } from '@/lib/solar-data';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { submitLead } from '@/lib/submitLead';
-import { useCookieBannerVisible } from '@/lib/bottomLayer';
+import { useCookieBannerVisible, useDock } from '@/lib/bottomLayer';
 
 
 interface Message {
@@ -54,15 +54,15 @@ const QUICK_ACTIONS: QuickAction[] = [
 ];
 
 const CONTEXTUAL_GREETINGS: Record<string, string> = {
-  '#calculator': "👋 Just finished checking your savings? I can explain any of the results, savings projections, system sizing, or grant eligibility. What would you like to know?",
-  '#quick-calculator': "👋 Just finished checking your savings? I can explain any of the results, savings projections, system sizing, or grant eligibility. What would you like to know?",
-  '#how-it-works': "👋 Curious about how it works? I can walk you through the full process, from survey to installation. What would you like to know?",
-  '#why-solar': "👋 Great, you're exploring the benefits! I can tell you about savings, the SEAI grant, or how solar works with the Irish grid. What interests you?",
-  '#faq': "👋 Got a specific question? I might have a quicker answer than scrolling through the FAQs. Fire away!",
-  '#grant-info': "👋 Looking into the SEAI grant? I can check your eligibility and explain how the process works.",
+  '#calculator': "Just finished checking your savings? I can explain any of the results, savings projections, system sizing, or grant eligibility. What would you like to know?",
+  '#quick-calculator': "Just finished checking your savings? I can explain any of the results, savings projections, system sizing, or grant eligibility. What would you like to know?",
+  '#how-it-works': "Curious about how it works? I can walk you through the full process, from survey to installation. What would you like to know?",
+  '#why-solar': "Great, you're exploring the benefits! I can tell you about savings, the SEAI grant, or how solar works with the Irish grid. What interests you?",
+  '#faq': "Got a specific question? I might have a quicker answer than scrolling through the FAQs. Fire away!",
+  '#grant-info': "Looking into the SEAI grant? I can check your eligibility and explain how the process works.",
 };
 
-const DEFAULT_GREETING = "👋 Hi there! I'm the Solar Ireland assistant. I can help with grants, costs, installation, savings, anything solar. What would you like to know?";
+const DEFAULT_GREETING = "Hi there! I'm the Solar Ireland assistant. I can help with grants, costs, installation, savings, anything solar. What would you like to know?";
 
 const FOLLOW_UP_MAP = [
   { keywords: ['cost', 'price', 'expensive', 'how much', 'cheap', 'afford'], suggestions: [
@@ -292,6 +292,8 @@ export default function WhatsAppChat() {
   const panelRef = useRef<HTMLDivElement>(null);
   // The cookie sheet covers this corner; wait until the visitor has answered it.
   const cookieBanner = useCookieBannerVisible();
+  // The bee sits in the phone dock while it is on screen (Stage 1).
+  useDock(!isOpen && !cookieBanner);
 
   useEffect(() => {
     const stored = loadFromStorage();
@@ -716,7 +718,7 @@ export default function WhatsAppChat() {
           <button
             onClick={(e) => { e.stopPropagation(); dismissNotif(); }}
             aria-label="Dismiss"
-            className="w-11 h-11 -mr-2 rounded-full hover:bg-white/[0.06] flex items-center justify-center text-gray-500 hover:text-gray-300 transition-colors shrink-0"
+            className="w-11 h-11 -mr-2 rounded-full hover:bg-white/[0.06] flex items-center justify-center text-gray-400 hover:text-gray-300 transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -727,7 +729,7 @@ export default function WhatsAppChat() {
           FLOATING ACTION BUTTON (Enhanced 2026)
            */}
       {!isOpen && !cookieBanner && (
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-2">
+        <div className="fixed bottom-[max(0.375rem,env(safe-area-inset-bottom))] right-3 lg:bottom-6 lg:right-6 z-50 flex flex-col items-center gap-2">
           <div
             className={`whatsapp-fab-tooltip transition-all duration-300 pointer-events-none ${
               fabHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
@@ -735,7 +737,7 @@ export default function WhatsAppChat() {
             style={fabHovered ? { animation: 'fab-bounce 0.5s ease-out' } : undefined}
           >
             <div className="px-3 py-1.5 rounded-lg bg-white text-black text-xs font-medium shadow-lg whitespace-nowrap">
-              Chat with us 💬
+              Chat with us
             </div>
           </div>
           {/* The bee floats free, at full size. It was briefly put inside a
@@ -764,7 +766,7 @@ export default function WhatsAppChat() {
               height={96}
               className="bumblebee-float relative w-[72px] h-[72px] sm:w-20 sm:h-20 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.55)] group-hover:drop-shadow-[0_10px_24px_rgba(250,204,21,0.4)] transition-all duration-300"
             />
-            <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-green-400 border-2 border-[#0a0a0a]" />
+            <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-amber-400 border-2 border-[#0a0a0a]" />
           </button>
         </div>
       )}
@@ -811,7 +813,7 @@ export default function WhatsAppChat() {
               <div className="w-10 h-10 rounded-full bg-[#0a0a0a] flex items-center justify-center overflow-hidden">
                 <Image src="/logo-sm.webp" alt="Solar Ireland" className="w-10 h-10 object-contain" width={40} height={45} />
               </div>
-              <span className="wa-online-dot absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 rounded-full border-2 border-[#0f0f0f]" />
+              <span className="wa-online-dot absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-amber-400 rounded-full border-2 border-[#0f0f0f]" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-white">Solar Ireland</p>
@@ -822,7 +824,7 @@ export default function WhatsAppChat() {
               </p>
             </div>
             {unreadCount > 0 && (
-              <span className="wa-unread-badge w-5 h-5 rounded-full bg-green-500 text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="wa-unread-badge w-5 h-5 rounded-full bg-amber-500 text-black text-[10px] font-bold flex items-center justify-center">
                 {unreadCount}
               </span>
             )}
@@ -837,13 +839,13 @@ export default function WhatsAppChat() {
                     <div className="w-10 h-10 rounded-full bg-yellow-400/10 flex items-center justify-center overflow-hidden">
                       <Image src="/bumblebee-md.webp" alt="" className="w-8 h-8 object-contain" width={32} height={32} />
                     </div>
-                    <span className="wa-online-dot absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 rounded-full border-2 border-[#0a0a0a]" />
+                    <span className="wa-online-dot absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-amber-400 rounded-full border-2 border-[#0a0a0a]" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm text-white">Solar Ireland</p>
                     <div className="flex items-center gap-1.5">
-                      <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-green-400 wa-pulse" />
-                      <p className="text-xs text-green-400 whitespace-nowrap">Online now</p>
+                      <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-amber-400 wa-pulse" />
+                      <p className="text-xs text-amber-400 whitespace-nowrap">Online now</p>
                     </div>
                   </div>
                   <button onClick={handleClose}
@@ -859,7 +861,7 @@ export default function WhatsAppChat() {
                   </div>
 
                   <h3 className="text-xl font-bold text-white mb-2">
-                    Hey there! 👋
+                    Hey there!
                   </h3>
                   <p className="text-sm text-gray-400 mb-8 max-w-[260px] leading-relaxed">
                     Welcome to Solar Ireland. Ask me anything about solar panels, grants, savings, or installation.
@@ -893,7 +895,7 @@ export default function WhatsAppChat() {
 
                   {/* Email-first: a savings estimate straight to the inbox */}
                   {prechatLeadStatus === 'sent' ? (
-                    <div className="w-full px-4 py-3 rounded-xl bg-green-500/10 border border-green-500/20 text-[13px] text-green-400 mb-3" role="status">
+                    <div className="w-full px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[13px] text-amber-400 mb-3" role="status">
                       {prechatFallback
                         ? 'Done. We have your details and a member of our team will be in touch.'
                         : 'Done. A member of our team will be in touch about your estimate.'}
@@ -945,7 +947,7 @@ export default function WhatsAppChat() {
                     href={buildWhatsAppUrl({ source: 'chat-widget-prechat' })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-green-500/25 bg-green-500/10 text-green-400 font-medium text-[15px] hover:bg-green-500/15 hover:text-green-300 transition-all duration-200"
+                    className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400 font-medium text-[15px] hover:bg-amber-500/15 hover:text-amber-300 transition-all duration-200"
                   >
                     <Phone className="w-4 h-4" />
                     WhatsApp Us Instead
@@ -969,13 +971,13 @@ export default function WhatsAppChat() {
                     <div className="w-10 h-10 rounded-full bg-yellow-400/10 flex items-center justify-center overflow-hidden">
                       <Image src="/bumblebee-md.webp" alt="" className="w-8 h-8 object-contain" width={32} height={32} />
                     </div>
-                    <span className="wa-online-dot absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 rounded-full border-2 border-[#0a0a0a]" />
+                    <span className="wa-online-dot absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-amber-400 rounded-full border-2 border-[#0a0a0a]" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm text-white">Solar Ireland</p>
                     <div className="flex items-center gap-1.5">
-                      <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-green-400 wa-pulse" />
-                      <p className="text-xs text-green-400 whitespace-nowrap">
+                      <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-amber-400 wa-pulse" />
+                      <p className="text-xs text-amber-400 whitespace-nowrap">
                         {isLoading || isStreaming ? 'Typing...' : 'Online now'}
                       </p>
                     </div>
@@ -1061,14 +1063,14 @@ export default function WhatsAppChat() {
                             <div className="flex items-center gap-1">
                               <button
                                 onClick={() => rateMessage(msg.id, 'up')}
-                                className={`p-2 -m-1 rounded transition-colors ${msg.rated === 'up' ? 'text-green-400' : 'text-gray-500 hover:text-gray-300'}`}
+                                className={`p-2 -m-1 rounded transition-colors ${msg.rated === 'up' ? 'text-amber-400' : 'text-gray-400 hover:text-gray-300'}`}
                                 aria-label="Helpful"
                               >
                                 <ThumbsUp className="w-3 h-3" />
                               </button>
                               <button
                                 onClick={() => rateMessage(msg.id, 'down')}
-                                className={`p-2 -m-1 rounded transition-colors ${msg.rated === 'down' ? 'text-red-400' : 'text-gray-500 hover:text-gray-300'}`}
+                                className={`p-2 -m-1 rounded transition-colors ${msg.rated === 'down' ? 'text-red-400' : 'text-gray-400 hover:text-gray-300'}`}
                                 aria-label="Not helpful"
                               >
                                 <ThumbsDown className="w-3 h-3" />
@@ -1165,7 +1167,7 @@ export default function WhatsAppChat() {
                   <div className="flex items-center gap-2 mb-2">
                     <a href={buildWhatsAppUrl({ source: 'chat-widget' })}
                       target="_blank" rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] text-green-400 hover:bg-green-400/10 transition-colors">
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] text-amber-400 hover:bg-amber-400/10 transition-colors">
                       <Phone className="w-3 h-3" /> WhatsApp
                     </a>
                     <a href={`mailto:${SOLAR_DATA.provider.email}`}
