@@ -189,7 +189,7 @@ export default function RoscommonPage() {
 
       <main className="bg-[#0a0a0a] text-white">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mx-auto max-w-6xl px-4 pt-24 pb-2 text-sm text-white/60">
+        <nav aria-label="Breadcrumb" className="mx-auto max-w-6xl px-4 pt-24 pb-2 text-sm text-white/50">
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link href="/" className="hover:text-white">Home</Link></li>
             <li aria-hidden="true">/</li>
@@ -234,11 +234,11 @@ export default function RoscommonPage() {
               <div key={s.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
                 <s.icon className="h-5 w-5 text-yellow-400" />
                 <div className="mt-3 text-2xl font-bold">{s.value}</div>
-                <div className="mt-1 text-sm text-white/60">{s.label}</div>
+                <div className="mt-1 text-sm text-white/50">{s.label}</div>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-white/60">
+          <p className="mt-4 text-xs text-white/40">
             Figures are typical for a 4 kWp home system. Your exact numbers depend on your usage and roof, which is what
             the bill analyser works out.
           </p>
@@ -272,7 +272,7 @@ export default function RoscommonPage() {
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {TOWNS.map((town) => (
               <div key={town} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400" /> {town}
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" /> {town}
               </div>
             ))}
           </div>

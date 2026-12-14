@@ -47,9 +47,9 @@ const contactMethods = [
     action: 'Start Chat',
     href: buildWhatsAppUrl({ source: 'contact-page' }),
     external: true,
-    color: 'text-amber-400',
-    bg: 'bg-amber-400/10',
-    borderHover: 'hover:border-amber-400/20',
+    color: 'text-green-400',
+    bg: 'bg-green-400/10',
+    borderHover: 'hover:border-green-400/20',
   },
   {
     icon: Phone,
@@ -58,9 +58,9 @@ const contactMethods = [
     action: `Call ${SOLAR_DATA.provider.phoneDisplay}`,
     href: `tel:${SOLAR_DATA.provider.phone}`,
     external: false,
-    color: 'text-amber-400',
-    bg: 'bg-amber-400/10',
-    borderHover: 'hover:border-amber-400/20',
+    color: 'text-sky-400',
+    bg: 'bg-sky-400/10',
+    borderHover: 'hover:border-sky-400/20',
   },
   {
     icon: Mail,
@@ -111,7 +111,7 @@ const staggerContainer = {
 
 function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <nav className="flex items-center gap-1.5 text-sm text-gray-400" aria-label="Breadcrumb">
+    <nav className="flex items-center gap-1.5 text-sm text-gray-500" aria-label="Breadcrumb">
       {items.map((item, i) => (
         <span key={item.label} className="flex items-center gap-1.5">
           {i > 0 && <ChevronRight className="w-3.5 h-3.5 text-gray-700" />}
@@ -200,8 +200,8 @@ function ContactForm() {
             transition={{ duration: 0.4 }}
             className="text-center py-12 sm:py-16"
           >
-            <div className="w-16 h-16 rounded-full bg-amber-400/10 flex items-center justify-center mx-auto mb-4">
-              <CheckCircle2 className="w-8 h-8 text-amber-400" />
+            <div className="w-16 h-16 rounded-full bg-green-400/10 flex items-center justify-center mx-auto mb-4">
+              <CheckCircle2 className="w-8 h-8 text-green-400" />
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Message Sent!</h3>
             <p className="text-sm text-gray-400 max-w-sm mx-auto leading-relaxed">
@@ -214,7 +214,7 @@ function ContactForm() {
                 href={buildWhatsAppUrl({ source: 'contact-form-success' })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 text-black text-sm font-medium shadow-lg shadow-amber-500/15 hover:bg-amber-400 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-500 text-white text-sm font-medium shadow-lg shadow-green-500/15 hover:bg-green-400 transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp Us
@@ -242,14 +242,14 @@ function ContactForm() {
           >
             <div>
               <h2 className="text-lg font-bold text-white mb-1">Send Us a Message</h2>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-500">
                 Fill in the form below and we&apos;ll get back to you within 24 hours.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 pointer-events-none" />
                 <input
                   type="text"
                   name="name"
@@ -264,7 +264,7 @@ function ContactForm() {
               </div>
 
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 pointer-events-none" />
                 <input
                   type="email"
                   name="email"
@@ -280,7 +280,7 @@ function ContactForm() {
               </div>
 
               <div className="relative">
-                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 pointer-events-none" />
                 <input
                   type="tel"
                   name="phone"
@@ -295,8 +295,8 @@ function ContactForm() {
               </div>
 
               <div className="relative">
-                <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none z-10" />
-                <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none z-10" />
+                <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 pointer-events-none z-10" />
+                <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none z-10" />
                 <select
                   name="county"
                   aria-label="Your county"
@@ -317,7 +317,7 @@ function ContactForm() {
             </div>
 
             <div className="relative">
-              <FileText className="absolute left-3.5 top-3.5 w-4 h-4 text-gray-400 pointer-events-none" />
+              <FileText className="absolute left-3.5 top-3.5 w-4 h-4 text-gray-600 pointer-events-none" />
               <textarea
                 name="message"
                 aria-label="Your message" placeholder="Tell us about your home, roof type, or any questions you have..."
@@ -364,7 +364,7 @@ function ContactForm() {
               )}
             </button>
 
-            <p className="text-[11px] text-gray-400 text-center">
+            <p className="text-[11px] text-gray-600 text-center">
               By submitting this form you agree to be contacted by Solar Ireland regarding
               your enquiry. We never share your data.
             </p>
@@ -501,8 +501,8 @@ export default function ContactClient() {
               >
                 <div className="glass-card rounded-2xl p-6">
                   <div className="flex items-center gap-2 mb-4">
-                    <div className="w-9 h-9 rounded-lg bg-amber-400/10 flex items-center justify-center">
-                      <Sparkles className="w-4.5 h-4.5 text-amber-400" />
+                    <div className="w-9 h-9 rounded-lg bg-sky-400/10 flex items-center justify-center">
+                      <Sparkles className="w-4.5 h-4.5 text-sky-400" />
                     </div>
                     <h3 className="text-base font-bold text-white">What to Expect</h3>
                   </div>
@@ -514,7 +514,7 @@ export default function ContactClient() {
                       'Guidance on your SEAI grant application',
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
                         <span className="text-sm text-gray-400">{item}</span>
                       </li>
                     ))}
@@ -525,19 +525,19 @@ export default function ContactClient() {
                   href={buildWhatsAppUrl({ source: 'contact-sidebar' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block glass-card rounded-2xl p-6 bg-amber-500/[0.03] border-amber-500/[0.08] hover:bg-amber-500/[0.05] hover:border-amber-500/15 transition-all duration-300 group"
+                  className="block glass-card rounded-2xl p-6 bg-green-500/[0.03] border-green-500/[0.08] hover:bg-green-500/[0.05] hover:border-green-500/15 transition-all duration-300 group"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                      <MessageCircle className="w-6 h-6 text-amber-400" />
+                    <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <MessageCircle className="w-6 h-6 text-green-400" />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-sm font-bold text-white">Prefer WhatsApp?</h3>
-                      <p className="text-xs text-gray-400 mt-0.5">
+                      <p className="text-xs text-gray-500 mt-0.5">
                         Get instant answers. Tap to start a chat.
                       </p>
                     </div>
-                    <ArrowRight className="w-5 h-5 text-amber-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                    <ArrowRight className="w-5 h-5 text-green-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                   </div>
                 </a>
               </motion.div>
@@ -583,7 +583,7 @@ export default function ContactClient() {
                       <div className="w-2.5 h-2.5 rounded-full bg-amber-400/50 mt-1.5 shrink-0" />
                       <div>
                         <p className="text-sm font-bold text-white">{province.name}</p>
-                        <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                        <p className="text-xs text-gray-500 mt-1 leading-relaxed">
                           {province.counties}
                         </p>
                       </div>
@@ -598,7 +598,7 @@ export default function ContactClient() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                  <p className="text-sm text-gray-400 mb-4">
+                  <p className="text-sm text-gray-500 mb-4">
                     Don&apos;t see your area? We install in all 32 counties.{' '}
                     <a
                       href={buildWhatsAppUrl({ source: 'contact-counties' })}

@@ -64,23 +64,16 @@ function getCategoryIcon(categoryId: string) {
 function getCategoryColor(categoryId: string) {
   switch (categoryId) {
     case 'grants': return { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20' };
-    case 'guides': return { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20' };
-    case 'news': return { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20' };
-    case 'county': return { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20' };
-    case 'savings': return { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20' };
-    case 'technology': return { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20' };
+    case 'guides': return { bg: 'bg-sky-400/10', text: 'text-sky-400', border: 'border-sky-400/20' };
+    case 'news': return { bg: 'bg-violet-400/10', text: 'text-violet-400', border: 'border-violet-400/20' };
+    case 'county': return { bg: 'bg-orange-400/10', text: 'text-orange-400', border: 'border-orange-400/20' };
+    case 'savings': return { bg: 'bg-emerald-400/10', text: 'text-emerald-400', border: 'border-emerald-400/20' };
+    case 'technology': return { bg: 'bg-sky-400/10', text: 'text-sky-400', border: 'border-sky-400/20' };
     default: return { bg: 'bg-gray-400/10', text: 'text-gray-400', border: 'border-gray-400/20' };
   }
 }
 
 const ARTICLES_PER_PAGE = 6;
-
-/** The three guides most first-time visitors need, in reading order (Stage 1). */
-const START_HERE = [
-  'complete-guide-seai-solar-grant-2026',
-  'are-solar-panels-worth-it-ireland-2026',
-  'how-to-read-electricity-bill-ireland-solar',
-] as const;
 
 export default function BlogClient() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -157,7 +150,7 @@ export default function BlogClient() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5 }}
-              className="flex items-center gap-2 text-sm text-gray-400 mb-8"
+              className="flex items-center gap-2 text-sm text-gray-500 mb-8"
             >
               <Link href="/" className="hover:text-amber-400 transition-colors">
                 Home
@@ -228,7 +221,7 @@ export default function BlogClient() {
                     <span className={`ml-0.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-[10px] font-bold px-1 ${
                       isActive
                         ? 'bg-black/15 text-black'
-                        : 'bg-white/[0.06] text-gray-400'
+                        : 'bg-white/[0.06] text-gray-500'
                     }`}>
                       {count}
                     </span>
@@ -268,6 +261,10 @@ export default function BlogClient() {
                           </div>
                         </div>
                       )}
+                      <div className="absolute inset-0 opacity-5" style={{
+                        backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+                        backgroundSize: '40px 40px',
+                      }} />
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a]/50 lg:block hidden" />
                     </div>
 
@@ -281,7 +278,7 @@ export default function BlogClient() {
                           {(() => { const CatIcon = getCategoryIcon(featuredArticle.category); return <CatIcon className="w-3 h-3" />; })()}
                           {featuredArticle.category}
                         </span>
-                        <span className="flex items-center gap-1 text-xs text-gray-400">
+                        <span className="flex items-center gap-1 text-xs text-gray-600">
                           <Clock className="w-3 h-3" />
                           {featuredArticle.readTime}
                         </span>
@@ -296,7 +293,7 @@ export default function BlogClient() {
                       </p>
 
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                        <div className="flex items-center gap-1.5 text-xs text-gray-500">
                           <Calendar className="w-3.5 h-3.5" />
                           {featuredArticle.date}
                         </div>
@@ -387,15 +384,15 @@ export default function BlogClient() {
                         <h3 className="text-base sm:text-lg font-semibold text-white mb-2 group-hover:text-amber-400 transition-colors leading-snug line-clamp-2">
                           {article.title}
                         </h3>
-                        <p className="text-[11px] sm:text-xs text-gray-400 leading-relaxed mb-4 line-clamp-2">
+                        <p className="text-[11px] sm:text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">
                           {article.excerpt}
                         </p>
                         <div className="flex items-center justify-between pt-3 border-t border-white/[0.04]">
-                          <div className="flex items-center gap-1.5 text-[10px] text-gray-400">
+                          <div className="flex items-center gap-1.5 text-[10px] text-gray-600">
                             <Calendar className="w-3 h-3" />
                             {article.date}
                           </div>
-                          <div className="flex items-center gap-1.5 text-[10px] text-gray-400">
+                          <div className="flex items-center gap-1.5 text-[10px] text-gray-600">
                             <Clock className="w-3 h-3" />
                             {article.readTime}
                           </div>
@@ -413,7 +410,7 @@ export default function BlogClient() {
               >
                 <BookOpen className="w-12 h-12 text-gray-700 mx-auto mb-4" />
                 <h3 className="text-xl font-semibold text-gray-400 mb-2 leading-tight">No articles found</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">
+                <p className="text-sm text-gray-600 leading-relaxed">
                   Try selecting a different category.
                 </p>
               </motion.div>
@@ -479,45 +476,51 @@ export default function BlogClient() {
           </div>
         </section>
 
-        {/* Stage 1 (Cal: "remove newsletter coming soon, add something more
-            fitting"): there is no newsletter, so no promise of one. Three
-            real guides to start with, and the bill analyser. */}
-        <section className="py-14 sm:py-20 border-t border-white/[0.04]" aria-labelledby="start-here-title">
+        {/* 
+            NEWSLETTER SIGNUP
+             */}
+        <section className="py-16 sm:py-24 border-t border-white/[0.04]">
           <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 id="start-here-title" className="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight">
-              New to solar? Start with these three.
-            </h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-              {START_HERE.map((slug) => {
-                const a = articles.find((x) => x.slug === slug);
-                if (!a) return null;
-                return (
-                  <li key={slug}>
-                    <Link
-                      href={`/blog/${slug}`}
-                      className="group flex h-full items-start justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/30 transition-colors"
-                    >
-                      <span className="text-[15px] font-semibold text-white leading-snug group-hover:text-amber-400 transition-colors">{a.title}</span>
-                      <ChevronRight className="w-4 h-4 mt-1 shrink-0 text-amber-400" aria-hidden="true" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="mt-6 text-sm sm:text-base text-gray-300">
-              Or skip the reading:{' '}
-              <a href="/solar-calculator" className="font-semibold text-amber-400 underline underline-offset-4 hover:text-amber-300">
-                put your bill through the analyser
-              </a>{' '}
-              and see your own saving.
-            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7 }}
+              className="max-w-2xl mx-auto text-center"
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] mb-6">
+                <Mail className="w-3.5 h-3.5 text-gray-400" />
+                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  Newsletter
+                </span>
+              </div>
+
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">
+                Stay Updated on Solar <span className="text-gradient">Savings</span>
+              </h2>
+              <p className="text-sm sm:text-base text-gray-400 mb-8 max-w-md mx-auto leading-relaxed">
+                Solar tips, SEAI grant updates, and honest advice for Irish
+                homeowners. Newsletter sign-up is coming soon.
+              </p>
+
+              <div className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+                <Mail className="w-4 h-4 text-amber-400" />
+                <span className="text-sm font-semibold text-gray-300">
+                  Coming soon
+                </span>
+              </div>
+
+              <p className="text-[11px] sm:text-xs text-gray-700 mt-4 leading-snug">
+                We respect your privacy - we will never share your details.
+              </p>
+            </motion.div>
           </div>
         </section>
       </main>
 
       <Footer />
       <WhatsAppChat />
-      <PageIntake sticky={{ label: 'Check my savings', href: '/solar-calculator' }} exit={false} />
+      <PageIntake sticky={{ label: 'Price It On My Bill', href: '/solar-calculator' }} exit={true} />
     </div>
   );
 }

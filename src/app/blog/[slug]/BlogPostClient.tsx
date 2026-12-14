@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   BookOpen,
   Tag,
+  Mail,
   Sun,
   Info,
   LightbulbIcon,
@@ -39,11 +40,11 @@ const SPRING_EASE = [0.16, 1, 0.3, 1] as const;
 
 const categoryConfig: Record<string, { bg: string; text: string; border: string; label: string }> = {
   grants: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', label: 'Grants' },
-  guides: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', label: 'Guides' },
-  news: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', label: 'News' },
-  county: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', label: 'County Spotlight' },
-  savings: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', label: 'Savings' },
-  technology: { bg: 'bg-amber-400/10', text: 'text-amber-400', border: 'border-amber-400/20', label: 'Technology' },
+  guides: { bg: 'bg-sky-400/10', text: 'text-sky-400', border: 'border-sky-400/20', label: 'Guides' },
+  news: { bg: 'bg-violet-400/10', text: 'text-violet-400', border: 'border-violet-400/20', label: 'News' },
+  county: { bg: 'bg-orange-400/10', text: 'text-orange-400', border: 'border-orange-400/20', label: 'County Spotlight' },
+  savings: { bg: 'bg-emerald-400/10', text: 'text-emerald-400', border: 'border-emerald-400/20', label: 'Savings' },
+  technology: { bg: 'bg-sky-400/10', text: 'text-sky-400', border: 'border-sky-400/20', label: 'Technology' },
 };
 
 function getCategoryConfig(cat: string) {
@@ -67,10 +68,10 @@ function buildTOC(content: ContentSection[]): TOCItem[] {
 }
 
 const calloutStyles: Record<string, { bg: string; border: string; icon: React.ComponentType<{ className?: string }>; iconColor: string }> = {
-  tip: { bg: 'bg-amber-400/[0.06]', border: 'border-amber-400/20', icon: LightbulbIcon, iconColor: 'text-amber-400' },
+  tip: { bg: 'bg-emerald-400/[0.06]', border: 'border-emerald-400/20', icon: LightbulbIcon, iconColor: 'text-emerald-400' },
   warning: { bg: 'bg-amber-400/[0.06]', border: 'border-amber-400/20', icon: AlertTriangle, iconColor: 'text-amber-400' },
-  info: { bg: 'bg-amber-400/[0.06]', border: 'border-amber-400/20', icon: Info, iconColor: 'text-amber-400' },
-  stat: { bg: 'bg-amber-400/[0.06]', border: 'border-amber-400/20', icon: BarChart3, iconColor: 'text-amber-400' },
+  info: { bg: 'bg-sky-400/[0.06]', border: 'border-sky-400/20', icon: Info, iconColor: 'text-sky-400' },
+  stat: { bg: 'bg-violet-400/[0.06]', border: 'border-violet-400/20', icon: BarChart3, iconColor: 'text-violet-400' },
 };
 
 /* ─── Mobile collapsible TOC ─── */
@@ -93,7 +94,7 @@ function MobileTOC({ items }: { items: TOCItem[] }) {
       >
         <List className="w-4 h-4 text-amber-400 shrink-0" />
         <span className="flex-1 text-left font-medium">On This Page</span>
-        <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-4 h-4 text-gray-600 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <motion.div
@@ -107,7 +108,7 @@ function MobileTOC({ items }: { items: TOCItem[] }) {
                 <button
                   onClick={() => handleClick(item.id)}
                   className={`w-full text-left text-xs leading-relaxed transition-colors py-1.5 ${
-                    item.level === 3 ? 'pl-4 text-gray-400' : 'pl-1 text-gray-400 hover:text-amber-400'
+                    item.level === 3 ? 'pl-4 text-gray-500' : 'pl-1 text-gray-400 hover:text-amber-400'
                   }`}
                 >
                   {item.text}
@@ -405,7 +406,7 @@ function StickyTOC({ items }: { items: TOCItem[] }) {
   return (
     <div className="hidden xl:block sticky top-24">
       <nav className="rounded-xl bg-white/[0.02] border border-white/[0.06] p-5">
-        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-gray-400 mb-3">
+        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-gray-500 mb-3">
           On This Page
         </p>
         <ul className="space-y-1.5 max-h-[60vh] overflow-y-auto pr-1" style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.08) transparent' }}>
@@ -416,7 +417,7 @@ function StickyTOC({ items }: { items: TOCItem[] }) {
                 className={`w-full text-left text-xs leading-relaxed transition-colors py-1 ${
                   activeId === item.id
                     ? 'text-amber-400 font-medium'
-                    : 'text-gray-400 hover:text-gray-300'
+                    : 'text-gray-500 hover:text-gray-300'
                 } ${item.level === 3 ? 'pl-4' : 'pl-1'}`}
               >
                 {activeId === item.id && (
@@ -432,6 +433,42 @@ function StickyTOC({ items }: { items: TOCItem[] }) {
   );
 }
 
+function NewsletterSection() {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.7 }}
+      className="py-16 sm:py-24 border-t border-white/[0.04]"
+    >
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] mb-6">
+          <Mail className="w-3.5 h-3.5 text-gray-400" />
+          <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+            Newsletter
+          </span>
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+          Stay Updated on Solar <span className="text-gradient">Savings</span>
+        </h2>
+        <p className="text-sm sm:text-base text-gray-400 mb-8 max-w-md mx-auto leading-relaxed">
+          Solar tips, SEAI grant updates, and honest advice for Irish
+          homeowners. Newsletter sign-up is coming soon.
+        </p>
+        <div className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+          <Mail className="w-4 h-4 text-amber-400" />
+          <span className="text-sm font-semibold text-gray-300">
+            Coming soon
+          </span>
+        </div>
+        <p className="text-[10px] text-gray-700 mt-4">
+          We respect your privacy - we will never share your details.
+        </p>
+      </div>
+    </motion.section>
+  );
+}
 
 /**
  * End-of-article next step, chosen by category.
@@ -567,21 +604,21 @@ function RelatedArticles({ currentSlug }: { currentSlug: string }) {
                     <h3 className="text-sm lg:text-lg font-semibold text-white mb-2 group-hover:text-amber-400 transition-colors leading-snug line-clamp-2">
                       {article.title}
                     </h3>
-                    <p className="text-xs lg:text-[15px] text-gray-400 leading-relaxed mb-3 line-clamp-2">
+                    <p className="text-xs lg:text-[15px] text-gray-500 leading-relaxed mb-3 line-clamp-2">
                       {article.excerpt}
                     </p>
                     <div className="flex items-center justify-between pt-3 border-t border-white/[0.04]">
                       {article.label ? (
-                        <div className="flex items-center gap-1.5 text-[10px] text-gray-400">
+                        <div className="flex items-center gap-1.5 text-[10px] text-gray-600">
                           {article.label}
                         </div>
                       ) : (
                         <>
-                          <div className="flex items-center gap-1.5 text-[10px] text-gray-400">
+                          <div className="flex items-center gap-1.5 text-[10px] text-gray-600">
                             <Calendar className="w-3 h-3" />
                             {article.date}
                           </div>
-                          <div className="flex items-center gap-1.5 text-[10px] text-gray-400">
+                          <div className="flex items-center gap-1.5 text-[10px] text-gray-600">
                             <Clock className="w-3 h-3" />
                             {article.readTime}
                           </div>
@@ -612,7 +649,7 @@ function NotFound() {
             transition={{ duration: 0.6 }}
           >
             <div className="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center mx-auto mb-6">
-              <BookOpen className="w-8 h-8 text-gray-400" />
+              <BookOpen className="w-8 h-8 text-gray-600" />
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
               Article Not Found
@@ -633,7 +670,7 @@ function NotFound() {
       </main>
       <Footer />
       <WhatsAppChat />
-      <PageIntake sticky={{ label: 'Check my savings', href: '/solar-calculator' }} exit={false} />
+      <PageIntake sticky={{ label: 'Price It On My Bill', href: '/solar-calculator' }} exit={true} />
     </div>
   );
 }
@@ -671,7 +708,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5 }}
-              className="flex items-center gap-2 text-sm text-gray-400 py-4"
+              className="flex items-center gap-2 text-sm text-gray-500 py-4"
             >
               <Link href="/" className="hover:text-amber-400 transition-colors">
                 Home
@@ -742,7 +779,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-wrap items-center gap-4 text-sm text-gray-400"
+              className="flex flex-wrap items-center gap-4 text-sm text-gray-500"
             >
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/20 flex items-center justify-center">
@@ -814,7 +851,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                 </span>
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Written by</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Written by</p>
                 <p className="text-white font-semibold">{article.author}</p>
                 <p className="text-xs text-amber-400/90 mt-0.5">
                   {article.author === 'Cal Chesters' ? 'Founder & Lead Installer, Solar Ireland' : 'Solar Ireland'}
@@ -848,7 +885,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
         >
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-amber-400 transition-colors group"
+            className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-amber-400 transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             Back to all articles
@@ -864,8 +901,10 @@ export default function BlogPostClient({ slug }: { slug: string }) {
           <RelatedArticles currentSlug={slug} />
         </div>
 
-        {/* Stage 1: the "newsletter coming soon" block is gone (no list
-            exists). The related guides and the article CTA above stay. */}
+        {/* 
+            NEWSLETTER
+             */}
+        <NewsletterSection />
       </main>
 
       <Footer />

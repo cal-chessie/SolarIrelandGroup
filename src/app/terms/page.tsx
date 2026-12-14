@@ -75,16 +75,16 @@ function CollapsibleSection({
           <Icon className="w-4 h-4 text-amber-400" />
         </div>
         <div className="flex-1 min-w-0">
-          <span className="text-xs font-mono text-gray-400 mr-2">{number}</span>
+          <span className="text-xs font-mono text-gray-600 mr-2">{number}</span>
           <span className="text-lg sm:text-xl font-bold text-white group-hover:text-amber-400/90 transition-colors">
             {title}
           </span>
         </div>
         <div className="shrink-0 w-8 h-8 rounded-full bg-white/[0.03] flex items-center justify-center">
           {isOpen ? (
-            <ChevronUp className="w-4 h-4 text-gray-400" />
+            <ChevronUp className="w-4 h-4 text-gray-500" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-gray-400" />
+            <ChevronDown className="w-4 h-4 text-gray-500" />
           )}
         </div>
       </button>
@@ -190,9 +190,9 @@ function TableOfContents() {
           <span className="text-sm font-medium text-gray-300">Table of Contents</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-400">{progress}% read</span>
+          <span className="text-xs text-gray-600">{progress}% read</span>
           <ChevronRight
-            className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${mobileOpen ? 'rotate-90' : ''}`}
+            className={`w-4 h-4 text-gray-500 transition-transform duration-300 ${mobileOpen ? 'rotate-90' : ''}`}
           />
         </div>
       </button>
@@ -208,7 +208,7 @@ function TableOfContents() {
         <div className="rounded-2xl bg-white/[0.02] border border-white/[0.06] p-5 lg:p-6">
           <div className="mb-5">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-400">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-500">
                 Reading Progress
               </h3>
               <span className="text-xs font-mono text-amber-400">{progress}%</span>
@@ -232,14 +232,14 @@ function TableOfContents() {
                     className={`w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-all duration-200 group relative ${
                       isActive
                         ? 'bg-amber-400/10 text-amber-400 font-medium'
-                        : 'text-gray-400 hover:text-gray-300 hover:bg-white/[0.03]'
+                        : 'text-gray-500 hover:text-gray-300 hover:bg-white/[0.03]'
                     }`}
                   >
                     {isActive && (
                       <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-4 rounded-r-full bg-amber-400" />
                     )}
                     {isRead && !isActive ? (
-                      <CheckCircle2 className="w-3 h-3 shrink-0 text-amber-400/60" />
+                      <CheckCircle2 className="w-3 h-3 shrink-0 text-green-400/60" />
                     ) : (
                       <div className={`w-3 h-3 rounded-full shrink-0 ${isActive ? 'bg-amber-400' : 'bg-white/[0.08]'}`} />
                     )}
@@ -301,7 +301,7 @@ function TermsFAQ() {
             >
               <span className="text-sm font-medium text-gray-300">{faq.q}</span>
               <ChevronDown
-                className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 text-gray-600 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
               />
             </button>
             <div
@@ -309,7 +309,7 @@ function TermsFAQ() {
                 isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
               }`}
             >
-              <p className="px-4 pb-4 text-sm text-gray-400 leading-relaxed">
+              <p className="px-4 pb-4 text-sm text-gray-500 leading-relaxed">
                 {faq.a}
               </p>
             </div>
@@ -400,7 +400,7 @@ function TermsContentServices() {
             <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
             <div>
               <p className="text-sm font-medium text-gray-200">{item.title}</p>
-              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -456,7 +456,7 @@ function TermsContentQuotes() {
             What&apos;s Included in Your Quote
           </p>
         </div>
-        <p className="text-sm text-gray-400 leading-relaxed">
+        <p className="text-sm text-gray-500 leading-relaxed">
           Every formal quote from Solar Ireland Group includes: all solar panels, inverter, mounting hardware,
           wiring, monitoring equipment, scaffolding, labour, ESB NC6 notification, SEAI grant application
           guidance, the SEAI completion paperwork, system commissioning, and handover documentation.
@@ -523,14 +523,14 @@ function TermsContentSEAI() {
         ))}
       </ul>
 
-      <div className="p-5 rounded-xl bg-amber-400/5 border border-amber-400/15 mb-6">
+      <div className="p-5 rounded-xl bg-green-400/5 border border-green-400/15 mb-6">
         <div className="flex items-center gap-2 mb-2">
-          <Award className="w-4 h-4 text-amber-400" />
-          <p className="text-sm text-amber-400 font-semibold">
+          <Award className="w-4 h-4 text-green-400" />
+          <p className="text-sm text-green-400 font-semibold">
             SEAI Grant Deduction
           </p>
         </div>
-        <p className="text-sm text-gray-400 leading-relaxed">
+        <p className="text-sm text-gray-500 leading-relaxed">
           Where a SEAI grant is deducted from your contract price, the deduction is conditional upon SEAI
           approving and paying the grant. If the grant is not received for any reason, the deducted amount
           becomes payable by you as part of the final invoice. We will clearly indicate which elements of
@@ -649,7 +649,7 @@ function TermsContentPayment() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-200">{item.stage}</p>
-              <p className="text-sm text-gray-400 mt-0.5 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -714,7 +714,7 @@ function TermsContentWarranty() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-200">{item.item}</p>
-              <p className="text-sm text-gray-400 mt-0.5 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -767,14 +767,14 @@ function TermsContentWarranty() {
         ))}
       </ul>
 
-      <div className="p-5 rounded-xl bg-amber-400/5 border border-amber-400/15 mb-6">
+      <div className="p-5 rounded-xl bg-green-400/5 border border-green-400/15 mb-6">
         <div className="flex items-center gap-2 mb-2">
-          <Shield className="w-4 h-4 text-amber-400" />
-          <p className="text-sm text-amber-400 font-semibold">
+          <Shield className="w-4 h-4 text-green-400" />
+          <p className="text-sm text-green-400 font-semibold">
             Your Statutory Rights Are Not Affected
           </p>
         </div>
-        <p className="text-sm text-gray-400 leading-relaxed">
+        <p className="text-sm text-gray-500 leading-relaxed">
           These warranties are provided in addition to your rights under the Sale of Goods and Supply of
           Services Act 1980 and the Consumer Rights Act 2022. If the goods or services we provide are not
           of satisfactory quality, fit for purpose, or as described, you may be entitled to a repair,
@@ -905,7 +905,7 @@ function TermsContentLiability() {
             Important: Your Statutory Rights
           </p>
         </div>
-        <p className="text-sm text-gray-400 leading-relaxed">
+        <p className="text-sm text-gray-500 leading-relaxed">
           Nothing in these Terms excludes or limits our liability for death or personal injury caused by
           our negligence, for fraud or fraudulent misrepresentation, or for any other liability that
           cannot be excluded or limited by law. Your rights under the Consumer Rights Act 2022, the Sale
@@ -976,7 +976,7 @@ function TermsContentCancellation() {
             <div>
               <p className="text-sm font-medium text-gray-200">{item.stage}</p>
               <p className="text-xs font-mono text-amber-400 mt-0.5">{item.fee}</p>
-              <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -1116,7 +1116,7 @@ function TermsContentContact() {
                 <Icon className="w-4 h-4 text-amber-400" />
               </div>
               <div>
-                <p className="text-xs text-gray-400">{item.label}</p>
+                <p className="text-xs text-gray-600">{item.label}</p>
                 <p className="text-sm font-medium text-gray-300 group-hover:text-amber-400 transition-colors">
                   {item.value}
                 </p>
@@ -1150,7 +1150,7 @@ export default function TermsAndConditionsPage() {
       <main className="pt-16 print:pt-0">
         <header className="relative overflow-hidden">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-amber-400/[0.03] rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute top-20 right-1/4 w-[300px] h-[200px] bg-amber-400/[0.02] rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-20 right-1/4 w-[300px] h-[200px] bg-blue-400/[0.02] rounded-full blur-[100px] pointer-events-none" />
 
           <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-10 sm:pb-14 relative">
             <div className="flex items-center gap-2 mb-5">
@@ -1166,7 +1166,7 @@ export default function TermsAndConditionsPage() {
               The terms governing your solar PV installation, SEAI grants,
               warranties, and services provided by Solar Ireland Group.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-gray-400">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-gray-600">
               <div className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
                 <span>Last updated: November 2026</span>
@@ -1187,7 +1187,7 @@ export default function TermsAndConditionsPage() {
 
         <div className="border-b border-white/[0.04]">
           <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-5 sm:px-8 py-3">
-            <nav className="flex items-center gap-2 text-xs text-gray-400">
+            <nav className="flex items-center gap-2 text-xs text-gray-600">
               <a href="/" className="hover:text-gray-400 transition-colors">Home</a>
               <ChevronRight className="w-3 h-3" />
               <span className="text-gray-400">Terms and Conditions</span>
@@ -1333,7 +1333,7 @@ export default function TermsAndConditionsPage() {
                         Frequently Asked Questions
                       </h2>
                     </div>
-                    <p className="text-gray-400 text-sm mb-6">
+                    <p className="text-gray-500 text-sm mb-6">
                       Quick answers to the most common questions about our terms.
                     </p>
                     <TermsFAQ />

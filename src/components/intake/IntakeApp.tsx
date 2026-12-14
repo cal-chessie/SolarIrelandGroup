@@ -46,7 +46,6 @@ import { askHeadline, CallAsk, CallDone, callDoneCopy, type CallDetails } from '
 import { takeCarry } from './carry';
 import { cachedQuote, getConfig, getQuotes, readBillPhoto } from './api';
 import { roughQuote } from '@/lib/intake/roughQuote';
-import { lifetimeSavingsAtTodaysPricesEur } from '@/lib/estimate';
 import { ndmgDoubledLine, ndmgDoubledLive, SOLAR_DATA } from '@/lib/solar-data';
 import {
   clearDeviceDraft,
@@ -714,7 +713,6 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
 
   /* ── Actions ───────────────────────────────────────────────────── */
 
-  const [segAskAgain, setSegAskAgain] = useState(false);
   const chooseSegment = (s: Segment) => {
     const was = draftRef.current.segment;
     if (s === was && draftRef.current.segmentProv === 'you_told_us') return;
@@ -1198,18 +1196,6 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
     <form className="si-screen-in si-screen" onSubmit={onBillSubmit} noValidate>
       {resumeRow}
       {carryNote}
-      {/* Stage 1 (Cal: "never repeat a question already answered"): when the
-          door already said home or business (the analyser's own switch, a
-          business page), say so in one quiet line instead of asking again.
-          "Change" brings the switch back. */}
-      {draft.segmentProv === 'from_page' && !segAskAgain ? (
-        <p className="si-hint si-seg-known" data-seg-known="">
-          {isBiz ? 'For your business.' : 'For your home.'}{' '}
-          <button type="button" className="si-inline" onClick={() => setSegAskAgain(true)}>
-            Change
-          </button>
-        </p>
-      ) : (
       <fieldset className="si-pillswitch" role="radiogroup" aria-label="Is this for your home or a business?">
         <legend className="si-sr">Is this for your home or a business?</legend>
         {(
@@ -1226,7 +1212,6 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
         ))}
         <span className="si-pillswitch__thumb" aria-hidden="true" data-at={isBiz ? '1' : '0'} />
       </fieldset>
-      )}
       <h1 className="si-title" ref={h1Ref} tabIndex={-1} id="si-bill-q">
         {isBiz ? 'Roughly what does the business spend on electricity?' : "Roughly what's your electricity bill?"}
       </h1>
@@ -1408,20 +1393,9 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
               <dd {...prov('estimate')}>{f.paybackYears != null ? years(f.paybackYears) : ''}</dd>
             </div>
             <div className="si-receipt__row">
-              <dt>{f.sizedAtMinimum ? 'Our smallest system' : 'System sized to your bill'}</dt>
+              <dt>{f.sizedAtMinimum ? 'Our smallest system' : 'System'}</dt>
               <dd {...prov('estimate')}>{kwp(f.kwp)}</dd>
             </div>
-            {/* Stage 1, the 20-year thread: the same quote's own horizon
-                figure, beside the first-year saving, so the result reads
-                over the life of the panels. No new maths on the site. */}
-            {f.annualSavingEur > 0 ? (
-              <div className="si-receipt__row" data-horizon="">
-                <dt>
-                  Over <span {...prov('settings')}>{f.horizonYears} years</span>, at today&apos;s prices
-                </dt>
-                <dd {...prov('estimate')}>{eur(lifetimeSavingsAtTodaysPricesEur(f.annualSavingEur, f.horizonYears))}</dd>
-              </div>
-            ) : null}
           </>
         )}
       </dl>
@@ -1478,25 +1452,14 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
           <b {...prov('estimate')}>{eur(figures.exportIncomeEur)}</b> for the power you send back at <span {...prov('assumed')}>{cents(figures.exportRateEur)}</span>
         </p>
       </div>
-      {!isBiz && figures.annualSavingEur > 0 ? (
+      {!isBiz && figures.horizonSavingsEur != null ? (
         <p className="si-how__line">
-          Over <span {...prov('settings')}>{figures.horizonYears} years</span>, about{' '}
-          <b {...prov('estimate')}>{eur(lifetimeSavingsAtTodaysPricesEur(figures.annualSavingEur, figures.horizonYears))}</b>. That holds electricity at
-          today&apos;s prices and lets the panels lose <span {...prov('assumed')}>0.5%</span> of their output a year. If prices rise, you save more.
+          Over <span {...prov('settings')}>{figures.horizonYears} years</span>, about <b {...prov('estimate')}>{eur(figures.horizonSavingsEur)}</b>.
         </p>
       ) : null}
       {!isBiz && figures.sizedAtMinimum ? (
         <p className="si-how__line">
           We start at <b {...prov('assumed')}>{kwp(config?.estimate.minKwp ?? 4)}</b>. That&apos;s what your figures use.
-        </p>
-      ) : null}
-      {/* Stage 1 (Cal: "clarify the 4 kWp starting assumption versus the
-          recommendation"): the floor and the size we suggest are different
-          numbers, so say which is which. */}
-      {!isBiz && !figures.sizedAtMinimum ? (
-        <p className="si-how__line">
-          Every home starts at <b {...prov('assumed')}>{kwp(config?.estimate.minKwp ?? 4)}</b>, the smallest system we fit. Your bill points to{' '}
-          <b {...prov('estimate')}>{kwp(figures.kwp)}</b>, so that is the size these figures use. We confirm it on the call.
         </p>
       ) : null}
       {pkg && !isBiz && pkg.kwp !== figures.kwp ? (
@@ -1672,7 +1635,7 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
       </p>
       {rough ? (
         <p className="si-hint" data-rough-estimate="">
-          Your full estimate checks this against your roof and when you use power.
+          A rough estimate from your bill amount. Your full estimate checks it against your roof and when you use power.
         </p>
       ) : null}
       {merged ? null : howLink}
@@ -2175,7 +2138,7 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
           <div className="si-header__half si-header__half--left">
             <a className="si-mark" href="/">
               <img src="/logo-sm.webp" alt="" width={32} height={36} />
-              <span className="si-mark__name">Solar Ireland</span>
+              <span className="si-mark__name">Solar Ireland Group</span>
             </a>
             {depth > 1 && step !== 'done' ? (
               <button type="button" className="si-header-link si-header-back" onClick={back}>

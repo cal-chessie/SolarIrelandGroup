@@ -7,20 +7,22 @@ import { SOLAR_DATA } from '@/lib/solar-data';
 import {
   X,
   Zap,
+  HelpCircle,
   Euro,
-  Home,
-  Building2,
-  Star,
   ArrowRight,
   Shield,
   Phone,
   Mail,
   ChevronRight,
+  BookOpen,
+  Wrench,
   MapPin,
+  Users,
   MessageSquare,
   CalendarCheck,
+  CreditCard,
 } from 'lucide-react';
-import { isPlainClick, onPage, PRIMARY_NAV, SECONDARY_NAV, savingsHref } from './navLinks';
+import { isPlainClick, onPage, savingsHref } from './navLinks';
 
 /**
  * The phone menu panel (perf, 13 Nov 2026). Split out of Navbar.tsx and
@@ -31,42 +33,107 @@ import { isPlainClick, onPage, PRIMARY_NAV, SECONDARY_NAV, savingsHref } from '.
  */
 
 const SOCIAL_LINKS = [
-  { href: 'https://www.facebook.com/SolarIrelandGroup', label: 'Facebook', color: 'hover:text-white hover:border-white/30' },
-  { href: 'https://www.instagram.com/solarireland', label: 'Instagram', color: 'hover:text-white hover:border-white/30' },
+  { href: 'https://www.facebook.com/SolarIrelandGroup', label: 'Facebook', color: 'hover:text-[#1877F2] hover:border-[#1877F2]/30' },
+  { href: 'https://www.instagram.com/solarireland', label: 'Instagram', color: 'hover:text-[#E4405F] hover:border-[#E4405F]/30' },
   { href: 'https://www.tiktok.com/@solarireland', label: 'TikTok', color: 'hover:text-white hover:border-white/30' },
   { href: 'https://www.threads.com/@solarireland', label: 'Threads', color: 'hover:text-white hover:border-white/30' },
 ] as const;
 
-// Phone nav: Cal's seven (navLinks.ts PRIMARY_NAV), one icon style
-// (Stage 1: black, yellow and white only), then the secondary pages.
-const NAV_ICONS = [Home, Building2, Euro, Shield, Star, MapPin, MessageSquare] as const;
-type MobileLink = {
-  label: string;
-  href: string;
-  icon: (typeof NAV_ICONS)[number] | typeof CalendarCheck;
-  description: string;
-  iconBg: string;
-  iconColor: string;
-  highlight?: boolean;
-};
-const mobileLinks: MobileLink[] = [
+// Mobile nav - all pages + sections
+const mobileLinks = [
+  {
+    label: 'Services',
+    href: '/services',
+    icon: Wrench,
+    color: 'amber',
+    description: 'Solar PV, batteries, EV charging',
+    gradient: 'from-amber-400/20 to-orange-400/10',
+    iconBg: 'bg-amber-400/10',
+    iconColor: 'text-amber-400',
+    borderHover: 'hover:border-amber-400/20',
+  },
+  {
+    label: 'Financing',
+    href: '/financing',
+    icon: CreditCard,
+    color: 'green',
+    description: 'Payment plans & finance calculator',
+    gradient: 'from-green-400/20 to-emerald-400/10',
+    iconBg: 'bg-green-400/10',
+    iconColor: 'text-green-400',
+    borderHover: 'hover:border-green-400/20',
+  },
   {
     label: 'Check my savings',
     href: '/book-survey',
     icon: CalendarCheck,
+    color: 'green',
     description: 'Upload your bill, see your saving',
-    iconBg: 'bg-amber-400',
-    iconColor: 'text-black',
+    gradient: 'from-green-400/20 to-emerald-400/10',
+    iconBg: 'bg-green-400/10',
+    iconColor: 'text-green-400',
+    borderHover: 'hover:border-green-400/20',
     highlight: true,
   },
-  ...PRIMARY_NAV.map((l, i) => ({
-    label: l.label,
-    href: l.href,
-    icon: NAV_ICONS[i],
-    description: l.description,
-    iconBg: 'bg-amber-400/10',
-    iconColor: 'text-amber-400',
-  })),
+  {
+    label: 'Counties',
+    href: '/counties',
+    icon: MapPin,
+    color: 'sky',
+    description: 'Solar across all 32 counties',
+    gradient: 'from-sky-400/20 to-blue-400/10',
+    iconBg: 'bg-sky-400/10',
+    iconColor: 'text-sky-400',
+    borderHover: 'hover:border-sky-400/20',
+  },
+  {
+    label: 'Blog',
+    href: '/blog',
+    icon: BookOpen,
+    color: 'emerald',
+    description: 'Solar tips, guides & news',
+    gradient: 'from-emerald-400/20 to-teal-400/10',
+    iconBg: 'bg-emerald-400/10',
+    iconColor: 'text-emerald-400',
+    borderHover: 'hover:border-emerald-400/20',
+  },
+  {
+    label: 'About',
+    href: '/about',
+    icon: Users,
+    color: 'violet',
+    description: 'Our story & team',
+    gradient: 'from-violet-400/20 to-purple-400/10',
+    iconBg: 'bg-violet-400/10',
+    iconColor: 'text-violet-400',
+    borderHover: 'hover:border-violet-400/20',
+  },
+  {
+    label: 'Contact',
+    href: '/contact',
+    icon: MessageSquare,
+    color: 'rose',
+    description: 'Get in touch',
+    gradient: 'from-rose-400/20 to-pink-400/10',
+    iconBg: 'bg-rose-400/10',
+    iconColor: 'text-rose-400',
+    borderHover: 'hover:border-rose-400/20',
+  },
+  // Portal hidden (19 Oct): /portal shows a sample customer for any reference
+  // until it becomes the email sign-in (Intake OS slice 4). Restore it then.
+  // Calculator and AI Bill Analyser rows removed (Cal, 11 Nov): they went to
+  // the same place as "Check my savings", which is the one kept.
+  {
+    label: 'FAQ',
+    href: '/#faq',
+    icon: HelpCircle,
+    color: 'rose',
+    description: 'Common questions answered',
+    gradient: 'from-rose-400/20 to-pink-400/10',
+    iconBg: 'bg-rose-400/10',
+    iconColor: 'text-rose-400',
+    borderHover: 'hover:border-rose-400/20',
+  },
 ];
 
 function useActiveSection() {
@@ -192,7 +259,7 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
           <div className="flex items-center justify-between px-5 h-14 border-b border-white/[0.05]">
             <div className="flex items-center gap-2.5">
               <Image src="/logo-sm.webp" alt="Solar Ireland Group" className="h-7 w-auto" width={28} height={32} />
-              <span className="font-bold text-white text-sm xl:text-base tracking-wide">Solar Ireland</span>
+              <span className="font-bold text-white text-sm xl:text-base tracking-wide">Solar Ireland Group</span>
             </div>
             <button
               onClick={onClose}
@@ -287,27 +354,6 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
             })}
           </div>
 
-          {/* More: the pages that left the top nav (Stage 1) stay one tap away. */}
-          <div className="px-4 pb-3 flex flex-wrap gap-2" aria-label="More pages">
-            {SECONDARY_NAV.map((l) => {
-              const target = onPage(pathname, l.href);
-              return (
-                <a
-                  key={l.label}
-                  href={target}
-                  onClick={(e) => {
-                    if (!isPlainClick(e)) return;
-                    e.preventDefault();
-                    navigateTo(target);
-                  }}
-                  className="min-h-[44px] inline-flex items-center px-4 rounded-full border border-white/[0.1] text-[13px] font-medium text-gray-300 hover:text-white hover:border-white/25 transition-colors"
-                >
-                  {l.label}
-                </a>
-              );
-            })}
-          </div>
-
           <div className="mx-4 h-px bg-white/[0.05]" />
 
           {/* CTA buttons */}
@@ -324,7 +370,7 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
                 e.preventDefault();
                 navigateTo(savingsHref(pathname));
               }}
-              className="w-full flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-amber-400 text-black font-bold text-sm active:scale-[0.98] transition-transform"
+              className="w-full flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-green-400 to-green-500 text-black font-bold text-sm active:scale-[0.98] transition-transform shadow-lg shadow-green-400/15"
             >
               <CalendarCheck className="w-4 h-4" />
               Check my savings
@@ -339,7 +385,7 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
                 onClick={onClose}
                 className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.06] text-[13px] font-medium text-gray-300 hover:bg-white/[0.06] transition-colors active:scale-[0.98]"
               >
-                <Phone className="w-3.5 h-3.5 text-amber-400" />
+                <Phone className="w-3.5 h-3.5 text-green-400" />
                 WhatsApp
               </a>
               <a
@@ -347,7 +393,7 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
                 onClick={onClose}
                 className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.06] text-[13px] font-medium text-gray-300 hover:bg-white/[0.06] transition-colors active:scale-[0.98]"
               >
-                <Mail className="w-3.5 h-3.5 text-amber-400" />
+                <Mail className="w-3.5 h-3.5 text-sky-400" />
                 Email Us
               </a>
             </div>
@@ -363,8 +409,8 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
             <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-4">
               <div className="grid grid-cols-4 gap-2">
                 <div className="text-center">
-                  <div className="w-8 h-8 rounded-lg bg-amber-400/10 flex items-center justify-center mx-auto mb-1.5">
-                    <Shield className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-lg bg-green-400/10 flex items-center justify-center mx-auto mb-1.5">
+                    <Shield className="w-4 h-4 text-green-400" />
                   </div>
                   <p className="text-[10px] font-semibold text-gray-400">SEAI Registered</p>
                 </div>
@@ -375,14 +421,14 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
                   <p className="text-[10px] font-semibold text-gray-400">RECI Certified</p>
                 </div>
                 <div className="text-center">
-                  <div className="w-8 h-8 rounded-lg bg-amber-400/10 flex items-center justify-center mx-auto mb-1.5">
-                    <Euro className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-lg bg-sky-400/10 flex items-center justify-center mx-auto mb-1.5">
+                    <Euro className="w-4 h-4 text-sky-400" />
                   </div>
                   <p className="text-[10px] font-semibold text-gray-400">€2,400 Grant (ROI)</p>
                 </div>
                 <div className="text-center">
-                  <div className="w-8 h-8 rounded-lg bg-amber-400/10 flex items-center justify-center mx-auto mb-1.5">
-                    <CalendarCheck className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-lg bg-emerald-400/10 flex items-center justify-center mx-auto mb-1.5">
+                    <CalendarCheck className="w-4 h-4 text-emerald-400" />
                   </div>
                   <p className="text-[10px] font-semibold text-gray-400">Free Survey</p>
                 </div>
@@ -397,7 +443,7 @@ export default function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProp
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
-                  className={`w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-gray-400 ${s.color} transition-all active:scale-90`}
+                  className={`w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-gray-600 ${s.color} transition-all active:scale-90`}
                   aria-label={s.label}
                 >
                   {s.label === 'Facebook' && (

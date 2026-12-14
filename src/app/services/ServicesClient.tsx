@@ -11,6 +11,8 @@ import {
   FileText,
   BarChart3,
   Home,
+  Monitor,
+  Wrench,
   ChevronRight,
   Check,
   Star,
@@ -25,16 +27,9 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/solar/Navbar';
 import { installCostEur, homeGrant, fmtEur } from '@/lib/estimate';
-
-// Stage 1: the battery price comes from the one pricing model, a 5 to 13 kWh
-// battery fitted with panels (0% VAT), the same figures the battery guide
-// quotes. It was a typed "€4,000 – €8,000" that matched nothing.
-const BATTERY_FROM = installCostEur(0, 5) - installCostEur(0);
-const BATTERY_TO = installCostEur(0, 13) - installCostEur(0);
 import Footer from '@/components/solar/Footer';
 import WhatsAppChat from '@/components/solar/WhatsAppChat';
 import PageIntake from '@/components/solar/PageIntake';
-import AfterInstall from '@/components/solar/AfterInstall';
 import ScrollProgress from '@/components/solar/ScrollProgress';
 import { ndmgDoubledLine, ndmgDoubledLive, SOLAR_DATA } from '@/lib/solar-data';
 import IntakeLink from '@/components/intake/IntakeLink';
@@ -69,7 +64,7 @@ const mainServices = [
       { label: 'Inverters', value: 'Hybrid & String Inverters' },
       { label: 'Panel Warranty', value: '25-Year Manufacturer' },
       { label: 'Installer Warranty', value: '5-Year Workmanship' },
-      { label: 'Avg. Annual Saving', value: SOLAR_DATA.savings.rangeLabel },
+      { label: 'Avg. Annual Saving', value: '€800 – €1,400' },
     ],
     highlights: [
       'SEAI registered, RECI certified installation',
@@ -83,12 +78,12 @@ const mainServices = [
     icon: Battery,
     title: 'Battery Storage',
     tagline: 'Store Your Solar Energy',
-    price: `${fmtEur(BATTERY_FROM)}-${fmtEur(BATTERY_TO)}`,
-    grant: `Fitted with panels, before the ${SOLAR_DATA.batteryGrant.label} SEAI battery grant (${SOLAR_DATA.batteryGrant.minLabel})`,
+    price: '€4,000 – €8,000',
+    grant: `${SOLAR_DATA.batteryGrant.label} SEAI battery grant (${SOLAR_DATA.batteryGrant.minLabel})`,
     color: 'emerald',
-    iconBg: 'bg-amber-400/10',
-    iconColor: 'text-amber-400',
-    borderAccent: 'border-amber-400/20',
+    iconBg: 'bg-emerald-400/10',
+    iconColor: 'text-emerald-400',
+    borderAccent: 'border-emerald-400/20',
     description:
       'Store excess solar energy generated during the day and use it in the evening. Battery storage dramatically increases your self-consumption and protects against power cuts.',
     features: [
@@ -114,9 +109,9 @@ const mainServices = [
     price: '€1,200 – €2,500',
     grant: '€300 SEAI EV Grant Available',
     color: 'sky',
-    iconBg: 'bg-amber-400/10',
-    iconColor: 'text-amber-400',
-    borderAccent: 'border-amber-400/20',
+    iconBg: 'bg-sky-400/10',
+    iconColor: 'text-sky-400',
+    borderAccent: 'border-sky-400/20',
     description:
       'Charge your electric vehicle at home using your own solar energy. Our smart chargers can divert excess solar directly to your car - meaning free driving powered by the sun.',
     features: [
@@ -152,6 +147,16 @@ const additionalServices = [
     label: 'Free Home Survey',
     desc: 'No-obligation roof and energy assessment with a detailed proposal tailored to your home.',
   },
+  {
+    icon: Monitor,
+    label: 'System Monitoring',
+    desc: 'Real-time monitoring of your solar system - generation, consumption and savings at a glance.',
+  },
+  {
+    icon: Wrench,
+    label: 'Maintenance & Cleaning',
+    desc: 'Annual servicing, panel cleaning and system health checks to keep your system performing at its best.',
+  },
 ];
 
 /**
@@ -175,7 +180,7 @@ function packagePricing(kwp: number, batteryKwh: number, savingsEur: [number, nu
     payback: fastest === slowest ? `About ${fastest} Years` : `${fastest}-${slowest} Years`,
     price: fmtEur(list),
     afterGrant: `${fmtEur(list - grant)} after the grant`,
-    marketingPrice: `${fmtEur(list - grant - MARKETING_PACKAGE_EUR)} if we can use your install in our marketing`,
+    marketingPrice: `${fmtEur(list - grant - MARKETING_PACKAGE_EUR)} if you join our marketing package`,
     grantLabel: `${fmtEur(grant)} (${SOLAR_DATA.grant.label} solar + ${SOLAR_DATA.batteryGrant.label} battery)`,
   };
 }
@@ -304,14 +309,14 @@ function ServiceCard({
 
         <div className="flex flex-wrap items-end gap-3 mb-6">
           <div>
-            <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">From</p>
+            <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">From</p>
             <p className="text-2xl font-bold text-white">{service.price}</p>
           </div>
           <div className="pb-0.5">
             <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${
               service.color === 'amber' ? 'bg-amber-400/10 text-amber-400' :
-              service.color === 'emerald' ? 'bg-amber-400/10 text-amber-400' :
-              'bg-amber-400/10 text-amber-400'
+              service.color === 'emerald' ? 'bg-emerald-400/10 text-emerald-400' :
+              'bg-sky-400/10 text-sky-400'
             }`}>
               <Euro className="w-3 h-3" />
               {service.grant}
@@ -322,14 +327,14 @@ function ServiceCard({
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 mb-6">
           {service.features.slice(0, 4).map((f) => (
             <div key={f.label} className="flex flex-col min-w-0">
-              <span className="text-[10px] text-gray-400 uppercase tracking-wider truncate">{f.label}</span>
+              <span className="text-[10px] text-gray-600 uppercase tracking-wider truncate">{f.label}</span>
               <span className="text-sm text-gray-300 font-medium leading-snug break-words">{f.value}</span>
             </div>
           ))}
         </div>
 
         {!expanded && service.features.length > 4 && (
-          <p className="text-xs text-gray-400 mb-4">+ {service.features.length - 4} more specifications below</p>
+          <p className="text-xs text-gray-600 mb-4">+ {service.features.length - 4} more specifications below</p>
         )}
 
         <button
@@ -354,7 +359,7 @@ function ServiceCard({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
             {service.features.map((f) => (
               <div key={f.label} className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-                <span className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">{f.label}</span>
+                <span className="text-[10px] text-gray-600 uppercase tracking-wider block mb-1">{f.label}</span>
                 <span className="text-sm text-gray-200 font-semibold leading-snug break-words">{f.value}</span>
               </div>
             ))}
@@ -365,13 +370,13 @@ function ServiceCard({
               <div key={h} className="flex items-start gap-2.5">
                 <div className={`w-5 h-5 rounded-full mt-0.5 flex items-center justify-center shrink-0 ${
                   service.color === 'amber' ? 'bg-amber-400/10' :
-                  service.color === 'emerald' ? 'bg-amber-400/10' :
-                  'bg-amber-400/10'
+                  service.color === 'emerald' ? 'bg-emerald-400/10' :
+                  'bg-sky-400/10'
                 }`}>
                   <Check className={`w-3 h-3 ${
                     service.color === 'amber' ? 'text-amber-400' :
-                    service.color === 'emerald' ? 'text-amber-400' :
-                    'text-amber-400'
+                    service.color === 'emerald' ? 'text-emerald-400' :
+                    'text-sky-400'
                   }`} />
                 </div>
                 <span className="text-sm text-gray-400 leading-relaxed">{h}</span>
@@ -389,8 +394,8 @@ function ServiceCard({
               service.color === 'amber'
                 ? 'bg-amber-400 hover:bg-amber-300 text-black shadow-lg shadow-amber-400/15'
                 : service.color === 'emerald'
-                ? 'bg-amber-400 hover:bg-amber-300 text-black shadow-lg shadow-amber-400/15'
-                : 'bg-amber-400 hover:bg-amber-300 text-black shadow-lg shadow-amber-400/15'
+                ? 'bg-emerald-400 hover:bg-emerald-300 text-black shadow-lg shadow-emerald-400/15'
+                : 'bg-sky-400 hover:bg-sky-300 text-black shadow-lg shadow-sky-400/15'
             }`}
           >
             Get a Free Quote
@@ -424,7 +429,7 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5 }}
-              className="flex items-center gap-2 text-sm text-gray-400 mb-8"
+              className="flex items-center gap-2 text-sm text-gray-500 mb-8"
             >
               <Link href="/" className="hover:text-amber-400 transition-colors">
                 Home
@@ -477,10 +482,10 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
 
               <div className="flex flex-wrap items-center gap-6 mt-10 pt-8 border-t border-white/[0.06]">
                 {[
-                  { icon: Shield, label: 'SEAI Registered', color: 'text-amber-400' },
+                  { icon: Shield, label: 'SEAI Registered', color: 'text-green-400' },
                   { icon: Star, label: '25-Year Warranty', color: 'text-amber-400' },
-                  { icon: Clock, label: '1-Day Install', color: 'text-amber-400' },
-                  { icon: Euro, label: 'Up to €2,400 Grant (ROI)', color: 'text-amber-400' },
+                  { icon: Clock, label: '1-Day Install', color: 'text-sky-400' },
+                  { icon: Euro, label: 'Up to €2,400 Grant (ROI)', color: 'text-emerald-400' },
                 ].map((badge) => (
                   <div key={badge.label} className="flex items-center gap-2">
                     <badge.icon className={`w-4 h-4 ${badge.color}`} />
@@ -583,7 +588,7 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
                       <Icon className="w-5 h-5 text-gray-400 group-hover:text-amber-400 transition-colors" />
                     </div>
                     <h3 className="text-sm font-semibold text-white mb-1.5">{service.label}</h3>
-                    <p className="text-xs text-gray-400 leading-relaxed">{service.desc}</p>
+                    <p className="text-xs text-gray-500 leading-relaxed">{service.desc}</p>
                   </motion.div>
                 );
               })}
@@ -634,12 +639,10 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
           </section>
         ) : null}
 
-        <AfterInstall variant="page" />
-
         {/* 
             COMPARISON TABLE
              */}
-        <section id="pricing" className="py-16 sm:py-24 border-t border-white/[0.04] scroll-mt-20" aria-labelledby="pricing-heading">
+        <section className="py-16 sm:py-24 border-t border-white/[0.04]">
           <div className="max-w-6xl xl:max-w-[74rem] 2xl:max-w-[78rem] mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               variants={stagger}
@@ -649,7 +652,6 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
               className="mb-12 text-center"
             >
               <motion.h2
-                id="pricing-heading"
                 variants={fadeUp}
                 transition={{ duration: 0.5 }}
                 className="text-3xl sm:text-4xl font-bold text-white mb-4"
@@ -663,12 +665,10 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
               >
                 Choose the right solar package for your home and budget.
                 All packages include free survey, installation and grid connection.
-                {/* Stage 1: worded as a marketing-use discount, not a review
-                    incentive. Cal to confirm the offer terms, STAGE1-REPORT.md. */}
-                <span className="block mt-3 text-[13px] text-gray-300">
-                  <span className="text-amber-400 font-semibold">€1,000 off any package</span> if you let us use your
-                  install in our marketing: we photograph the finished job and may show it as a case study on our site
-                  and social media. It is a discount for the photos, not for a review, and you can say no.
+                <span className="block mt-3 text-[13px] text-gray-400">
+                  <span className="text-yellow-400 font-semibold">€1,000 off any package</span> if you join our
+                  marketing package: we photograph the finished job and you leave an honest review. Honest is the
+                  word. You are never asked to say anything you do not mean, and you can decline either part.
                 </span>
               </motion.p>
             </motion.div>
@@ -705,7 +705,7 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
                   <div className="p-6 sm:p-8">
                     <div className="mb-6">
                       <p className={`text-xs uppercase tracking-wider font-semibold mb-2 ${
-                        pkg.highlighted ? 'text-amber-400' : 'text-gray-400'
+                        pkg.highlighted ? 'text-amber-400' : 'text-gray-500'
                       }`}>
                         {pkg.tag}
                       </p>
@@ -714,7 +714,7 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
                         <span className="text-4xl font-bold text-white">{pkg.price}</span>
                         <span className="text-sm text-gray-400">from</span>
                       </div>
-                      <p className={`mt-1.5 text-[13px] font-semibold ${pkg.highlighted ? 'text-yellow-400' : 'text-amber-400'}`}>
+                      <p className={`mt-1.5 text-[13px] font-semibold ${pkg.highlighted ? 'text-yellow-400' : 'text-green-400'}`}>
                         {pkg.afterGrant}
                       </p>
                       <p className="mt-2 inline-flex items-start gap-1.5 text-[13px] text-white/90">
@@ -729,7 +729,7 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
                     <div className="space-y-3 mb-8">
                       {featureLabels.map((label) => (
                         <div key={label} className="flex items-start justify-between gap-3 py-2 border-b border-white/[0.04] last:border-0">
-                          <span className="text-xs text-gray-400 shrink-0">{label}</span>
+                          <span className="text-xs text-gray-500 shrink-0">{label}</span>
                           <span className="text-sm text-gray-300 font-medium text-right">
                             {pkg.features[label as keyof typeof pkg.features]}
                           </span>
@@ -800,7 +800,7 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
                     Call +353 87 395 8424
                   </a>
                 </div>
-                <p className="text-xs text-gray-400 mt-6">
+                <p className="text-xs text-gray-600 mt-6">
                   We quote what the survey finds. If the sums do not work on your roof, we will tell you.
                 </p>
               </div>
@@ -815,7 +815,7 @@ export default function ServicesPage({ guides }: { guides?: ReactNode }) {
 
       <Footer />
       <WhatsAppChat />
-      <PageIntake sticky={{ label: 'Check my savings', href: '/solar-calculator' }} exit={false} />
+      <PageIntake sticky={{ label: 'Price It On My Bill', href: '/solar-calculator' }} exit={true} />
     </div>
   );
 }

@@ -29,19 +29,15 @@
   --h-amber-hover: #ffd230;
   --h-on-amber: #0a0a0a;
   --h-amber-wash: rgba(255, 185, 0, 0.1);
-  /* Stage 1: one palette, black, yellow and white. The "green" success
-     tokens now resolve to the brand yellow so no green is left on Home. */
-  --h-green: #ffb900;
-  --h-green-wash: rgba(255, 185, 0, 0.1);
+  --h-green: #05df72;
+  --h-green-wash: rgba(5, 223, 114, 0.1);
   --h-red: #ff6467;
   --h-r: 14px;
   --h-r-lg: 20px;
   --h-font: var(--font-geist-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --h-mono: var(--font-geist-mono), ui-monospace, monospace;
   --h-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Stage 1 (Cal: "reduce the excessive black spacing"): 96 to 64 on
-     phones, 128 to 88 from 768. */
-  --h-pad: 64px;
+  --h-pad: 96px;
 
   background: var(--h-canvas);
   font-family: var(--h-font);
@@ -49,7 +45,7 @@
 }
 @media (min-width: 768px) {
   .si-home {
-    --h-pad: 88px;
+    --h-pad: 128px;
   }
 }
 
@@ -272,10 +268,20 @@
   transform: translateX(3px);
 }
 
-/* ── Ambient depth ─────────────────────────────────────────────
-   The yellow radial glows behind section copy are gone (Stage 1, Cal: "the
-   large yellow shape behind mid-homepage text" made grey text on yellow
-   unreadable on phones). Sections sit on the plain canvas. */
+/* ── Ambient depth: a low brand glow behind key moments ─────────── */
+.h-glow-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.h-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 185, 0, 0.1), rgba(255, 185, 0, 0));
+  filter: blur(8px);
+}
 
 /* ── Hero ──────────────────────────────────────────────────────── */
 .h-hero {
@@ -291,7 +297,7 @@
      Analyser, the grants block) moved by the full amount, because iOS has no
      scroll anchoring to hide it. Width never changes while scrolling, so the
      phone and tablet heights are derived from width alone. */
-  min-height: clamp(520px, 140vw, 640px);
+  min-height: clamp(560px, 160vw, 720px);
   overflow: hidden;
   contain: layout;
 }
@@ -610,7 +616,7 @@
   width: 2px;
   margin-left: -0.5px;
   border-radius: 1px;
-  background: var(--h-amber);
+  background: linear-gradient(var(--h-amber), var(--h-green));
   opacity: 0.7;
   transform-origin: top center;
 }
@@ -628,12 +634,21 @@
   width: var(--tile);
   height: var(--tile);
   border-radius: 14px;
-  /* Stage 1: a solid yellow tile with a black icon (Cal: "empty yellow
-     square step icons"; one icon style, black, yellow, white). */
-  color: var(--h-on-amber);
-  background: var(--h-amber);
-  box-shadow: none;
+  color: var(--h-amber);
+  /* opaque base so the line stops at the tile, then the amber wash */
+  background: linear-gradient(var(--h-amber-wash), var(--h-amber-wash)), var(--h-canvas);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 185, 0, 0.28),
+    0 0 24px -4px rgba(255, 185, 0, 0.28);
   transition: box-shadow 240ms ease, transform 240ms var(--h-ease-out);
+}
+/* The last step ends on green: the grant paid. */
+.h-step:last-child .h-step__tile {
+  color: var(--h-green);
+  background: linear-gradient(var(--h-green-wash), var(--h-green-wash)), var(--h-canvas);
+  box-shadow:
+    inset 0 0 0 1px rgba(5, 223, 114, 0.28),
+    0 0 24px -4px rgba(5, 223, 114, 0.26);
 }
 .h-step__home {
   position: relative;
@@ -649,8 +664,8 @@
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: var(--h-on-amber);
-  color: var(--h-amber);
+  background: var(--h-green);
+  color: var(--h-on-amber);
 }
 .h-step__card {
   position: relative;
@@ -684,7 +699,10 @@
   background: var(--h-amber);
   box-shadow: 0 0 8px rgba(255, 185, 0, 0.6);
 }
-
+.h-step:last-child .h-step__who::before {
+  background: var(--h-green);
+  box-shadow: 0 0 8px rgba(5, 223, 114, 0.6);
+}
 @media (min-width: 1024px) {
   .h-steps {
     --tile: 52px;
@@ -705,7 +723,7 @@
   .h-steps__fill {
     height: 2px;
     margin: -0.5px 0 0;
-    background: var(--h-amber);
+    background: linear-gradient(90deg, var(--h-amber), var(--h-amber) 30%, var(--h-green));
     transform-origin: left center;
   }
   .h-step {
@@ -727,7 +745,7 @@
     transition: transform 280ms var(--h-ease-out), box-shadow 280ms ease;
   }
   .h-step:last-child .h-step__card {
-    background: linear-gradient(180deg, rgba(255, 185, 0, 0.045), rgba(255, 185, 0, 0) 55%), var(--h-lane);
+    background: linear-gradient(180deg, rgba(5, 223, 114, 0.045), rgba(5, 223, 114, 0) 55%), var(--h-lane);
   }
 }
 @media (min-width: 1024px) and (hover: hover) {
@@ -739,19 +757,11 @@
   }
   .h-step:last-child:hover .h-step__card {
     box-shadow:
-      inset 0 0 0 1px rgba(255, 185, 0, 0.22),
-      0 18px 40px -24px rgba(255, 185, 0, 0.3);
+      inset 0 0 0 1px rgba(5, 223, 114, 0.22),
+      0 18px 40px -24px rgba(5, 223, 114, 0.3);
   }
   .h-step:hover .h-step__tile {
     transform: translateY(-2px);
-  }
-}
-/* Stage 1 (Cal: the homepage ends shorter): under 1024 the sticky "Check
-   my savings" bar is on screen, so the inline text links that repeat it
-   mid-page step aside. */
-@media (max-width: 1023.98px) {
-  .si-home .h-phone-hide {
-    display: none;
   }
 }
 .h-steps__foot {
@@ -770,7 +780,7 @@
   user-select: none;
 }
 .h-bee--bob {
-  animation: h-bob 3.6s ease-in-out 3;
+  animation: h-bob 3.6s ease-in-out infinite;
 }
 @keyframes h-bob {
   0%,
@@ -912,7 +922,7 @@
   color: var(--h-green);
 }
 .h-yes {
-  box-shadow: inset 0 0 0 1px rgba(255, 185, 0, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(5, 223, 114, 0.22);
 }
 .h-check__step {
   animation: h-in 280ms var(--h-ease-out);
@@ -1333,7 +1343,7 @@
   width: 128px;
   height: 128px;
   filter: drop-shadow(0 18px 28px rgba(255, 185, 0, 0.18));
-  animation: h-lift 4.8s ease-in-out 3;
+  animation: h-lift 4.8s ease-in-out infinite;
 }
 @keyframes h-lift {
   0%,

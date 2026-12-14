@@ -130,7 +130,7 @@ export default function HomeClient({ children, footer }: { children: ReactNode; 
       {footer}
       {widgets && <WhatsAppChat />}
       {widgets && (
-        <PageIntake sticky={{ label: 'Check my savings', scrollTo: 'calculator' }} exit={false} />
+        <PageIntake sticky={{ label: 'Check my savings', scrollTo: 'calculator' }} exit={true} />
       )}
     </div>
   );

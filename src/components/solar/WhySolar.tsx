@@ -41,6 +41,9 @@ export default function WhySolar() {
 
   return (
     <section id="why-solar" className="h-sec" aria-labelledby="value-title">
+      <div className="h-glow-clip" aria-hidden="true">
+        <div className="h-glow" style={{ width: 640, height: 400, left: '30%', top: '40%' }} />
+      </div>
       <div className="h-wrap relative">
         <div className="h-head">
           <div data-reveal="">
@@ -118,7 +121,7 @@ export default function WhySolar() {
           </article>
         </div>
 
-        <div className="mt-12 h-phone-hide" data-reveal="">
+        <div className="mt-12" data-reveal="">
           <a href="#calculator" className="h-text-cta">
             Check my savings
             <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />

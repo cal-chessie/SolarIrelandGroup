@@ -3,11 +3,17 @@
 import { useState, useEffect, useCallback, type ComponentType, type MouseEvent } from 'react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { isPlainClick, onPage, PRIMARY_NAV, savingsHref } from './navLinks';
+import { isPlainClick, onPage, savingsHref } from './navLinks';
 import type { MobileMenuProps } from './NavbarMobileMenu';
 
-// Desktop nav: Cal's seven (navLinks.ts PRIMARY_NAV).
-const desktopNavLinks: { label: string; href: string; isBookSurvey: boolean }[] = PRIMARY_NAV.map((l) => ({ label: l.label, href: l.href, isBookSurvey: false }));
+// Desktop nav - all 7 links with proper styling
+const desktopNavLinks = [
+  { label: 'Services', href: '/services', isBookSurvey: false },
+  { label: 'Counties', href: '/counties', isBookSurvey: false },
+  { label: 'Calculator', href: '/solar-calculator', isBookSurvey: false },
+  { label: 'Financing', href: '/financing', isBookSurvey: false },
+  { label: 'Blog', href: '/blog', isBookSurvey: false },
+];
 
 function HamburgerIcon({ isOpen }: { isOpen: boolean }) {
   return (
@@ -136,7 +142,7 @@ export default function Navbar() {
             <Image
               src="/logo-sm.webp"
               alt="Solar Ireland Group"
-              className="h-10 w-auto sm:h-12 xl:h-14"
+              className="h-11 w-auto sm:h-12 xl:h-14"
               width={44}
               height={50}
               // Eager at low priority, not `priority` (13 Nov 2026). Its head
@@ -151,21 +157,17 @@ export default function Navbar() {
                 The rest of the site's visible brand stays "Solar Ireland". It
                 is six letters longer: at lg the text stays text-lg and the
                 gaps stay tight so the CTA still fits at 1024. */}
-            {/* 12 Dec (Cal: "CAN WE CALL IT JUST SOLAR IRELAND"): the wordmark reads Solar Ireland, all white (Cal: "MAKE IRELAND WHITE"). Page titles and schema keep their existing names (rankings untouched). */}
-            {/* Stage 1 (Cal: "the header logo looks like an empty ring"):
-                the wordmark now shows on phones too, beside the ring. At lg
-                it drops to text-base so the seven links and the CTA fit. */}
-            <span className="font-bold text-white text-[17px] sm:text-lg lg:text-base xl:text-2xl tracking-wide leading-none whitespace-nowrap">
-              Solar Ireland
+            <span className="font-bold text-white hidden sm:inline text-lg xl:text-2xl tracking-wide">
+              Solar Ireland Group
             </span>
           </a>
 
           {/* Desktop nav - 7 links */}
-          <div className="hidden lg:flex items-center gap-3.5 xl:gap-6">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8">
             {desktopNavLinks.map((link) => {
               // Every desktop link is a page, so the active state is the path.
               // (Section anchors are the phone menu's, see NavbarMobileMenu.)
-              const isActive = !link.href.includes('#') && (pathname === link.href || pathname.startsWith(link.href + '/'));
+              const isActive = pathname === link.href || pathname.startsWith(link.href + '/');
               return (
                 // href is always the real page, so every page links it for
                 // crawlers. On the homepage Calculator still scrolls to the
@@ -177,9 +179,9 @@ export default function Navbar() {
                   aria-current={isActive ? 'page' : undefined}
                   className={`text-xs font-medium uppercase tracking-wider transition-colors relative py-1 whitespace-nowrap ${
                     link.isBookSurvey
-                      ? 'text-amber-400 font-semibold'
+                      ? 'text-green-400 font-semibold'
                       : link.href === '/portal'
-                      ? 'text-amber-400 font-semibold'
+                      ? 'text-sky-400 font-semibold'
                       : isActive
                       ? 'text-white'
                       : 'text-gray-400 hover:text-white'
@@ -190,10 +192,10 @@ export default function Navbar() {
                     <span className="absolute -bottom-1 left-0 right-0 h-px bg-amber-400 transition-all duration-300" />
                   )}
                   {link.isBookSurvey && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-px bg-amber-400/60 transition-all duration-300" />
+                    <span className="absolute -bottom-1 left-0 right-0 h-px bg-green-400/60 transition-all duration-300" />
                   )}
                   {link.href === '/portal' && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-px bg-amber-400/60 transition-all duration-300" />
+                    <span className="absolute -bottom-1 left-0 right-0 h-px bg-sky-400/60 transition-all duration-300" />
                   )}
                 </a>
               );
@@ -207,7 +209,7 @@ export default function Navbar() {
             <a
               href={savingsHref(pathname)}
               onClick={(e) => scrollOnHome(e, savingsHref(pathname))}
-              className="bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs px-4 xl:px-5 py-2.5 min-h-[40px] inline-flex items-center rounded-full uppercase tracking-wider active:scale-95 transition-all whitespace-nowrap"
+              className="bg-green-400 hover:bg-green-300 text-black font-bold text-xs px-5 py-2 xl:py-2.5 rounded-full uppercase tracking-wider active:scale-95 transition-all shadow-lg shadow-green-400/10 hover:shadow-green-400/20 whitespace-nowrap"
             >
               Check my savings
             </a>

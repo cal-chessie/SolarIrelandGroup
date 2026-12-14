@@ -6,9 +6,8 @@ import { SOLAR_DATA } from '@/lib/solar-data';
  * grant works" timeline said the same steps twice; this is the one merged
  * process. The site sells the 15-minute call, so the survey is a step here,
  * never the offer (DECISIONS.md R3). Steps are drawn as one connected line
- * with a solid yellow icon tile on each step (Stage 1: one palette).
- * Steps 1, 2 and 4 trimmed (Stage 1): the analyser above already says what
- * it reads, and the trust block says you track every step.
+ * with a tinted icon tile on each step; the line fills yellow to green
+ * as the steps arrive (11 Nov colour pass, Cal: not black and white).
  */
 const SEAI_GRANT_PORTAL = 'https://mgen.seai.ie/';
 
@@ -29,12 +28,12 @@ const ICONS: React.ReactNode[] = [
 const steps: { title: string; body: React.ReactNode; who: string }[] = [
   {
     title: 'Instant AI estimate',
-    body: 'Upload your bill or type the amount. You see your yearly saving, system size, grant and payback in about a minute.',
+    body: 'Upload your bill, or type the amount. We read your unit rate, standing charge and day/night split. You see your yearly saving, the right system size, your grant and your payback in about a minute.',
     who: 'You, online',
   },
   {
     title: 'Check your savings and book a call',
-    body: 'You get your full estimate by email and we ring you the same day to go through it. We only ask for your name, mobile and email.',
+    body: "You get your full estimate by email, and we ring you the same day to talk it through. If it's late, we ring first thing tomorrow. We only ask for your name, mobile and email.",
     who: 'Us, on the phone',
   },
   {
@@ -53,7 +52,7 @@ const steps: { title: string; body: React.ReactNode; who: string }[] = [
   },
   {
     title: 'Install, then SEAI grant payment',
-    body: `Our RECI-registered team installs, then we book your BER and send SEAI the paperwork. Once the BER is published, SEAI pays your grant of up to ${SOLAR_DATA.batteryGrant.withSolarMaxLabel}, normally 4 to 6 weeks later.`,
+    body: `Our RECI-registered team installs, then we book your BER and send SEAI the paperwork. Once the BER is published, SEAI pays your grant of up to ${SOLAR_DATA.batteryGrant.withSolarMaxLabel}, normally 4 to 6 weeks later. You can track every step in real time.`,
     who: 'Our team, then SEAI',
   },
 ];
@@ -61,6 +60,9 @@ const steps: { title: string; body: React.ReactNode; who: string }[] = [
 export default function HowItWorks() {
   return (
     <section id="how-it-works" className="h-sec" aria-labelledby="how-title">
+      <div className="h-glow-clip" aria-hidden="true">
+        <div className="h-glow" style={{ width: 760, height: 460, left: '-10%', top: '24%' }} />
+      </div>
       <div className="h-wrap relative">
         <div className="h-head">
           <div data-reveal="">
@@ -78,7 +80,7 @@ export default function HowItWorks() {
         </div>
 
         <ol className="h-steps">
-          {/* The line fills yellow as the steps arrive. */}
+          {/* The line fills yellow to green as the steps arrive. */}
           <span className="h-steps__fill" data-reveal="" aria-hidden="true" />
           {steps.map((s, i) => (
             <li key={s.title} className="h-step" data-reveal="" style={{ ['--d' as string]: i }}>
@@ -95,7 +97,7 @@ export default function HowItWorks() {
           ))}
         </ol>
 
-        <div className="h-steps__foot h-phone-hide" data-reveal="">
+        <div className="h-steps__foot" data-reveal="">
           <a href="#calculator" className="h-text-cta">
             Check my savings
             <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />

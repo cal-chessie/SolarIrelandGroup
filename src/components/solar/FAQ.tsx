@@ -37,10 +37,10 @@ interface Category {
 
 const categories: Category[] = [
   { key: 'all', label: 'All', icon: HelpCircle, color: 'text-white', bg: 'bg-white/[0.06]', borderHover: 'hover:border-white/20' },
-  { key: 'costs', label: 'Costs & Savings', icon: Euro, color: 'text-amber-400', bg: 'bg-amber-400/10', borderHover: 'hover:border-amber-400/20' },
+  { key: 'costs', label: 'Costs & Savings', icon: Euro, color: 'text-green-400', bg: 'bg-green-400/10', borderHover: 'hover:border-green-400/20' },
   { key: 'grants', label: 'Grants', icon: Sparkles, color: 'text-amber-400', bg: 'bg-amber-400/10', borderHover: 'hover:border-amber-400/20' },
-  { key: 'install', label: 'Installation', icon: Wrench, color: 'text-amber-400', bg: 'bg-amber-400/10', borderHover: 'hover:border-amber-400/20' },
-  { key: 'technical', label: 'Technical', icon: Zap, color: 'text-amber-400', bg: 'bg-amber-400/10', borderHover: 'hover:border-amber-400/20' },
+  { key: 'install', label: 'Installation', icon: Wrench, color: 'text-sky-400', bg: 'bg-sky-400/10', borderHover: 'hover:border-sky-400/20' },
+  { key: 'technical', label: 'Technical', icon: Zap, color: 'text-violet-400', bg: 'bg-violet-400/10', borderHover: 'hover:border-violet-400/20' },
 ];
 
 const faqs: FAQItem[] = [
@@ -268,7 +268,7 @@ function SearchInput({
             </span>
             <button
               onClick={() => onChange('')}
-              className="w-6 h-6 rounded-full bg-white/[0.06] flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/[0.1] transition-colors"
+              className="w-6 h-6 rounded-full bg-white/[0.06] flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/[0.1] transition-colors"
             >
               <X className="w-3 h-3" />
             </button>
@@ -302,14 +302,14 @@ function CategoryTabs({
               transition-all duration-200 active:scale-95 border
               ${isActive
                 ? `${cat.bg} ${cat.borderHover} border-white/[0.1] ${cat.color}`
-                : 'bg-transparent border-transparent text-gray-400 hover:text-gray-300 hover:bg-white/[0.03] hover:border-white/[0.06]'
+                : 'bg-transparent border-transparent text-gray-500 hover:text-gray-300 hover:bg-white/[0.03] hover:border-white/[0.06]'
               }
             `}
           >
             <CatIcon className="w-3 h-3" />
             {cat.label}
             {cat.key !== 'all' && (
-              <span className={`text-[10px] ml-0.5 ${isActive ? cat.color : 'text-gray-400'}`}>
+              <span className={`text-[10px] ml-0.5 ${isActive ? cat.color : 'text-gray-500'}`}>
                 {counts[cat.key]}
               </span>
             )}
@@ -418,7 +418,7 @@ function DefaultFAQ() {
       }}
     />
     <section id="faq" className="py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 relative noise-bg overflow-hidden">
-      <div className="absolute top-0 right-0 w-[500px] h-[400px] bg-amber-500/[0.015] rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[500px] h-[400px] bg-violet-500/[0.015] rounded-full blur-[120px] pointer-events-none" />
 
       {/* Desktop (lg+): the heading block left and sticky, search, tabs and
           questions right, in the site's wide container. */}
@@ -429,9 +429,9 @@ function DefaultFAQ() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/[0.06] border border-amber-400/[0.1] mb-5">
-            <HelpCircle className="w-3 h-3 text-amber-400" />
-            <span className="text-[11px] sm:text-xs font-semibold text-amber-400 uppercase tracking-[0.15em]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-400/[0.06] border border-violet-400/[0.1] mb-5">
+            <HelpCircle className="w-3 h-3 text-violet-400" />
+            <span className="text-[11px] sm:text-xs font-semibold text-violet-400 uppercase tracking-[0.15em]">
               FAQ
             </span>
           </div>
@@ -511,7 +511,7 @@ function DefaultFAQ() {
                 exit={{ opacity: 0, y: -10 }}
                 className="text-center py-12"
               >
-                <Search className="w-8 h-8 text-gray-400 mx-auto mb-3" />
+                <Search className="w-8 h-8 text-gray-500 mx-auto mb-3" />
                 <p className="text-sm text-gray-400">No questions match your search.</p>
                 <button
                   onClick={clearFilters}
@@ -538,7 +538,7 @@ function DefaultFAQ() {
               href={buildWhatsAppUrl({ source: 'faq' })}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block py-2 text-amber-400 hover:text-amber-300 transition-colors font-medium"
+              className="inline-block py-2 text-green-400 hover:text-green-300 transition-colors font-medium"
             >
               Ask us on WhatsApp →
             </a>

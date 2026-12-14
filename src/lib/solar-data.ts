@@ -225,15 +225,3 @@ export function ndmgDoubledLine(): string {
   const n = SOLAR_DATA.ndmgDoubled;
   return `SEAI's ${n.name} is doubled to up to ${n.maxLabel} for applications from ${n.fromLabel} to ${n.toLabel}, paid at the lower of the SEAI table or ${n.costShareLabel} of cost.`;
 }
-
-/**
- * Every county we install in, by province (Stage 1, 12 Dec 2026). One list
- * for the footer's service area and the counties page, so "All 32 counties"
- * and the list under it can never disagree again (the footer listed 21).
- */
-export const PROVINCE_COUNTIES = [
-  { province: 'Leinster', counties: ['Dublin', 'Wicklow', 'Wexford', 'Carlow', 'Kildare', 'Meath', 'Louth', 'Longford', 'Westmeath', 'Offaly', 'Laois', 'Kilkenny'] },
-  { province: 'Munster', counties: ['Cork', 'Kerry', 'Limerick', 'Clare', 'Tipperary', 'Waterford'] },
-  { province: 'Connacht', counties: ['Galway', 'Mayo', 'Roscommon', 'Sligo', 'Leitrim'] },
-  { province: 'Ulster', counties: ['Antrim', 'Armagh', 'Down', 'Fermanagh', 'Derry', 'Tyrone', 'Cavan', 'Monaghan', 'Donegal'] },
-] as const;

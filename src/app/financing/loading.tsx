@@ -8,7 +8,7 @@ export default function FinancingLoading() {
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-20 right-1/4 w-[400px] h-[400px] bg-amber-400/[0.04] rounded-full blur-[100px]" />
+            <div className="absolute top-20 right-1/4 w-[400px] h-[400px] bg-green-400/[0.04] rounded-full blur-[100px]" />
           </div>
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-8 sm:pb-12">
