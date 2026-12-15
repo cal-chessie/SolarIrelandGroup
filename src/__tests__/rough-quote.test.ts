@@ -31,6 +31,13 @@ describe('the rough estimate the intake shows when the quote service is down', (
     }
   });
 
+  it('a chosen supplier never changes the rate or the price (D5, Cal 15 Dec 2026)', () => {
+    const plain = roughQuote(home(160));
+    const named = roughQuote({ ...home(160), supplier: 'Electric Ireland' });
+    expect(named.figures).toEqual(plain.figures);
+    expect(named.assumptions.find((a) => a.field === 'unitRate')).toMatchObject({ value: 0.35, provenance: 'assumed' });
+  });
+
   it('prices a two-month bill as half a month each', () => {
     expect(roughQuote(home(240, 'two_months')).figures).toEqual(roughQuote(home(120)).figures);
   });

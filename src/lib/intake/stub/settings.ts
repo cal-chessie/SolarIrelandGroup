@@ -17,25 +17,16 @@ export const STUB_SETTINGS = {
     horizonYears: 25,
     /** Cal: export 18c. */
     exportRateEur: 0.18,
-    /** Cal: unit rate per supplier where known, 35c otherwise. */
+    /** Cal: 35c unit rate unless the bill shows its own (D5: no supplier rates). */
     unitRateDefaultEur: 0.35,
     /** The site engine's commercial floor (estimate.ts COMMERCIAL_RATE_FLOOR). */
     commercialUnitRateDefaultEur: 0.24,
     /**
-     * Seeded from the site's analyser table (api/analyse-bill PROVIDER_RATES,
-     * day rates). DECISIONS 2: each is "check this"; Cal confirms before launch.
+     * D5 (Cal, 15 Dec 2026: "Remove it"): no supplier rates. The named-supplier
+     * table lifted savings 15 to 26 percent with no official source. AISolar
+     * sends an empty list too, and the intake hides the supplier question.
      */
-    suppliers: [
-      { name: 'Electric Ireland', unitRateEur: 0.422 },
-      { name: 'Bord Gáis Energy', unitRateEur: 0.412 },
-      { name: 'SSE Airtricity', unitRateEur: 0.418 },
-      { name: 'Energia', unitRateEur: 0.408 },
-      { name: 'Panda', unitRateEur: 0.425 },
-      { name: 'PrepayPower', unitRateEur: 0.442 },
-      { name: 'Yuno', unitRateEur: 0.405 },
-      { name: 'Community Power', unitRateEur: 0.399 },
-      { name: 'Pinergy', unitRateEur: 0.435 },
-    ],
+    suppliers: [] as { name: string; unitRateEur: number }[],
     quoteValidityDays: 30,
     /** DECISIONS 2: no business price on the intake, no 25-year figure for business. */
     business: { showPrice: false, showHorizon: false },

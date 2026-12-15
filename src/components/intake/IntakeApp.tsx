@@ -1487,7 +1487,8 @@ export default function IntakeApp({ variant, initial, onClose }: IntakeAppProps)
 
   const closerBody = (photoSlot: ReactNode) => (
     <>
-      {!isBiz && config ? (
+      {/* D5 (Cal, 15 Dec 2026): supplier no longer sets the price, so the question only shows when the tenant still lists suppliers. */}
+      {!isBiz && config && config.estimate.suppliers.length > 0 ? (
         <fieldset>
           <legend className="si-small">Who&apos;s your supplier?</legend>
           <div className="si-chips si-chips--2 si-mt-8">

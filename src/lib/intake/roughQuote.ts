@@ -58,13 +58,11 @@ export function quoteFigures(req: QuoteRequestItem): { figures: QuoteFigures | n
 
     let unitRate: number = E.unitRateDefaultEur;
     let rateProv: QuoteAssumption['provenance'] = 'assumed';
-    const supplier = req.supplier ? E.suppliers.find((s) => s.name === req.supplier) : undefined;
+    // D5 (Cal, 15 Dec 2026: "Remove it"): the bill's own rate, else the default.
+    // A chosen supplier never sets the rate; the table had no official source.
     if (req.billRead?.unitRateEur) {
       unitRate = req.billRead.unitRateEur;
       rateProv = 'from_your_bill';
-    } else if (supplier) {
-      unitRate = supplier.unitRateEur;
-      rateProv = 'you_told_us';
     }
     assumptions.push({ field: 'unitRate', value: unitRate, provenance: rateProv });
     assumptions.push({ field: 'exportRate', value: E.exportRateEur, provenance: 'assumed' });
